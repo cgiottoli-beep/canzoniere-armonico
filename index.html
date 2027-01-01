@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.90
+            v1.91
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.90';
+    const APP_VERSION = 'v1.91';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.91',
+        date: '1 Gen 2027',
+        items: [
+          'Nuovo brano #36: «City of Stars» (Ryan Gosling & Emma Stone · La La Land, 2016 · Justin Hurwitz) in Re Minore (Dm) con versione Zero Barrè in Am, analisi completa del semidiminuito Em7b5 (iiø7) e del diminuito C#dim7 (vii°7), TAB jazz-ballad, linea di walking bass, Storia, Traduzione e link YouTube ufficiale.'
+        ]
+      },
       {
         version: 'v1.90',
         date: '1 Gen 2027',
@@ -2260,6 +2267,20 @@
       ],
       'Cmadd9': [
         { label: 'Arpeggio Finale Queen (x-3-1-0-3-x)', zone: 'open', frets: [-1,3,1,0,3,-1], formula: '1 - b3 - 5 - 9', tip: 'C (A:3), Eb (D:1), G a vuoto (G:0) e 9ª D (B:3) tenuta comune col G finale: brivido garantito sulla coda!' }
+      ],
+      'Dbdim7': [
+        { label: 'C#dim7 Chiuso 5ª corda (x-4-5-3-5-x)', zone: 'open', frets: [-1,4,5,3,5,-1], formula: '1 - b5 - bb7 - b3', tip: 'Enarmonico di C#dim7 (C#–G–Bb–E): è un A7b9 senza tonica, perfetto per spingere su Dm!' },
+        { label: 'C#dim7 4 corde acute (x-x-2-3-2-3)', zone: 'mid', frets: [-1,-1,2,3,2,3], formula: 'b3 - bb7 - 1 - b5', tip: 'Simmetrico: spostalo avanti di 3 tasti (tasti 2, 5, 8, 11) per lo stesso accordo rivoltato!' }
+      ],
+      'G#dim7': [
+        { label: 'G#dim7 6ª corda (4-x-3-4-3-x)', zone: 'open', frets: [4,-1,3,4,3,-1], formula: '1 - bb7 - b3 - b5', tip: 'Sensibile diminuita di Am (E7b9 senza tonica): spinge dritto su Am!' },
+        { label: 'G#dim7 4 corde acute (x-x-6-7-6-7)', zone: 'mid', frets: [-1,-1,6,7,6,7], formula: '1 - b5 - bb7 - b3', tip: 'Stessa forma simmetrica ogni 3 tasti sul manico.' }
+      ],
+      'Am/E': [
+        { label: 'Aperto (0-0-2-2-1-0)', zone: 'open', frets: [0,0,2,2,1,0], formula: '5 - 1 - 5 - 1 - b3 - 5', tip: 'Am con la 6ª corda Mi a vuoto al basso: ideale nella discesa F → Am/E → Dm!' }
+      ],
+      'Em/B': [
+        { label: 'Aperto (x-2-2-0-0-0)', zone: 'open', frets: [-1,2,2,0,0,0], formula: '5 - 1 - b3 - 5 - 1', tip: 'Em in 2º rivolto col B al basso (discesa C → Em/B → Am).' }
       ]
     };
 
@@ -8278,6 +8299,186 @@ E|------------------------------|------------------------------------|`,
             '<strong>Vuoi imparare a improvvisare nello stesso stile?</strong> Apri la nuova scheda <strong>Teoria Armonica #30 («Assolo Cantabile sulle Note Guida — Stile Brian May»)</strong> per capire come replicare questo approccio melodico in qualsiasi altra tonalità!'
           ]
         }
+      },
+      {
+            "id": "city-of-stars-la-la-land",
+            "youtubeUrl": "https://youtu.be/GTWqwSNQCcg",
+            "title": "City of Stars",
+            "artist": "Ryan Gosling & Emma Stone (La La Land · 2016 · Justin Hurwitz)",
+            "category": "analisi",
+            "addedOrder": 36,
+            "lyricsComplete": false,
+            "isMinorKey": true,
+            "originalKey": "D",
+            "easyKey": "A",
+            "meter": "4/4 (swing)",
+            "bpm": 102,
+            "tags": [
+                  "Jazz Ballad",
+                  "iiø7–V7–i (Em7b5)",
+                  "Diminuito C#dim7",
+                  "Relativo Maggiore F",
+                  "Colonna Sonora Oscar"
+            ],
+            "concepts": [
+                  "diminuito-vs-semidiminuito",
+                  "cadenza-autentica-tritono",
+                  "tre-scale-minori"
+            ],
+            "meta": {
+                  "keyDesc": "Re Minore (Dm — 1 bemolle, Bb) · dialogo continuo col Relativo Maggiore Fa (Fmaj7)",
+                  "meterDesc": "4/4 swing lento · ~102 BPM (stile piano-bar jazz anni '50)",
+                  "structure": "Intro (fischiettio) – Sezione A1 – Sezione A2 – Bridge B (duetto) – Ripresa A3 – Coda",
+                  "conceptsText": "Cadenza minore jazz iiø7–V7–i (Em7b5 → A7 → Dm), Diminuito di passaggio C#dim7 (vii°7 = A7b9 senza tonica), ii–V verso il Relativo Maggiore (Gm7–C7 → Dm7 / Fmaj7), Dominante secondaria I7 (D7 → Gm7)"
+            },
+            "readingTip": "Ecco dove sta la magia armonica di <em>City of Stars</em>: il brano inizia con un <code>ii–V</code> che sembra portarti in <strong>Fa Maggiore</strong> (<code>Gm7 → C7</code>), ma la prima volta ti \"inganna\" atterrando su <code>Dm7</code> (<code>i7</code>) e solo la seconda volta apre sul luminoso <code>Fmaj7</code> (<code>bIIImaj7</code>). E nei punti più malinconici entra il <strong>semidiminuito <code>Em7b5 (iiø7)</code> → <code>A7 (V7)</code> → <code>Dm</code></strong> (con colore di <strong><code>C#dim7</code></strong> sulla dominante!). Clicca <strong>Zero barrè = Am</strong> per suonarla tutta a corde aperte!",
+            "summaryGrid": [
+                  {
+                        "title": "Sezione A — Tema (\"City of stars, are you shining just for me?\")",
+                        "badge": "iv7 – bVII7 – i7  |  iv7 – bVII7 – bIIImaj7",
+                        "variant": "home",
+                        "cue": "Prima frase malinconica su Dm7 (cadenza d'inganno!), seconda frase luminosa su Fmaj7",
+                        "grid": "Gradi:  | iv7   bVII7 | i7       | iv7   bVII7 | bIIImaj7 |\nIn Dm:  | Gm7   C7    | Dm7      | Gm7   C7    | Fmaj7    |\nIn Am*: | Dm7   G7    | Am7      | Dm7   G7    | Cmaj7    |"
+                  },
+                  {
+                        "title": "Chiusura Sezione A — Il Semidiminuito iiø7 & Dominante Armonica V7",
+                        "badge": "bVImaj7 – iiø7 (Em7b5!) – V7|harm (A7) – i (Dm)",
+                        "variant": "mod",
+                        "cue": "\"Is this the start of something wonderful and new / Or one more dream that I cannot make true?\"",
+                        "grid": "Gradi:  | bVImaj7    | ii7b5 (ø7!)  V7|harm (o vii°7!) | i       |\nIn Dm:  | Bbmaj7     | Em7b5        A7  (o C#dim7!)    | Dm      |\nIn Am*: | Fmaj7      | Bm7b5        E7  (o G#dim7!)    | Am      |"
+                  },
+                  {
+                        "title": "Bridge B — Duetto (\"A rush, a glance, a touch, a dance...\")",
+                        "badge": "bVI – bVII – V7|harm – i  |  bVI – bVII – bIII – v/5 – I7|secdom → iv7",
+                        "variant": "modal",
+                        "cue": "Apertura teatrale e ritorno al tema con dominante secondaria D7 → Gm7",
+                        "grid": "Gradi:  | bVI   bVII | V7|harm  i   | bVI   bVII | bIII  v/5  | I7|secdom |\nIn Dm:  | Bb    C    | A7       Dm  | Bb    C    | F     Am/E | D7 (→Gm7) |"
+                  },
+                  {
+                        "title": "Coda Finale — Risoluzione Jazz con iiø7 → vii°7 → i",
+                        "badge": "iv7 – bVII7 – bIIImaj7  |  ii7b5 – V7|harm – i",
+                        "variant": "home",
+                        "cue": "\"City of stars, you never shined so brightly...\"",
+                        "grid": "Gradi:  | iv7  bVII7 | bIIImaj7 | ii7b5 (ø7!)  V7|harm / vii°7 | i (Dm) |\nIn Dm:  | Gm7  C7    | Fmaj7    | Em7b5        A7 / C#dim7     | Dm     |"
+                  }
+            ],
+            "transpositionTable": {
+                  "keys": [
+                        {
+                              "root": "D",
+                              "label": "In Dm (Orig. La La Land)"
+                        },
+                        {
+                              "root": "A",
+                              "label": "In Am (Zero barrè!)"
+                        },
+                        {
+                              "root": "E",
+                              "label": "In Em (Chitarra aperta)"
+                        },
+                        {
+                              "root": "C",
+                              "label": "In Cm (Voce più scura)"
+                        }
+                  ],
+                  "rows": [
+                        {
+                              "degree": "iv7 – bVII7 – i7",
+                              "role": "Tema A (cadenza d'inganno)",
+                              "chords": [
+                                    "Gm7 – C7 – Dm7",
+                                    "Dm7 – G7 – Am7",
+                                    "Am7 – D7 – Em7",
+                                    "Fm7 – Bb7 – Cm7"
+                              ]
+                        },
+                        {
+                              "degree": "iv7 – bVII7 – bIIImaj7",
+                              "role": "Tema A (apertura su Maj7)",
+                              "chords": [
+                                    "Gm7 – C7 – Fmaj7",
+                                    "Dm7 – G7 – Cmaj7",
+                                    "Am7 – D7 – Gmaj7",
+                                    "Fm7 – Bb7 – Ebmaj7"
+                              ]
+                        },
+                        {
+                              "degree": "ii7b5 – V7|harm – i",
+                              "role": "Semidiminuito jazz (ø7→V7→i!)",
+                              "chords": [
+                                    "Em7b5 – A7 – Dm",
+                                    "Bm7b5 – E7 – Am",
+                                    "F#m7b5 – B7 – Em",
+                                    "Dm7b5 – G7 – Cm"
+                              ]
+                        },
+                        {
+                              "degree": "vii°7 → i",
+                              "role": "Colore diminuito (A7b9/C#)",
+                              "chords": [
+                                    "C#dim7 → Dm",
+                                    "G#dim7 → Am",
+                                    "D#dim7 → Em",
+                                    "Bdim7 → Cm"
+                              ]
+                        }
+                  ]
+            },
+            "transpositionTip": "La tonalità originale è <strong>Dm</strong> (comodissima al piano; su chitarra richiede solo il barrè di <code>Gm7</code> e <code>Bb</code>). Se vuoi suonarla con <strong>accordi facilissimi a corde aperte</strong>, clicca <strong>In Am (Zero barrè!)</strong>: <code>Dm7 – G7 – Am7 – Cmaj7 – Fmaj7 – Bm7b5 (x-2-3-2-3-x) – E7</code> — e con <strong>Capo al 5º tasto</strong> torni al pitch originale del film!",
+            "body": "## Intro — Fischiettio & Piano Jazz (swing lento 4/4)\n[iv7]   [bVII7]   [i7]   |   [iv7]   [bVII7]   [bIIImaj7]\n\n## Sezione A1 — Tema di Sebastian (\"City of stars...\")\n[iv7]City of [bVII7]stars, are you shining just for [i7]me?\n[iv7]City of [bVII7]stars, there's so much that I can't [bIIImaj7]see\n[iv7]Who [bVII7]knows? I felt it from the first em[bIIImaj7]brace I shared with [i7]you\n[bVImaj7]That now our [ii7b5]dreams may [V7|harm]finally come [i]true  [viidim7|harm]\n\n## Sezione A2 — Ingresso di Mia (stesso giro + sfumatura iiø7)\n[iv7]City of [bVII7]stars, just one thing everybody [i7]wants\n[iv7]There in the [bVII7]bars and through the smokescreen of the [bIIImaj7]crowded restaurants\n[iv7]It's [bVII7]love — yes, all we're looking for is [bIIImaj7]love from someone [i7]else\n[bVImaj7]A rush, a glance, a [ii7b5]touch, a [V7|harm]dance...\n\n## Bridge B — Duetto (\"A look in somebody's eyes...\")\n[bVI]A look in somebody's [bVII]eyes, to light up the [V7|harm]skies [i]\n[bVI]To open the [bVII]world and send it [bIII]reeling  [v/5]\n[I7|secdom]A voice that says \"I'll be here, and you'll be alright\"\n[iv7]I don't care if I [bVII7]know just where I will [bIIImaj7]go\n'Cause all that I [bVImaj7]need's this crazy [ii7b5]feeling  [V7|harm]\nA rat-tat-tat on my [i]heart...  [ii7b5]Think I want it to [V7|harm]stay!\n\n## Ripresa A3 & Coda — Sfumatura Semidiminuito & Diminuito\n[iv7]City of [bVII7]stars, are you shining just for [i7]me?\n[iv7]City of [bVII7]stars...  [ii7b5]you never [V7|harm]shined so [viidim7|harm]bright-[i]ly",
+            "notes": [
+                  {
+                        "title": "1. Sì, ricordavi benissimo! Dove stanno Semidiminuito (ø7) e Diminuito (°7)",
+                        "items": [
+                              "<strong>Il Semidiminuito <code>Em7b5 (iiø7)</code>:</strong> è l'accordo cardine della <strong>cadenza minore jazz <code>iiø7 – V7 – i</code></strong> (<code>Em7b5 → A7 → Dm</code>). Lo senti nei punti di massima malinconia a fine strofa e fine bridge (prima dell'<code>A7</code> che risolve su <code>Dm</code>).",
+                              "<strong>Il Diminuito <code>C#dim7 (vii°7)</code>:</strong> quando il pianoforte suona <code>A7b9</code> (<code>A – C# – E – G – Bb</code>) togliendo la tonica <code>A</code>, quello che rimane è esattamente <strong><code>C#dim7 (C# – E – G – Bb)</code></strong>! Inserirlo tra <code>A7</code> e <code>Dm</code> (o al posto di <code>A7</code> sulla parola <em>\"brightly\"</em>) dà subito il brivido cinematografico di <em>La La Land</em>."
+                        ]
+                  },
+                  {
+                        "title": "2. Il Gioco Agrodolce tra Re Minore (Dm) e Fa Maggiore (F)",
+                        "items": [
+                              "La canzone non inizia mai sulla tonica! Parte subito con <strong><code>Gm7 → C7</code></strong>, che all'orecchio è un <code>ii – V</code> verso <strong>Fa Maggiore</strong>.",
+                              "Nella 1ª riga (<em>\"shining just for me\"</em>) atterra invece su <strong><code>Dm7</code></strong> (cadenza d'inganno → malinconia); nella 2ª riga (<em>\"so much that I can't see\"</em>) risolve finalmente su <strong><code>Fmaj7</code></strong> (speranza!). Questo continuo altalenare tra sogno e dubbio racconta tutta la trama del film solo con l'armonia."
+                        ]
+                  },
+                  {
+                        "title": "3. Voicing Base vs Ricchi Jazz sulla Chitarra (in Dm originale)",
+                        "items": [
+                              "<strong>Versione Base (facile):</strong> <code>Gm7 (3-x-3-3-3-x)</code> → <code>C7 (x-3-2-3-1-0)</code> → <code>Dm7 (x-x-0-2-1-1)</code> → <code>Fmaj7 (x-x-3-2-1-0)</code> → <code>Bbmaj7 (x-1-3-2-3-x)</code> → <strong><code>Em7b5 (0-1-2-0-3-0 oppure x-x-2-3-3-3)</code></strong> → <code>A7 (x-0-2-0-2-0)</code>.",
+                              "<strong>Versione Ricca Jazz (shell voicings senza barrè!):</strong> <code>Gm7 (3-x-3-3-3-x)</code> → <code>C9 (x-3-2-3-3-x)</code> → <code>Dm9 (x-5-3-5-5-x)</code> → <code>Fmaj7 (1-x-2-2-1-x)</code> → <strong><code>Em7b5 (x-7-8-7-8-x)</code></strong> → <strong><code>C#dim7 (x-4-5-3-5-x)</code></strong> → <code>Dm(maj7) / Dm6</code> finale!",
+                              "<strong>Voice leading da brivido:</strong> tra <code>Gm7 (3-x-3-3-3-x)</code> e <code>C9 (x-3-2-3-3-x)</code> <strong>anulare e mignolo non si spostano di un millimetro</strong> (<code>G:3</code> e <code>B:3</code> restano fermi)!"
+                        ]
+                  },
+                  {
+                        "title": "4. Scale per Improvvisare / Melodia del Fischiettio",
+                        "items": [
+                              "<strong>Sulle frasi A (<code>Gm7 – C7 – Dm7 / Fmaj7</code>):</strong> usa la scala di <strong>Re minore naturale / Fa maggiore</strong> (1 bemolle: <code>Bb</code>) al 5º tasto (Box 5–8, forma di Am/C).",
+                              "<strong>Sul passaggio <code>Em7b5 → A7 (C#dim7) → Dm</code>:</strong> alza il <code>Do</code> a <strong><code>Do# (C#)</code></strong> usando la <strong>scala di Re minore armonica</strong> (`D – E – F – G – A – Bb – C#`): quella nota <code>C#</code> (<code>G:6</code> o <code>B:2</code>) è esattamente la 3ª di <code>A7</code> e la tonica di <code>C#dim7</code>!"
+                        ]
+                  }
+            ],
+            "fingerstyleGuide": {
+                  "badge": "Arrangiamento Chitarra Jazz-Ballad (Shell Voicings + Em7b5 & C#dim7 · Dm · 102 BPM swing)",
+                  "intro": "Suona con un leggero <strong>swing terzinato</strong> (pizzicando col pollice <code>p</code> il basso sull'1 e sul 3, e le dita <code>i-m-a</code> in risposta morbida sul 2 e sul 4, come un pianoforte jazz da club).",
+                  "sections": [
+                        {
+                              "title": "1) Tema A — Gm7 → C7 → Dm7 / Fmaj7 (Shell Voicings morbidissimi!)",
+                              "badge": "iv7 – bVII7 – i7  |  iv7 – bVII7 – bIIImaj7",
+                              "tab": "   Gm7           C7 (C9)       Dm7           Gm7           C7            Fmaj7\ne|-------------|-------------|-----1-------|-------------|-------------|-----0-------|\nB|-----3---3---|-----3---3---|-----1---1---|-----3---3---|-----1---1---|-----1---1---|\nG|-----3---3---|-----3---3---|-----2---2---|-----3---3---|-----3---3---|-----2---2---|\nD|-----3---3---|-----2---2---|-0-----------|-----3---3---|-----2---2---|-3-----------|\nA|-------------|-3-----------|-------------|-------------|-3-----------|-------------|\nE|-3-----------|-------------|-------------|-3-----------|-------------|-------------|",
+                              "tip": "Nota come da <code>Gm7</code> a <code>C9</code> basti spostare solo il basso da <code>E:3</code> a <code>A:3</code> e mettere l'indice su <code>D:2</code>: mano fermissima, suono da disco!"
+                        },
+                        {
+                              "title": "2) Cadenza Jazz Minore — Bbmaj7 → Em7b5 (iiø7!) → A7 / C#dim7 (°7!) → Dm",
+                              "badge": "bVImaj7 – iiø7 – V7|harm – vii°7 – i",
+                              "tab": "   Bbmaj7        Em7b5 (ø7!)   A7            C#dim7 (°7!)  Dm (casa!)\ne|-------------|-----3-------|-------------|-------------|-----1-------|\nB|-----3---3---|-----3---3---|-----2---2---|-----5---5---|-----3---3---|\nG|-----2---2---|-----3---3---|-----0---0---|-----3---3---|-----2---2---|\nD|-----3---3---|-2-----------|-----2---2---|-----5---5---|-0-----------|\nA|-1-----------|-------------|-0-----------|-4-----------|-------------|\nE|-------------|-------------|-------------|-------------|-------------|\n   bVImaj7       iiø7 (Bb!)    V7 (C#!)      vii°7 (Bb+C#) i (Dm)",
+                              "tip": "Senti il movimento cromatico delle note guida su <code>Em7b5 → A7 → C#dim7 → Dm</code>: il <code>Bb</code> (<code>G:3</code>) e il <code>C#</code> (<code>A:4</code>) stringono come una tenaglia verso <code>A</code> e <code>D</code>!"
+                        }
+                  ],
+                  "tips": [
+                        "<strong>Tocco swing:</strong> non suonare gli ottavi dritti come nel pop; dagli un leggero ondeggio terzinato (<em>da-ba-da-ba</em>) e lascia respirare gli accordi senza riempire ogni battito.",
+                        "<strong>Trucco zero-barrè:</strong> imposta la tonalità su <strong>Am</strong> in alto e metti il <strong>Capo al 5º tasto</strong>: suoni <code>Dm7 – G7 – Am7 – Cmaj7 – Fmaj7 – Bm7b5 – E7</code> con corde aperte e suoni esattamente in tonalità originale <code>Dm</code> sul film!"
+                  ]
+            }
       }
     ];
 
@@ -8962,7 +9163,7 @@ E|------------------------------|------------------------------------|`,
             { label: 'I (G · casa!)',       frets: [3,2,0,0,3,3],    ms: 1450 }
           ]
         },
-        songIds: ['too-much-love-will-kill-you-queen', 'love-of-my-life-queen', 'have-yourself-a-merry-little-christmas']
+        songIds: ['city-of-stars-la-la-land', 'too-much-love-will-kill-you-queen', 'love-of-my-life-queen', 'have-yourself-a-merry-little-christmas']
       },
       {
         id: 'pedale-di-tonica',
@@ -10603,6 +10804,15 @@ E|-----------------|-----------------|-----------------|-3---------------|
             '<strong>Liv. 2 (Il punto emotivo del Ritornello):</strong> sul passaggio <code>G/B → C → G/D → C#m7b5</code> fai cantare chiaramente la salita sulla corda A: <code>2 → 3 → 5 → 4 (C#!) → 5</code> con un leggero slide dal 3º al 5º tasto.',
             '<strong>Liv. 3 (Crescendo sotto l\'Assolo & Coda):</strong> entra in ottavi sostenuti sotto la seconda metà dell\'assolo di Brian May (<code>Am → Em → Dsus4 → D → C/D</code>) e sull\'ultima coda tieni morbido il <code>C (A:3)</code> mentre piano e chitarra disegnano il <code>Cmadd9</code> verso <code>G</code>!'
           ]
+        },
+        'city-of-stars-la-la-land': {
+                  "style": "Walking Bass Jazz morbido in 4/4 swing (stile contrabbasso acustico · Dm originale · 102 BPM)",
+                  "tab": "1) TEMA A — WALKING BASS (Gm7 → C7 → Dm7 | Gm7 → C7 → Fmaj7):\nG|-----------------|-----------------|-----------------|-----------------|\nD|---------0---2---|-----------------|---------0---2---|-3-------2---0---|\nA|-----1-----------|-3---2---0-------|-1---3-----------|-----------------|\nE|-3---------------|-------------1---|-----------------|-----------------|\n   G (Gm7)           C (C7)  → Dm7     G (Gm7)   C (C7)  F (Fmaj7)\n\n2) CADENZA JAZZ MINORE (Bbmaj7 → Em7b5 → A7 → C#dim7 → Dm):\nG|-----------------|-----------------|-----------------|-----------------|\nD|-----------------|-2-------0-------|-----------------|-----------------|\nA|-1-------1---0---|-----------------|-0-------4-------|-5---------------|\nE|-----------------|-----------------|-----------------|-----------------|\n   Bb (bVI)          E (iiø7!)         A (V7)  C#(vii°7) D (i · casa!)",
+                  "levels": [
+                            "<strong>Liv. 1 (Minime in 2 — feel contrabbasso):</strong> suona solo la fondamentale sull'1 e la 5ª sul 3 (<code>G → D</code> su <code>Gm7</code>, <code>C → G</code> su <code>C7</code>, <code>E → Bb</code> su <code>Em7b5</code>, <code>A → E</code> su <code>A7</code>).",
+                            "<strong>Liv. 2 (Approccio cromatico sulla dominante):</strong> nel passaggio <code>Em7b5 → A7 → Dm</code> inserisci il <strong><code>C# (A:4)</code></strong> sul 4º battito prima di risolvere sul <code>D (A:5)</code> — sottolinei subito il colore diminuito <code>C#dim7</code>!",
+                            "<strong>Liv. 3 (Walking in quarti):</strong> collega <code>Fmaj7 → Am/E → D7 → Gm7</code> nel Bridge scendendo per gradi congiunti <code>F (E:1) → E (E:0) → Eb (A:6) → D (A:5) → G (E:3)</code>."
+                  ]
         }
       };
 
@@ -12829,6 +13039,22 @@ E|-----------------|-----------------|-----------------|-3---------------|
           '<strong>Il peso emotivo della voce di Freddie:</strong> pur essendo stata scritta per le pene sentimentali di Brian May, cantata da Freddie Mercury (già consapevole della propria malattia nel 1988–89) la canzone assunse un significato universale di fragilità, addio e amore assoluto.'
         ],
         relatedIds: ['love-of-my-life-queen', 'is-this-the-world-we-created-queen', 'stairway-to-heaven-led-zeppelin']
+      },
+      'city-of-stars-la-la-land': {
+              "era": "2016 · La La Land (Colonna Sonora) · Premio Oscar Miglior Canzone Originale",
+              "mood": "Malinconico, romantico, sospeso tra sogno hollywoodiano e jazz da piano-bar",
+              "genesis": "Composta da <strong>Justin Hurwitz</strong> (con testi di <strong>Benj Pasek e Justin Paul</strong>) per il film musical <em>La La Land</em> di Damien Chazelle, <em>City of Stars</em> nasce come un tema pianistico intimo che il regista voleva fosse \"allo stesso tempo pieno di speranza e velato di malinconia\". Nel film appare due volte: prima cantata e fischiettata da solo da Sebastian (Ryan Gosling) sul molo di Hermosa Beach al tramonto, e poi nel celebre duetto al pianoforte insieme a Mia (Emma Stone), diventato simbolo dell'intero film e vincitore dell'<strong>Oscar 2017</strong> e del <strong>Golden Globe</strong>.",
+              "taste": "È un piccolo gioiello di <strong>armonia jazz accessibile</strong> in Re minore: gioca continuamente tra la malinconia di <code>Dm7</code> e la luce del relativo maggiore <code>Fmaj7</code>, e chiude le frasi con la classica cadenza jazz minore <strong><code>Em7b5 (iiø7) → A7 (V7) → Dm</code></strong> impreziosita dal colore diminuito di <strong><code>C#dim7</code></strong>.",
+              "curiosities": [
+                      "<strong>Ryan Gosling suona davvero il pianoforte nel film:</strong> si esercitò per mesi ogni giorno con il pianista Randy Kerber per eseguire dal vivo tutte le scene al piano senza controfigure.",
+                      "<strong>Perché suona insieme triste e speranzosa:</strong> la stessa identica preparazione <code>Gm7 → C7</code> atterra prima su <code>Dm7</code> (dubbio) e subito dopo su <code>Fmaj7</code> (sogno), traducendo in musica la doppia anima di Los Angeles.",
+                      "<strong>Scuola del Great American Songbook:</strong> la cadenza <code>Bbmaj7 → Em7b5 → A7 → Dm</code> è la stessa firma armonica di grandi standard jazz come <em>Autumn Leaves</em>!"
+              ],
+              "relatedIds": [
+                      "have-yourself-a-merry-little-christmas",
+                      "too-much-love-will-kill-you-queen",
+                      "love-of-my-life-queen"
+              ]
       }
     };
 
@@ -17283,6 +17509,52 @@ E|-----------------|-----------------|-----------------|-3---------------|
           [
             "In the end / In the end",
             "Alla fine / Alla fine"
+          ]
+        ]
+      }
+    ]
+  },
+  "city-of-stars-la-la-land": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Sogni artistici, amore appena nato e fragile equilibrio tra speranza e disillusione a Los Angeles",
+    "meaning": "Scritta da <strong>Benj Pasek e Justin Paul</strong> sulla musica di <strong>Justin Hurwitz</strong>, <em>City of Stars</em> è una domanda rivolta a Los Angeles (\"la città delle stelle\"): le luci della città stanno brillando davvero per noi, oppure questo è solo l'ennesimo sogno destinato a svanire? Nel duetto tra Sebastian e Mia la risposta arriva nel Bridge: dietro la frenesia e il fumo dei locali, ciò che tutti cercano davvero è semplicemente l'amore — uno sguardo che accenda il cielo e una voce che dica <em>«sarò qui, e andrà tutto bene»</em>.",
+    "sections": [
+      {
+        "title": "Tema A — La Domanda alla Città delle Stelle",
+        "lines": [
+          [
+            "City of stars, are you shining just for me?",
+            "Città delle stelle, stai brillando solo per me?"
+          ],
+          [
+            "City of stars, there's so much that I can't see",
+            "Città delle stelle, c'è così tanto che non riesco a vedere"
+          ],
+          [
+            "Who knows? I felt it from the first embrace I shared with you",
+            "Chissà? L'ho sentito fin dal primo abbraccio condiviso con te"
+          ],
+          [
+            "That now our dreams may finally come true",
+            "Che ora i nostri sogni possano finalmente avverarsi"
+          ]
+        ]
+      },
+      {
+        "title": "Bridge & Coda — Ciò che Tutti Cercano",
+        "lines": [
+          [
+            "A look in somebody's eyes, to light up the skies",
+            "Uno sguardo negli occhi di qualcuno, per illuminare il cielo"
+          ],
+          [
+            "A voice that says \"I'll be here, and you'll be alright\"",
+            "Una voce che dice «io sarò qui, e andrà tutto bene»"
+          ],
+          [
+            "City of stars, you never shined so brightly",
+            "Città delle stelle, non hai mai brillato così intensamente"
           ]
         ]
       }
