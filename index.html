@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.85
+            v1.86
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -366,6 +366,10 @@
         <button id="btnOpenManualeHeader" type="button" title="Apri il Manuale di Teoria Armonica integrato (9 capitoli · sincronizzato con la tonalità attiva)"
           class="shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--secondary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-semibold whitespace-nowrap transition">
           <span>📖</span><span>Manuale</span>
+        </button>
+        <button id="btnOpenTuner" type="button" title="Accordatore cromatico per chitarra (usa il microfono)"
+          class="shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--secondary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-bold whitespace-nowrap transition">
+          <span>🎸</span><span>Accordatore</span>
         </button>
         <button id="btnToggleChords" type="button" title="Nascondi o mostra i nomi degli accordi accanto ai gradi (tasto H)"
           class="flex-1 sm:flex-none text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-semibold whitespace-nowrap">
@@ -1113,13 +1117,44 @@
     </div>
   </div>
 
+  <!-- TUNER MODAL -->
+  <div id="tunerModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-label="Accordatore">
+    <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-base">🎸 Accordatore</h2>
+        <button id="tunerClose" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)]">Chiudi ✕</button>
+      </div>
+      <div class="text-center">
+        <div id="tunerNote" class="text-6xl font-black leading-none py-2">–</div>
+        <div id="tunerFreq" class="text-xs text-[var(--muted-foreground)] font-mono h-4">— Hz</div>
+        <div class="relative h-10 my-3 rounded-lg bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-[var(--primary)]/60"></div>
+          <div id="tunerNeedle" class="absolute top-1 bottom-1 w-1.5 rounded bg-[var(--muted-foreground)]" style="left:50%;transition:left .12s,background .12s"></div>
+        </div>
+        <div id="tunerCents" class="text-sm font-bold h-5">Tocca «Avvia» e suona una corda</div>
+      </div>
+      <div class="grid grid-cols-6 gap-1.5 mt-3" id="tunerStrings"></div>
+      <p class="text-[11px] text-[var(--muted-foreground)] mt-2">Tocca una corda per sentire la nota di riferimento (standard E A D G B E). Il riconoscimento è cromatico: funziona anche per altre accordature.</p>
+      <div class="flex gap-2 mt-3">
+        <button id="tunerToggle" type="button" class="flex-1 text-sm px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">🎤 Avvia</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.85';
+    const APP_VERSION = 'v1.86';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.86',
+        date: '1 Gen 2027',
+        items: [
+          'Nuovo 🎸 Accordatore cromatico nella barra in alto: usa il microfono, mostra nota, frequenza, cent e lancetta (verde = intonata), più le note di riferimento delle 6 corde (E A D G B E) da ascoltare.'
+        ]
+      },
       {
         version: 'v1.85',
         date: '1 Gen 2027',
@@ -18741,6 +18776,60 @@ E|-----------------|-----------------|-----------------|-3---------------|
     renderAll();
     renderTheoryPanel();
     openHomeList(false);
+
+    // ===== ACCORDATORE (v1.86) =====
+    (function initTuner(){
+      const modal=document.getElementById('tunerModal'); if(!modal) return;
+      const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+      const STRINGS=[['E2',82.41],['A2',110],['D3',146.83],['G3',196],['B3',246.94],['E4',329.63]];
+      const elNote=document.getElementById('tunerNote'),elFreq=document.getElementById('tunerFreq'),elNeedle=document.getElementById('tunerNeedle'),elCents=document.getElementById('tunerCents'),btn=document.getElementById('tunerToggle'),elStr=document.getElementById('tunerStrings');
+      let ctx=null,stream=null,analyser=null,raf=0,buf=null,running=false,smooth=null;
+      STRINGS.forEach(([n,fq])=>{const b=document.createElement('button');b.type='button';b.dataset.freq=fq;b.className='text-xs py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] font-bold hover:border-[var(--primary)]';b.textContent=n;b.addEventListener('click',()=>playRef(fq));elStr.appendChild(b);});
+      function playRef(fq){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=fq;g.gain.setValueAtTime(0.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.3,ctx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.6);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.7);}catch(e){}}
+      function detect(b,sr){ // autocorrelazione normalizzata
+        const n=b.length;let rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/n);if(rms<0.01)return -1;
+        const minLag=Math.floor(sr/1000),maxLag=Math.min(Math.floor(sr/60),n>>1);
+        const c=new Float32Array(maxLag+1);
+        for(let l=minLag-1;l<=maxLag;l++){let s=0;for(let i=0;i<n-l;i++)s+=b[i]*b[i+l];c[l]=s;}
+        const c0=(()=>{let s=0;for(let i=0;i<n;i++)s+=b[i]*b[i];return s;})();
+        let best=-1,bv=0;
+        for(let l=minLag;l<maxLag;l++){if(c[l]>c[l-1]&&c[l]>=c[l+1]&&c[l]>bv){bv=c[l];best=l;if(bv>0.9*c0)break;}}
+        // preferisci il primo picco forte (evita errori d'ottava)
+        let first=-1;for(let l=minLag;l<maxLag;l++){if(c[l]>c[l-1]&&c[l]>=c[l+1]&&c[l]>0.85*bv){first=l;break;}}
+        if(first>0)best=first;
+        if(best<0||bv/c0<0.3)return -1;
+        const a=c[best-1],bb=c[best],cc=c[best+1],d=a-2*bb+cc;const sh=d?0.5*(a-cc)/d:0;
+        return sr/(best+sh);
+      }
+      function update(){
+        if(!running)return;raf=requestAnimationFrame(update);
+        analyser.getFloatTimeDomainData(buf);const f=detect(buf,ctx.sampleRate);
+        if(f<0){if(smooth===null)return;smooth=null;elNote.textContent='–';elNote.style.color='';elFreq.textContent='— Hz';elCents.textContent='Suona una corda…';elCents.style.color='';elNeedle.style.left='50%';elNeedle.style.background='var(--muted-foreground)';return;}
+        smooth=smooth===null?f:smooth*0.6+f*0.4;
+        const midi=69+12*Math.log2(smooth/440),r=Math.round(midi),cents=Math.round((midi-r)*100);
+        const name=NAMES[((r%12)+12)%12]+(Math.floor(r/12)-1);
+        const ok=Math.abs(cents)<=5,col=ok?'#22c55e':(Math.abs(cents)<=20?'#eab308':'#ef4444');
+        elNote.textContent=name;elNote.style.color=col;elFreq.textContent=smooth.toFixed(1)+' Hz';
+        elNeedle.style.left='calc('+(50+Math.max(-50,Math.min(50,cents))*0.96)+'% - 3px)';elNeedle.style.background=col;
+        elCents.style.color=col;elCents.textContent=ok?'✔ Intonata':(cents<0?'♭ Troppo bassa ('+cents+' cent) → stringi':'♯ Troppo alta (+'+cents+' cent) → allenta');
+      }
+      async function start(){
+        try{
+          if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
+          stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+          ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();
+          const src=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=4096;src.connect(analyser);buf=new Float32Array(analyser.fftSize);
+          running=true;smooth=null;btn.textContent='⏹ Stop';elCents.textContent='Suona una corda…';update();
+        }catch(e){elCents.style.color='#ef4444';elCents.textContent='Microfono non disponibile o permesso negato (serve https).';}
+      }
+      function stop(){running=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}btn.textContent='🎤 Avvia';}
+      btn.addEventListener('click',()=>running?stop():start());
+      function close(){stop();modal.classList.add('hidden');}
+      document.getElementById('tunerClose').addEventListener('click',close);
+      modal.addEventListener('click',e=>{if(e.target===modal)close();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))close();});
+      document.getElementById('btnOpenTuner').addEventListener('click',()=>{modal.classList.remove('hidden');});
+    })();
   </script>
 </body>
 </html>
