@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.87
+            v1.88
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.87';
+    const APP_VERSION = 'v1.88';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.88',
+        date: '1 Gen 2027',
+        items: [
+          'Fix apertura scheda «Too Much Love Will Kill You» (Queen): corretta la struttura delle note armoniche e i campi tonalità/BPM, con aggiornamento automatico anche per chi aveva già la vecchia versione in cache.'
+        ]
+      },
       {
         version: 'v1.87',
         date: '1 Gen 2027',
@@ -7971,7 +7978,10 @@ E|-------------------|-3-----------------|-------------------|----------|-------
         category: 'analisi',
         addedOrder: 35,
         lyricsComplete: true,
-        defaultKey: 'G',
+        originalKey: 'G',
+        easyKey: 'G',
+        meter: '4/4',
+        bpm: 73,
         tags: ['Power Ballad', 'Pedale di Tonica', 'Basso Discendente', '#ivø7 (vii/V)', 'Prestito Modale iv', 'Assolo Brian May'],
         concepts: ['pedale-tonica', 'basso-discendente', 'dominanti-secondari', 'interscambio-modale', 'solo-note-guida'],
         body: `## Intro — Pedale di Tonica (Piano elettrico / Arpeggio)
@@ -8050,10 +8060,39 @@ You'd [I/3]give your life, you'd [IV]sell your soul, but [I/5]here it comes a[#i
         ],
         transpositionTip: 'La tonalità originale di <strong>Sol Maggiore (G)</strong> è già la più comoda sia per la chitarra ritmica (corde a vuoto e bassi naturali su <code>G – F# – E – D – C – B – A</code>) sia per l\'assolo di Brian May (12º–15º tasto con note di riferimento semplicissime). Se la voce è troppo alta, prova <strong>D</strong> con un filo di morbidezza o scendi di un tono in <strong>F</strong> con Capo al 3º su forme di D.',
         notes: [
-          '<strong>1. Perché l\'armonia ti prende allo stomaco:</strong> il brano combina tre firme classiche dei Queen: (a) <strong>pedale di tonica</strong> nell\'Intro (<code>G – D/G – C/G</code>), (b) <strong>linea di basso diatonica discendente</strong> nella Strofa (<code>G → F# → E → D → C → B → A</code>), e (c) <strong>tensione cromatica operistica</strong> nel Ritornello con il <code>C#m7b5</code> (o <code>C#dim7</code>, funzione <code>vii°7/V</code>) che spinge irresistibilmente sul <code>G/D</code> cadenzale.',
-          '<strong>2. Il colpo di teatro finale (<code>IV → ivadd9</code>):</strong> sull\'ultima frase prima di <em>"in the end"</em>, il <code>C</code> maggiore si scurisce in <strong><code>Cmadd9 (x-3-1-0-3-x)</code></strong>, prestito dal modo <strong>Eolio</strong> (Sol minore parallelo). La nota <code>Eb</code> (<code>b6</code> di Sol) abbassa di un semitono la luminosità del pezzo, mentre la 9ª <code>D</code> resta sospesa come nota comune con il <code>G</code> di arrivo.',
-          '<strong>3. Voicing Base vs Ricchi sulla ritmica:</strong> nella strofa tieni l\'<strong>anulare fisso su <code>B:3 (D)</code></strong> tra <code>G (3-2-0-0-3-3)</code>, <code>D/F# (2-x-0-2-3-2)</code> e <code>Em7 (0-2-2-0-3-0)</code>; poi aggancia <code>C (x-3-2-0-1-0) → C/B (x-2-2-0-1-0) → Am (x-0-2-2-1-0)</code> tenendo fermo l\'indice su <code>B:1 (C)</code>! Nel ritornello prova il <strong><code>C#m7b5</code> aperto a 2 dita (<code>x-4-2-0-0-0</code>)</strong> su acustica o il voicing chiuso <code>x-4-5-4-5-x</code> su elettrica.',
-          '<strong>4. Percorso di Studio per l\'Assolo di Brian May (5 Step progressivi):</strong><br>• <strong>Step 1 — Mappa CAGED (5 min):</strong> riscaldati sulla scala di <strong>Sol Maggiore</strong> nei Box <strong>12–15</strong> (forma di D/E) e <strong>15–19</strong> (forma di C/A), individuando le 4 note bersaglio dell\'assolo: <strong><code>B</code></strong> (3ª di G, <code>G:16</code>), <strong><code>F#</code></strong> (3ª di D, <code>e:14</code>), <strong><code>E</code></strong> (tonica di Em, <code>B:17</code> e <code>D:14</code>), <strong><code>C</code></strong> (tonica di C, <code>e:20</code> via bending <code>19b20</code>).<br>• <strong>Step 2 — Intonazione dei Bending in pulito:</strong> suona senza distorsione! Confronta <code>e:15b17</code> (1 tono esatto = nota <code>A</code> al 17º tasto) e soprattutto <strong><code>e:19b20</code> (mezzo tono esatto = nota <code>C</code> al 20º tasto!)</strong> — è l\'errore più comune spingerlo troppo oltre il mezzo tono.<br>• <strong>Step 3 — Legato & Cascata (Frase 3):</strong> isola <code>e:19b20~–19–17–15h17p15</code> + discesa diatonica <code>G:16 → B:15 → G:17–16–14–12 → D:14–12 → A:14 → D:12–14~</code> a <strong>50 BPM</strong> finché ogni nota è cristallina.<br>• <strong>Step 4 — Climax Red Special & Dinamica Volume:</strong> entra nella Frase 1 col potenziometro volume a 6–7 (suono cremoso), apri a 10 sulla Frase 3–4 e spingi il <strong><code>22b24~</code></strong> (o l\'alternativa <code>B:15b17~</code> se hai 21/22 tasti scomodi) con vibrato ampio e regolare.<br>• <strong>Step 5 — Unione sulla base (60% → 80% → 100%):</strong> suona sopra il video ufficiale (73 BPM) ascoltando come la chitarra risponda alla voce di Freddie come un secondo cantante!'
+          {
+            title: '1. Architettura Armonica (Pedale, Basso Discendente & #ivø7)',
+            items: [
+              '<strong>Pedale di Tonica nell\'Intro:</strong> <code>G – D/G – C/G – G</code> mantiene il <code>Sol</code> fermo al basso mentre gli accordi cambiano sopra, creando un senso di sospensione e attesa.',
+              '<strong>Basso Discendente Diatonico nella Strofa:</strong> la linea scende grado per grado <code>G → F# → E → D → C → B → A</code> (<code>I → V/3 → vi → iii/b3 → IV → IV/7 → ii</code>), rendendo ogni passaggio naturale e cantabile.',
+              '<strong>Tensione Cromatica nel Ritornello:</strong> il <code>C#m7b5</code> (<code>#ivø7</code>, funzione <code>vii°/V</code>) inserisce il <code>C#</code> cromatico che spinge con forza operistica sul <code>G/D</code> (<code>I/5</code>) cadenzale.'
+            ]
+          },
+          {
+            title: '2. Il Colpo di Teatro Finale: Cadenza Plagale Minore (IV → ivadd9 → I)',
+            items: [
+              'Sull\'ultima frase prima di <em>"in the end"</em>, il <code>C</code> maggiore si scurisce in <strong><code>Cmadd9 (x-3-1-0-3-x)</code></strong>, prestito dal modo <strong>Eolio</strong> (Sol minore parallelo).',
+              'La nota <code>Eb</code> (<code>b6</code> di Sol) abbassa di un semitono la luminosità del pezzo con un brivido malinconico, mentre la 9ª <code>D</code> resta sospesa come nota comune con il <code>G</code> di arrivo.'
+            ]
+          },
+          {
+            title: '3. Voicing Base vs Ricchi & Voice Leading sulla Ritmica',
+            items: [
+              '<strong>Perno fisso sull\'anulare (<code>B:3 = D</code>):</strong> mantieni l\'anulare fermo tra <code>G (3-2-0-0-3-3)</code>, <code>D/F# (2-x-0-2-3-2)</code>, <code>Em7 (0-2-2-0-3-0)</code> e <code>Bm/D (x-x-0-4-3-2)</code>.',
+              '<strong>Perno fisso sull\'indice (<code>B:1 = C</code>):</strong> aggancia <code>C (x-3-2-0-1-0) → C/B (x-2-2-0-1-0) → Am (x-0-2-2-1-0)</code> muovendo solo la corda di La.',
+              '<strong>Voicing per <code>C#m7b5</code>:</strong> versione aperta a 2 dita su acustica <code>x-4-2-0-0-0</code> oppure voicing chiuso su elettrica <code>x-4-5-4-5-x</code>.'
+            ]
+          },
+          {
+            title: '4. Percorso di Studio per l\'Assolo di Brian May (5 Step progressivi)',
+            items: [
+              '<strong>Step 1 — Mappa CAGED (5 min):</strong> riscaldati su <strong>Sol Maggiore</strong> nei Box <strong>12–15</strong> e <strong>15–19</strong> centrando le 4 note bersaglio: <code>B</code> (3ª di G, <code>G:16</code>), <code>F#</code> (3ª di D, <code>e:14</code>), <code>E</code> (tonica di Em, <code>B:17</code> e <code>D:14</code>), <code>C</code> (tonica di C, <code>e:20</code> via <code>19b20</code>).',
+              '<strong>Step 2 — Intonazione dei Bending in pulito:</strong> verifica senza distorsione <code>e:15b17</code> (1 tono = <code>A</code>) e soprattutto <strong><code>e:19b20</code> (mezzo tono esatto = <code>C</code>)</strong>, evitando di spingerlo troppo oltre.',
+              '<strong>Step 3 — Legato & Cascata (Frase 3):</strong> isola <code>e:19b20~–19–17–15h17p15</code> + discesa diatonica <code>G:16 → B:15 → G:17–16–14–12 → D:14–12 → A:14 → D:12–14~</code> a <strong>50 BPM</strong>.',
+              '<strong>Step 4 — Climax Red Special & Dinamica Volume:</strong> parti col volume chitarra a 6–7 nella Frase 1, apri a 10 sulla Frase 3–4 e spingi il <strong><code>22b24~</code></strong> (oppure <code>B:15b17~</code> se hai 21/22 tasti scomodi) con vibrato ampio.',
+              '<strong>Step 5 — Sulla base (60% → 80% → 100%):</strong> suona sul video ufficiale (73 BPM) ascoltando la chitarra come una seconda voce che risponde a Freddie.'
+            ]
+          }
         ],
         fingerstyleGuide: {
           badge: 'Percorso Completo: Ritmica Voice Leading + Assolo di Brian May (TAB 6 Corde · Sol Maggiore · 73 BPM)',
@@ -8917,6 +8956,12 @@ E|------------------------------|------------------------------------|`,
                 for (const key of syncFields) {
                   if (defSong[key] !== undefined) {
                     existing[key] = structuredClone(defSong[key]);
+                    updated = true;
+                  }
+                }
+                for (const key of ['originalKey', 'easyKey', 'meter', 'bpm']) {
+                  if (existing[key] === undefined && defSong[key] !== undefined) {
+                    existing[key] = defSong[key];
                     updated = true;
                   }
                 }
