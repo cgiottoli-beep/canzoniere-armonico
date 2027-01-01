@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.94
+            v1.95
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.94';
+    const APP_VERSION = 'v1.95';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.95',
+        date: '1 Gen 2027',
+        items: [
+          'Testo completo allineato ai gradi per «Meraviglioso» (Domenico Modugno · G maggiore con G#dim7 ascendente e prestito modale Cm).'
+        ]
+      },
       {
         version: 'v1.94',
         date: '1 Gen 2027',
@@ -8775,7 +8782,7 @@ E|------------------------------|------------------------------------|`,
             "artist": "Domenico Modugno / Negramaro (1968 · Cantautorato Italiano)",
             "category": "analisi",
             "addedOrder": 39,
-            "lyricsComplete": false,
+            "lyricsComplete": true,
             "isMinorKey": false,
             "originalKey": "G",
             "easyKey": "G",
@@ -8858,7 +8865,7 @@ E|------------------------------|------------------------------------|`,
                   ]
             },
             "transpositionTip": "<strong>In G originale</strong> è già comodissima! Usa <code>G#dim7 (4-x-3-4-3-x)</code> sulla 6ª corda (il basso sale liscio <code>E:3 → E:4 → A:0</code>!) oppure la forma jolly sulle 4 corde acute <code>x-x-0-1-0-1</code> (= <code>D – G# – B – F</code>, zero sforzo!).",
-            "body": "## Strofa 1 — Il Ponte Cromatico (G → G#dim7 → Am7 → D7)\n[I]È vero, credi, è acca[biidim7|secdom]duto di [ii7]notte su di un [V7]ponte\n[ii7]Guardando l'acqua [V7]scura con la [I]dannata voglia  [biidim7|secdom]\n[ii7]Di fare un tuffo [V7]giù...  [I]  [V7]\n\n## Pre-Ritornello — Salita Emotiva\n[I]D'un tratto qualcuno [biidim7|secdom]alle mie [ii7]spalle forse un [V7]angelo\n[IV]Vestito da pas[iv]sante mi por[I]tò via dicendomi  [II7|secdom]  [V7]\n\n## Ritornello — \"Meraviglioso!\"\n[I]Meravi[biidim7|secdom]glioso...  [ii7]ma come non ti ac[V7]corgi\n[ii7]Di quanto il mondo [V7]sia meravi[I]glioso?  [V7]\n[I]Meravi[biidim7|secdom]glioso...  [ii7]perfino il tuo do[V7]lore\n[IV]Potrà guarire [iv]poi, meravi[I]glioso  [vi7]  [ii7]  [V7]  [I]",
+            "body": "## Strofa 1 — Il Ponte Cromatico (G → G#dim7 → Am7 → D7)\n[I]È vero, credetemi, è acca[biidim7|secdom]duto\nDi [ii7]notte su di un [V7]ponte\n[ii7]Guardando l'acqua [V7]scura\nCon la [I]dannata voglia  [biidim7|secdom]\nDi [ii7]fare un tuffo [V7]giù  [I]  [V7]\n[I]D'un tratto qualcuno [biidim7|secdom]alle mie [ii7]spalle\nForse un [V7]angelo vestito da pas[IV]sante\nMi por[iv]tò via, di[I]cendomi co[II7|secdom]sì  [V7]\n\n## Ritornello 1 — \"Meraviglioso!\"\n[I]Meravi[biidim7|secdom]glioso\n[ii7]Ma come non ti ac[V7]corgi\n[ii7]Di quanto il mondo [V7]sia\nMeravi[I]glioso  [V7]\n[I]Meravi[biidim7|secdom]glioso\n[ii7]Perfino il tuo do[V7]lore\n[IV]Potrà guarire [iv]poi\nMeravi[I]glioso  [V7]\n\n## Bridge 1 — I Doni della Vita (IV → iv → I)\nMa [IV]guarda intorno a [iv]te\nChe [I]doni ti hanno [vi7]fatto\nTi [ii7]hanno inven[V7]tato il [I]mare  [I7|secdom]\nTu [IV]dici: \"Non ho [iv]niente\"\nTi [I]sembra niente il [vi7]sole?\nLa [ii7]vita, l'a[V7]more\n\n## Ritornello 2 — La Luce di un Mattino\n[I]Meravi[biidim7|secdom]glioso\n[ii7]Il bene di una [V7]donna\n[ii7]Che ama solo [V7]te\nMeravi[I]glioso  [V7]\n[I]La luce di un mat[biidim7|secdom]tino\n[ii7]L'abbraccio di un a[V7]mico\n[IV]Il viso di un bam[iv]bino\nMeravi[I]glioso  [biidim7|secdom]\n[ii7]Meravi[V7]glioso\n[I]Meravi[biidim7|secdom]glioso\n[ii7]Meravi[V7]glioso\n[I]Meraviglioso  [V7]\n\n## Bridge 2 — Ripresa (\"Ma guarda intorno a te...\")\nMa [IV]guarda intorno a [iv]te\nChe [I]doni ti hanno [vi7]fatto\nTi [ii7]hanno inven[V7]tato il [I]mare  [I7|secdom]\nTu [IV]dici: \"Non ho [iv]niente\"\nTi [I]sembra niente il [vi7]sole?\nLa [ii7]vita, l'a[V7]more\n\n## Ritornello Finale & Coda\n[I]Meravi[biidim7|secdom]glioso\n[ii7]Il bene di una [V7]donna\n[ii7]Che ama solo [V7]te\nMeravi[I]glioso  [V7]\n[I]La notte ora fi[biidim7|secdom]nita\n[ii7]E ti sentivo an[V7]cora\n[IV]L'amore della [iv]vita\nMeravi[I]glioso  [biidim7|secdom]\n[ii7]Meravi[V7]glioso\n[I]Meravi[biidim7|secdom]glioso\n[ii7]Meravi[V7]glioso\n[IV]Meravi[iv]glioso  [I]",
             "notes": [
                   {
                         "title": "1. Il Diminuito di Passaggio più Famoso del Pop (I → #i°7 → ii7)",
