@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.71</title>
+  <title>Canzoniere Armonico a Gradi · v1.72</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.71
+            v1.72
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.71';
+    const APP_VERSION = 'v1.72';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.72', date: '1 Gen 2027', note: 'Nuova scheda "🎸 Arrangiamento Fingerstyle & TAB (6 corde)" stile Brian May live in D (Wembley \'86 / Rock in Rio) su "Love of My Life" dei Queen: TAB completa per Intro d\'arpa con lancio E7, Strofa modulata in A con perno a 1 dito A→A7→D, Ritornello con basso cantabile G→D/F#→Bm→Em7→A7→D, Bridge con F#7 e discesa di basso F#m→F#m/E→B7/D#→Em, e Outro con prestito modale Gm→D + variante pedale senza barrè Gm/D→D! Collegato anche il video ufficiale live acustico dei Queen al Mini-Player YouTube ("▶ Ascolta originale")!' },
       { ver: 'v1.71', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi armonici allineati su "Love of My Life" dei Queen (Strofe 1–2 con doppia riga mod:V e controcanti "(All my love)" / "(Please bring it back, back)", Ritornelli 1–3, Bridge con dominanti secondarie III7 → vi / VI7 → ii e Outro con prestito modale iv → I), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (26 brani completi)!' },
       { ver: 'v1.70', date: '1 Gen 2027', note: 'Nuova schermata iniziale "Lista Brani" all\'apertura dell\'app: mette subito in evidenza le "✨ Ultime 3 aggiunte" (These Days, Le_Ali, Con un deca — aggiornate automaticamente ad ogni nuovo brano!) seguite da tutte le altre canzoni in ordine alfabetico con ricerca istantanea, filtri Categoria/Autore/Natale, tonalità e badge YT/Testo completo. In qualsiasi momento puoi tornare alla lista con un tap su "📋 Brani" o sul logo "I–V"!' },
       { ver: 'v1.69', date: '1 Gen 2027', note: 'Player audio potenziato a doppia modalità: 1) YouTube integrato su https:// (GitHub Pages!) senza Errore 153 — e anteprima con copertina + apertura rapida YouTube se aperto da Google Drive/file locale; 2) Nuovo Player Audio Locale (MP3 / M4A / WAV dal telefono) con velocità rallentabile mantenendo la tonalità (0.5x, 0.75x, 0.85x, 1x, 1.15x), salti rapidi −5s/+5s, Loop e controllo ▶/⏸ nella barra ridotta! Aggiunti anche meta tag e icona per "Aggiungi a schermata Home".' },
@@ -5726,6 +5727,7 @@ Acc.Em*:| Cmaj7     B7        | Em        | (×2)  | Am7  B7        | Em  | (×2
         lyricsComplete: true,
         title: 'Love of My Life',
         artist: 'Queen (1975)',
+        youtubeUrl: 'https://youtu.be/sUJkCXE4sAA',
         originalKey: 'F',
         easyKey: 'D',
         meter: '4/4',
@@ -5877,7 +5879,132 @@ I still [I]love you
               '<strong>In F (Studio · Box al 10º tasto / 1ª pos.):</strong> stessa mappa 3 tasti sopra: <strong>F maggiore</strong> con <code>B</code> naturale nelle Strofe in C (<code>G7</code>), <code>C#</code> su <code>A7</code>, <code>F#</code> su <code>D7</code> e <code>Db</code> su <code>Bbm</code> nel finale.'
             ]
           }
-        ]
+        ],
+        fingerstyleGuide: {
+          badge: 'Versione Acustica Live Brian May in D (Wembley \'86 / Rock in Rio) · 0 Capo (o Capo 3 per F studio!)',
+          intro: 'L\'arrangiamento acustico leggendario di <strong>Brian May</strong> (suonato dal vivo su 12 corde fin dal 1979 e nel video ufficiale collegato al Mini-Player ▶) trasporta il brano <strong>un tono e mezzo sotto rispetto al piano in F, in D maggiore</strong>: i bassi a vuoto <code>D</code>, <code>A</code> ed <code>E</code> trasformano una normale chitarra acustica a 6 corde in un\'arpa! <em>(Vuoi suonare esattamente sopra il disco del 1975 in F? Metti il <strong>Capo al 3º tasto</strong> e leggi questa identica TAB!)</em>',
+          sections: [
+            {
+              title: '1) Intro in D — Tema d\'Arpa & Lancio II7 (E7) verso la Strofa in A',
+              badge: 'D – G – F#m – Em – D – A  |  G – D/F# – Em7 – A7 – D – E7',
+              tab: `   D                G                F#m              Em
+e|-------2--------|-------3--------|-------2--------|-------0--------|
+B|-----3---3------|-----0---0------|-----2---2------|-----0---0------|
+G|---2-------2----|---0-------0----|---2-------2----|---0-------0----|
+D|-0--------------|----------------|----------------|----------------|
+A|----------------|----------------|----------------|----------------|
+E|----------------|-3--------------|-2--------------|-0--------------|
+
+   D                A                G                D/F# (pollice E:2!)
+e|-------2--------|-------0--------|-------3--------|-------2--------|
+B|-----3---3------|-----2---2------|-----0---0------|-----3---3------|
+G|---2-------2----|---2-------2----|---0-------0----|---2-------2----|
+D|-0--------------|----------------|----------------|---0------------|
+A|----------------|-0--------------|----------------|----------------|
+E|----------------|----------------|-3--------------|-2--------------|
+
+   Em7              A7 (G a vuoto!)  D                E7 (G# → lancia A!)
+e|-------0--------|-------0--------|-------2--------|-------0--------|
+B|-----3---3------|-----2---2------|-----3---3------|-----0---0------|
+G|---0-------0----|---0-------0----|---2-------2----|---1-------1----|
+D|---2------------|---2------------|-0--------------|-0--------------|
+A|----------------|-0--------------|----------------|----------------|
+E|-0--------------|----------------|----------------|-0--------------|`,
+              tip: 'Arpeggia fluido con la mano destra (<code>p</code> sui bassi, <code>i–m–a</code> sulle tre corde acute) lasciando risuonare tutte le corde. Sull\'ultima battuta <code>E7</code> fai sentire bene la sensibile <strong><code>G# (G:1)</code></strong> e la 7ª <strong><code>D (D:0)</code></strong>: è il trampolino che apre la Strofa in <strong>A maggiore (<code>mod:V</code>)</strong>!'
+            },
+            {
+              title: '2) Strofe 1 & 2 (mod:V in A) — Giro classico & Perno a 1 Dito A → A7 → D',
+              badge: 'A → F#m → Bm → E7  |  A (G:2) → A7 (G:0!) → D ("can\'t you see?")',
+              tab: `   A ("Love of my life...")  F#m ("...you've hurt me")  Bm ("You've broken...")  E7 ("And now you leave me")
+e|-------0--------------|-------2--------------|-------2--------------|-------0--------------|
+B|-----2---2------------|-----2---2------------|-----3---3------------|-----0---0------------|
+G|---2-------2----------|---2-------2----------|---4-------4----------|---1-------1----------|
+D|---2---------2--------|---4---------4--------|---4---------4--------|---0---------0--------|
+A|-0--------------------|----------------------|-2--------------------|----------------------|
+E|----------------------|-2--------------------|----------------------|-0--------------------|
+
+   A (I|pivot: "Love of my life...")   A7 (alza G:2→0! "can't you...")   D (home:I! "...see?")
+e|-------0--------------------------|-------0-------------------------|-------2--------------|
+B|-----2---2------------------------|-----2---2-----------------------|-----3---3------------|
+G|---2-------2----------------------|---0-------0---------------------|---2-------2----------|
+D|---2---------2--------------------|---2---------2-------------------|-0-----------0--------|
+A|-0--------------------------------|-0-------------------------------|----------------------|
+E|----------------------------------|---------------------------------|----------------------|
+   (Guarda la 3ª corda: G:2 [A] ──► G:0 [G = b7!] trasforma A in V7 di D con un solo dito!)`,
+              tip: 'Il trucco chitarristico di <em>"can\'t you see?"</em> è geniale: tieni fermo <code>A</code> e <strong>solleva solo il dito dalla 3ª corda (<code>G:2 → G:0</code>)</strong> per liberare il <strong><code>Sol</code> a vuoto</strong> — la 7ª minore di <code>A7</code> che ti riporta istantaneamente a casa su <code>D</code>!'
+            },
+            {
+              title: '3) Ritornelli 1, 2 & 3 (in D) — Sequenza Lirica & Basso Cantabile G → D/F# → Bm → Em7',
+              badge: 'Bm – F#m – G – D  |  G – D/F# – Bm – Em7 – A7 – D',
+              tab: `   Bm ("Bring it back")  F#m ("bring it back")  G ("Don't take it away...")  D ("...from me")
+e|-------2------------|-------2--------------|-------3------------------|-------2------------|
+B|-----3---3----------|-----2---2------------|-----0---0----------------|-----3---3----------|
+G|---4-------4--------|---2-------2----------|---0-------0--------------|---2-------2--------|
+D|---4---------4------|---4---------4--------|---0---------0------------|-0-----------0------|
+A|-2------------------|----------------------|--------------------------|--------------------|
+E|--------------------|-2--------------------|-3------------------------|--------------------|
+
+   G ("Because you")  D/F# ("don't")  Bm ("know")     Em7 ("What it")  A7 ("means to")  D ("me")
+e|-------3----------|-------2-------|-------2-------|-------0--------|-------0--------|-------2--------|
+B|-----0---0--------|-----3---3-----|-----3---3-----|-----3---3------|-----2---2------|-----3---3------|
+G|---0--------------|---2-----------|---4-------4---|---0------------|---0------------|---2-------2----|
+D|------------------|---0-----------|---4-----------|---2------------|---2------------|-0-----------0--|
+A|------------------|---------------|-2-------------|----------------|-0--------------|----------------|
+E|-3----------------|-2-------------|---------------|-0--------------|----------------|----------------|
+   Basso cantabile:   G (E:3) ──► F# (E:2!) ──► B (A:2) ──► E (E:0) ──► A (A:0) ──► D (D:0)!`,
+              tip: 'Su <strong><code>D/F#</code> (<em>"don\'t"</em>)</strong> aggancia il <strong>2º tasto della 6ª corda col pollice sinistro</strong> (<code>2-x-0-2-3-2</code>) oppure con l\'indice, lasciando libera la mano per scendere subito su <code>Bm</code>: la linea di basso <code>G → F# → B → E → A → D</code> suona come un violoncello barocco!'
+            },
+            {
+              title: '4) Bridge Romantico — Dominanti Secondarie F#7 & Discesa di Basso Brian May (F#m → F#m/E → B7/D# → Em)',
+              badge: 'F#7 (A# su G:3!)  ·  F#m → F#m/E → B7/D# (x-x-1-2-0-2!) → Em → A7 → D',
+              tab: `   Bm ("You will...")  F#m ("When this...")  G ("And everything's...")  D ("...way")  F#7 (III7 = V7/vi!)
+e|-------2----------|-------2-------------|-------3------------------|-----2-------|-------2-----------|
+B|-----3---3--------|-----2---2-----------|-----0---0----------------|---3---3-----|-----2---2---------|
+G|---4-------4------|---2-------2---------|---0-------0--------------|-2-------2---|---3-------3-------|
+D|---4--------------|---4-----------------|---0----------------------|-0-----------|---2---------2-----|
+A|-2----------------|---------------------|--------------------------|-------------|-------------------|
+E|------------------|-2-------------------|-3------------------------|-------------|-2-----------------|
+                                                                                     (G:3 = A# → B!)
+
+   Bm ("When I grow...") F#m ("I will be...") F#m/E (basso E!)  B7/D# ("...at your side") Em ("how I still") A7 ("love you") D
+e|-------2-------------|-------2------------|-------2---------|-------2----------------|-------0----------|-------0------|---2---|
+B|-----3---3-----------|-----2---2----------|-----2---2-------|-----0---0--------------|-----0---0--------|-----2---2----|---3---|
+G|---4-------4---------|---2-------2--------|---2-------2-----|---2-------2------------|---0-------0------|---0-------0--|---2---|
+D|---4-----------------|---4----------------|---4-------------|-1-----------1----------|---2--------------|---2----------|-0-0---|
+A|-2-------------------|--------------------|-----------------|------------------------|------------------|-0------------|-------|
+E|---------------------|-2------------------|-0---------------|------------------------|-0----------------|--------------|-------|
+   Basso Brian May:      F# (E:2) ──────────► E (E:0) ────────► D# (D:1!) ────────────► E (E:0!) ────────► A (A:0) ────► D (D:0)`,
+              tip: 'Guarda la magia di <strong><code>B7/D# (x-x-1-2-0-2)</code></strong> su <em>"at your side"</em>: 3 sole dita comodissime (indice su <code>D:1 = D#</code>, medio su <code>G:2 = A</code>, anulare su <code>e:2 = F#</code>, con <code>B:0</code> a vuoto!). Se preferisci un suono ancora più pieno, aggiungi il medio su <code>A:2</code> suonando il classico <strong><code>B7 (x-2-1-2-0-2)</code></strong>!'
+            },
+            {
+              title: '5) Outro Intimo — Prestito Modale Gm (iv!) → D & Variante Pedale Gm/D → D',
+              badge: 'Bm – F#m – Em – Gm (iv!) – D  ·  Semitono magico Bb (G:3) → A (G:2)!',
+              tab: `   Bm ("Love of my life")  F#m ("Love of my life")  Em ("Ooh...")    Gm (iv! 3-5-5-3-3-3)   D (ritardando!)
+e|-------2--------------|-------2----------------|-------0--------|-------3--------------|---2-------------|
+B|-----3---3------------|-----2---2--------------|-----0---0------|-----3---3------------|---3-------------|
+G|---4-------4----------|---2-------2------------|---0-------0----|---3-------3----------|---2-------------|
+D|---4---------4--------|---4---------4----------|---2---------2--|---5---------5--------|-0-0-------------|
+A|-2--------------------|------------------------|----------------|---5------------------|-----------------|
+E|----------------------|-2----------------------|-0--------------|-3--------------------|-----------------|
+
+   VARIANTE BRIAN MAY SENZA BARRÈ SUL FINALE (Pedale D a vuoto: Gm/D → D — 1 semitono di brivido!)
+   Em ("Ooh...")         Gm/D (x-x-0-3-3-3: Bb su G:3!)            D (x-x-0-2-3-2: A su G:2!)
+e|-------0--------------|-------3-------3------------------------|---2-----------------------|
+B|-----0---0------------|-----3---3---3---3----------------------|---3-----------------------|
+G|---0-------0----------|---3-------3-------3--------------------|---2-----------------------|
+D|---2---------2--------|-0--------------------------------------|-0-0-----------------------|
+A|----------------------|----------------------------------------|---------------------------|
+E|-0--------------------|----------------------------------------|---------------------------|
+   Voce interna:          B (B:0) ──► Bb (G:3!) ──────────────────► A (G:2) + F# (e:2)!`,
+              tip: 'Prova la <strong>variante senza barrè <code>Gm/D (x-x-0-3-3-3) → D (x-x-0-2-3-2)</code></strong> nell\'ultimissima battuta: la 4ª corda <code>D</code> resta a vuoto come un pedale d\'arpa mentre <strong><code>Bb (G:3)</code> scende di un semitono su <code>A (G:2)</code></strong> e <strong><code>G (e:3)</code> scende su <code>F# (e:2)</code></strong>. Brivido assicurato!'
+            }
+          ],
+          tips: [
+            '<strong>Dinamica & Rubato (stile Wembley \'86):</strong> non suonarla a metronomo rigido! Rallenta leggermente (<em>ritardando</em>) su <strong><code>A7 → D</code></strong> (<em>"can\'t you see?"</em>), prima del Bridge su <strong><code>F#7</code></strong> e soprattutto sull\'ultimissimo <strong><code>Gm → D</code></strong> lasciando sfumare l\'accordo di <code>D</code>.',
+            '<strong>Zero plettro o plettro morbido / monetina?</strong> Brian May dal vivo usa spesso le dita (o il pollice + indice/medio) per la dolcezza dell\'arpeggio sulla 12 corde: con le <strong>dita (<code>p–i–m–a</code>)</strong> controlli perfettamente il volume del basso cantabile su <code>D/F#</code> e <code>B7/D#</code>.',
+            '<strong>Suona subito col video ufficiale!</strong> Clicca <strong>▶ Ascolta originale</strong> in alto (video ufficiale Queen live acustico in <strong>D</strong>) e seleziona la tonalità <strong>D (Facile)</strong> nello spartito: sei esattamente nella stessa tonalità della chitarra di Brian May!'
+          ]
+        }
       },
       {
         id: 'is-this-the-world-we-created-queen',
