@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.91
+            v1.92
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,17 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.91';
+    const APP_VERSION = 'v1.92';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.92',
+        date: '1 Gen 2027',
+        items: [
+          'Nuova Palestra Diminuiti & Semidiminuiti — aggiunti 5 brani iconici (#37–#41, ora 41 brani totali!): «I Will Survive» (Gloria Gaynor · Bm7b5), «Autumn Leaves» (Standard Jazz · F#m7b5), «Meraviglioso» (Domenico Modugno · G#dim7 ascendente), «Don\'t Know Why» (Norah Jones · Edim7 / C#dim7) e «My Way» (Frank Sinatra · Fdim7 / Ebdim7 discendente).',
+          'Tutti e 5 completi di Spartito a gradi, Analisi Armonica & Manico, TAB Fingerstyle, Basso 4c, Storia, Traduzione/Significato, nuovi voicing in VOICING_DB e link YouTube ufficiali.'
+        ]
+      },
       {
         version: 'v1.91',
         date: '1 Gen 2027',
@@ -2281,6 +2289,26 @@
       ],
       'Em/B': [
         { label: 'Aperto (x-2-2-0-0-0)', zone: 'open', frets: [-1,2,2,0,0,0], formula: '5 - 1 - b3 - 5 - 1', tip: 'Em in 2º rivolto col B al basso (discesa C → Em/B → Am).' }
+      ],
+      'Abdim7': [
+        { label: 'G#dim7 / Abdim7 6ª corda (4-x-3-4-3-x)', zone: 'open', frets: [4,-1,3,4,3,-1], formula: '1 - bb7 - b3 - b5', tip: 'Enarmonico di G#dim7 (G#–F–B–D): ponte cromatico perfetto G → G#dim7 → Am7!' },
+        { label: '4 corde acute (x-x-6-7-6-7)', zone: 'mid', frets: [-1,-1,6,7,6,7], formula: '1 - b5 - bb7 - b3', tip: 'Forma a zig-zag simmetrica ogni 3 tasti (tasti 0, 3, 6, 9)!' }
+      ],
+      'Edim7': [
+        { label: 'Zig-zag 4 corde acute (x-x-2-3-2-3)', zone: 'open', frets: [-1,-1,2,3,2,3], formula: '1 - b5 - bb7 - b3', tip: 'Forma jolly simmetrica: E–Bb–C#–G! Spostala avanti di 3 tasti per rivoltarla.' },
+        { label: 'Aperto 6ª corda (0-1-2-0-2-0)', zone: 'mid', frets: [0,1,2,0,2,0], formula: '1 - b5 - 1 - b3 - bb7 - 1', tip: 'Edim7 aperto risonante con Mi al basso.' }
+      ],
+      'Fdim7': [
+        { label: 'Zig-zag 4 corde acute (x-x-3-4-3-4)', zone: 'open', frets: [-1,-1,3,4,3,4], formula: '1 - b5 - bb7 - b3', tip: 'Diminuito discendente di My Way in D: F#m → Fdim7 → Em7!' },
+        { label: '6ª corda (1-x-0-1-0-1)', zone: 'mid', frets: [1,-1,0,1,0,1], formula: '1 - bb7 - b3 - b5 - 1', tip: 'Voicing aperto facilissimo con corde D e B a vuoto.' }
+      ],
+      'Bb/F': [
+        { label: 'Compatto 4 corde (x-x-3-3-3-1)', zone: 'open', frets: [-1,-1,3,3,3,1], formula: '5 - 1 - 3 - 5', tip: 'Bb in 2º rivolto col Fa al basso: fluidissimo dopo Edim7 in Don\'t Know Why!' },
+        { label: 'Barrè pieno (1-1-3-3-3-1)', zone: 'mid', frets: [1,1,3,3,3,1], formula: '5 - 1 - 5 - 1 - 3 - 5', tip: 'Versione piena a 6 corde con basso F.' }
+      ],
+      'F7sus4': [
+        { label: 'Compatto (x-x-3-3-4-1)', zone: 'open', frets: [-1,-1,3,3,4,1], formula: '1 - 4 - b7 - 1', tip: 'Dominante sospesa morbida in Bb (F7sus4 → F7 → Bb).' },
+        { label: 'Barrè 1º tasto (1-3-1-3-1-1)', zone: 'mid', frets: [1,3,1,3,1,1], formula: '1 - 5 - b7 - 4 - 5 - 1', tip: 'Forma barrè completa di F7sus4.' }
       ]
     };
 
@@ -8479,6 +8507,620 @@ E|------------------------------|------------------------------------|`,
                         "<strong>Trucco zero-barrè:</strong> imposta la tonalità su <strong>Am</strong> in alto e metti il <strong>Capo al 5º tasto</strong>: suoni <code>Dm7 – G7 – Am7 – Cmaj7 – Fmaj7 – Bm7b5 – E7</code> con corde aperte e suoni esattamente in tonalità originale <code>Dm</code> sul film!"
                   ]
             }
+      },
+      {
+            "id": "i-will-survive-gloria-gaynor",
+            "youtubeUrl": "https://youtu.be/6dYWe1c3OyU",
+            "title": "I Will Survive",
+            "artist": "Gloria Gaynor (1978 · Disco / Soul)",
+            "category": "analisi",
+            "addedOrder": 37,
+            "lyricsComplete": false,
+            "isMinorKey": true,
+            "originalKey": "A",
+            "easyKey": "A",
+            "meter": "4/4",
+            "bpm": 117,
+            "tags": [
+                  "Circolo delle Quinte",
+                  "Semidiminuito Bm7b5 (iiø7)",
+                  "Minore Armonica E7",
+                  "Palestra m7b5"
+            ],
+            "concepts": [
+                  "diminuito-vs-semidiminuito",
+                  "line-cliche-circolo-quinte",
+                  "tre-scale-minori"
+            ],
+            "meta": {
+                  "keyDesc": "La Minore (Am — 0 alterazioni in chiave · sensibile G# su E7)",
+                  "meterDesc": "4/4 disco-funk energico · ~117 BPM (1 accordo per battuta!)",
+                  "structure": "Intro rubato – Strofa/Ritornello in loop continuo di 8 battute (Circolo delle Quinte)",
+                  "conceptsText": "Circolo delle quinte completo in minore (i–iv–bVII–bIII–bVI–iiø7–V7), Semidiminuito Bm7b5 (iiø7) a zig-zag (x-2-3-2-3-x), Dominante armonica Esus4→E7"
+            },
+            "readingTip": "La <strong>palestra #1 in assoluto per memorizzare il semidiminuito <code>Bm7b5</code></strong>! Tutto il brano gira sullo stesso identico loop di <strong>8 battute</strong> (il Circolo delle Quinte di La minore): <code>Am → Dm → G → C → F → Bm7b5 → Esus4 → E7</code>. In 10 minuti il passaggio <code>F → Bm7b5 (x-2-3-2-3-x) → E7</code> ti diventa automatico!",
+            "summaryGrid": [
+                  {
+                        "title": "Giro Completo del Brano (8 Battute — Circolo delle Quinte in Am)",
+                        "badge": "i – iv – bVII – bIII – bVI – iiø7 (Bm7b5!) – Vsus4 – V7|harm",
+                        "variant": "home",
+                        "cue": "1 battuta per ogni accordo, si ripete ipnoticamente per tutta la canzone!",
+                        "grid": "Gradi:  | i (Am)  | iv (Dm) | bVII (G) | bIII (C) | bVI (F) | iiø7 (Bm7b5!) | Vsus4 (Esus4) | V7 (E7!) |\nIn Am:  | Am      | Dm      | G        | C        | F       | Bm7b5         | Esus4         | E7       |\nIn Em:  | Em      | Am      | D        | G        | C       | F#m7b5        | Bsus4         | B7       |"
+                  }
+            ],
+            "transpositionTable": {
+                  "keys": [
+                        {
+                              "root": "A",
+                              "label": "In Am (Orig. · Top!)"
+                        },
+                        {
+                              "root": "E",
+                              "label": "In Em (F#m7b5!)"
+                        },
+                        {
+                              "root": "D",
+                              "label": "In Dm (Em7b5!)"
+                        },
+                        {
+                              "root": "C",
+                              "label": "In Cm (Dm7b5!)"
+                        }
+                  ],
+                  "rows": [
+                        {
+                              "degree": "i – iv – bVII – bIII",
+                              "role": "Prima metà Circolo Quinte",
+                              "chords": [
+                                    "Am – Dm – G – C",
+                                    "Em – Am – D – G",
+                                    "Dm – Gm – C – F",
+                                    "Cm – Fm – Bb – Eb"
+                              ]
+                        },
+                        {
+                              "degree": "bVI – ii7b5 – Vsus4 – V7",
+                              "role": "Chiusura col Semidiminuito!",
+                              "chords": [
+                                    "F – Bm7b5 – Esus4 – E7",
+                                    "C – F#m7b5 – Bsus4 – B7",
+                                    "Bb – Em7b5 – Asus4 – A7",
+                                    "Ab – Dm7b5 – Gsus4 – G7"
+                              ]
+                        }
+                  ]
+            },
+            "transpositionTip": "<strong>Resta in Am originale!</strong> È già comodissima sulla chitarra e ti allena la forma madre a zig-zag <code>Bm7b5 (x-2-3-2-3-x)</code>. Quando ti senti sicuro, prova <strong>In Em</strong> per allenare anche il semidiminuito con tonica sulla 6ª corda (<code>F#m7b5 = 2-x-2-2-1-x</code>)!",
+            "body": "## Intro (Piano rubato → ingresso groove disco)\n[i]At first I was afraid, [iv]I was petrified\n[bVII]Kept thinking I could never live [bIII]without you by my side\n[bVI]But then I spent so many nights [ii7b5]thinking how you did me wrong\n[Vsus4]And I grew strong, [V7|harm]and I learned how to get along\n\n## Strofa 1 — Ingresso ritmica piena (1 battuta per accordo!)\n[i]And so you're back [iv]from outer space\n[bVII]I just walked in to find you here [bIII]with that sad look upon your face\n[bVI]I should have changed that stupid lock, [ii7b5]I should have made you leave your key\n[Vsus4]If I'd known for just one second [V7|harm]you'd be back to bother me\n\n## Ritornello — Esplosione sul Circolo delle Quinte\n[i]Go on now, go, [iv]walk out the door\n[bVII]Just turn around now [bIII]'cause you're not welcome anymore\n[bVI]Weren't you the one who tried to [ii7b5]hurt me with goodbye?\n[Vsus4]Did you think I'd crumble? [V7|harm]Did you think I'd lay down and die?\n[i]Oh no, not I, [iv]I will survive\n[bVII]Oh, as long as I know how to love, [bIII]I know I'll stay alive\n[bVI]I've got all my life to live, [ii7b5]and I've got all my love to give\n[Vsus4]And I'll survive, [V7|harm]I will survive, hey hey!",
+            "notes": [
+                  {
+                        "title": "1. Perché è la miglior palestra al mondo per il Semidiminuito (Bm7b5)",
+                        "items": [
+                              "Ogni 8 battute la musica percorre l'intero <strong>Circolo delle Quinte diatonico</strong> di La minore: ogni accordo scende di una 5ª giusta (<code>A → D → G → C → F → B → E → A</code>).",
+                              "Tra <code>F</code> e <code>B</code> c'è un intervallo di 5ª diminuita (tritono): ecco perché sul 2º grado di La minore nasce naturalmente il <strong>semidiminuito <code>Bm7b5 (B – D – F – A)</code></strong>, che prepara la dominante <code>Esus4 → E7</code>!"
+                        ]
+                  },
+                  {
+                        "title": "2. Voicing Base vs Funk-Disco & Trucco Zig-Zag su Bm7b5",
+                        "items": [
+                              "<strong>Versione Base (acustica):</strong> <code>Am (x-0-2-2-1-0)</code> → <code>Dm (x-x-0-2-3-1)</code> → <code>G (3-2-0-0-0-3)</code> → <code>C (x-3-2-0-1-0)</code> → <code>Fmaj7 (x-x-3-2-1-0)</code> → <strong><code>Bm7b5 (x-2-3-2-3-x)</code></strong> → <code>Esus4 (0-2-2-2-0-0)</code> → <code>E7 (0-2-0-1-0-0)</code>.",
+                              "<strong>Trucco per non bloccarti su <code>Bm7b5</code>:</strong> usa <code>Fmaj7 (x-x-3-2-1-0)</code> o <code>F (x-3-3-2-1-x)</code> → passando a <strong><code>Bm7b5 (x-2-3-2-3-x)</code></strong> l'anulare resta su <code>D:3</code> e il medio resta su <code>G:2</code>! Cambi solo indice e mignolo!"
+                        ]
+                  }
+            ],
+            "fingerstyleGuide": {
+                  "badge": "Palestra Ritmica & Voicing Zig-Zag Bm7b5 (Am · 117 BPM)",
+                  "intro": "Esercitati prima lentamente (75 BPM) sulle battute 5–8 (<code>Fmaj7 → Bm7b5 → Esus4 → E7</code>) finché il cambio su <code>Bm7b5</code> diventa fluido senza guardare la mano sinistra.",
+                  "sections": [
+                        {
+                              "title": "Passaggio Chiave — Fmaj7 → Bm7b5 (zig-zag!) → Esus4 → E7 → Am",
+                              "badge": "bVI – iiø7 – Vsus4 – V7|harm – i",
+                              "tab": "   Fmaj7          Bm7b5 (2-3-2-3!) Esus4          E7             Am\ne|-0------------|----------------|--------------|--------------|--------------|\nB|-1------------|---3------------|---0----------|---0----------|---1----------|\nG|-2------------|---2------------|---2----------|---1----------|---2----------|\nD|-3------------|---3------------|---2----------|---0----------|---2----------|\nA|--------------|-2--------------|---2----------|---2----------|-0------------|\nE|--------------|----------------|-0------------|-0------------|--------------|\n   bVI            iiø7 (zig-zag!)  Vsus4          V7 (G#!)       i (casa!)",
+                              "tip": "Nota le <strong>due dita perno</strong> tra <code>Fmaj7</code> e <code>Bm7b5</code>: <code>D:3</code> (nota F) e <code>G:2</code> (nota A) restano esattamente sugli stessi tasti!"
+                        }
+                  ],
+                  "tips": [
+                        "<strong>Groove disco con la destra:</strong> accentua il 2 e il 4 con un leggero stoppato (<em>chicka</em>) sulle corde acute per ricreare il tiro funky degli anni '70."
+                  ]
+            }
+      },
+      {
+            "id": "autumn-leaves-jazz-standard",
+            "youtubeUrl": "https://youtu.be/dGF4KJZxSv0",
+            "title": "Autumn Leaves",
+            "artist": "Joseph Kosma / Nat King Cole (1945 · Standard Jazz)",
+            "category": "analisi",
+            "addedOrder": 38,
+            "lyricsComplete": false,
+            "isMinorKey": true,
+            "originalKey": "E",
+            "easyKey": "E",
+            "meter": "4/4 (swing)",
+            "bpm": 112,
+            "tags": [
+                  "Standard Jazz #1",
+                  "iiø7–V7–i (F#m7b5)",
+                  "ii–V–I Maggiore + Minore",
+                  "Circolo delle Quinte"
+            ],
+            "concepts": [
+                  "diminuito-vs-semidiminuito",
+                  "cadenza-autentica-tritono",
+                  "tre-scale-minori"
+            ],
+            "meta": {
+                  "keyDesc": "Mi Minore (Em — 1 diesis, F#) · alternanza perfetta col Relativo Maggiore Sol (Gmaj7)",
+                  "meterDesc": "4/4 swing medio-lento · ~112 BPM (ballad o medium swing)",
+                  "structure": "A (8 batt.) – A (8 batt.) – B (8 batt.) – C (8 batt.) = 32 battute standard",
+                  "conceptsText": "Coppia didattica perfetta: ii–V–I in Maggiore (Am7–D7–Gmaj7) subito seguito da iiø7–V7–i in Minore (F#m7b5–B7–Em), Voicing m7b5 sulla 6ª corda (2-x-2-2-1-x)"
+            },
+            "readingTip": "Se esiste <strong>un solo brano</strong> che tutti i maestri di chitarra danno per imparare jazz e semidiminuiti, è <em>Autumn Leaves</em>! Tutta la sezione A è formata da <strong>due blocchi gemelli</strong>: prima un <code>ii–V–I</code> luminoso in Sol Maggiore (<code>Am7 → D7 → Gmaj7 → Cmaj7</code>), poi subito un <strong><code>iiø7–V7–i</code> in Mi Minore (<code>F#m7b5 → B7 → Em</code>)</strong>!",
+            "summaryGrid": [
+                  {
+                        "title": "Sezione A (×2) — ii–V–I Maggiore + iiø7–V7–i Minore",
+                        "badge": "iv7 – bVII7 – bIIImaj7 – bVImaj7  |  iiø7 (F#m7b5!) – V7|harm (B7) – i (Em)",
+                        "variant": "home",
+                        "cue": "\"The falling leaves drift by the window...\" (8 battute, si ripete 2 volte)",
+                        "grid": "Gradi:  | iv7 (Am7) | bVII7 (D7) | bIIImaj7 (Gmaj7) | bVImaj7 (Cmaj7) |\n        | iiø7 (F#m7b5!) | V7|harm (B7) | i (Em) | i (Em) |"
+                  },
+                  {
+                        "title": "Sezione B — Parte dal Semidiminuito! (F#m7b5 → B7 → Em)",
+                        "badge": "iiø7 – V7|harm – i  |  iv7 – bVII7 – bIIImaj7",
+                        "variant": "mod",
+                        "cue": "\"Since you went away the days grow long...\"",
+                        "grid": "Gradi:  | iiø7 (F#m7b5!) | V7|harm (B7) | i (Em) | i (Em) |\n        | iv7 (Am7)      | bVII7 (D7)   | bIIImaj7 (Gmaj7) | bIIImaj7 (Gmaj7) |"
+                  },
+                  {
+                        "title": "Sezione C — Chiusura (\"But I miss you most of all, my darling...\")",
+                        "badge": "iiø7 – V7|harm – i7 – bVII7 – bVImaj7 – V7|harm – i",
+                        "variant": "modal",
+                        "cue": "Ritorno drammatico su Em passando ancora da F#m7b5 → B7",
+                        "grid": "Gradi:  | iiø7 (F#m7b5!) | V7|harm (B7) | i7 (Em7) | bVImaj7 (Cmaj7) |\n        | iiø7 (F#m7b5!) | V7|harm (B7) | i (Em)   | i (Em)          |"
+                  }
+            ],
+            "transpositionTable": {
+                  "keys": [
+                        {
+                              "root": "E",
+                              "label": "In Em (Real Book Chitarra!)"
+                        },
+                        {
+                              "root": "G",
+                              "label": "In Gm (Real Book Fiati)"
+                        },
+                        {
+                              "root": "A",
+                              "label": "In Am (Bm7b5 5ª corda!)"
+                        },
+                        {
+                              "root": "D",
+                              "label": "In Dm (Em7b5)"
+                        }
+                  ],
+                  "rows": [
+                        {
+                              "degree": "iv7 – bVII7 – bIIImaj7 – bVImaj7",
+                              "role": "Prima metà A (luce)",
+                              "chords": [
+                                    "Am7 – D7 – Gmaj7 – Cmaj7",
+                                    "Cm7 – F7 – Bbmaj7 – Ebmaj7",
+                                    "Dm7 – G7 – Cmaj7 – Fmaj7",
+                                    "Gm7 – C7 – Fmaj7 – Bbmaj7"
+                              ]
+                        },
+                        {
+                              "degree": "ii7b5 – V7|harm – i",
+                              "role": "Cadenza Minore Jazz (ø7!)",
+                              "chords": [
+                                    "F#m7b5 – B7 – Em",
+                                    "Am7b5 – D7 – Gm",
+                                    "Bm7b5 – E7 – Am",
+                                    "Em7b5 – A7 – Dm"
+                              ]
+                        }
+                  ]
+            },
+            "transpositionTip": "<strong>Em</strong> è la tonalità regina per i chitarristi (corde a vuoto e posizioni comodissime tra 1º e 3º tasto): ti insegna il <strong>semidiminuito con tonica sulla 6ª corda (<code>F#m7b5 = 2-x-2-2-1-x</code>)</strong>. Se vuoi allenare anche quello sulla 5ª corda, clicca <strong>In Am</strong> (<code>Bm7b5 = x-2-3-2-3-x</code>)!",
+            "body": "## Sezione A1 — Le Foglie d'Autunno\n[iv7]The falling [bVII7]leaves [bIIImaj7]drift by my [bVImaj7]window\n[ii7b5]The autumn [V7|harm]leaves [i]of red and gold\n\n## Sezione A2 — Ripresa del Tema\n[iv7]I see your [bVII7]lips, [bIIImaj7]the summer [bVImaj7]kisses\n[ii7b5]The sunburned [V7|harm]hands [i]I used to hold\n\n## Sezione B — Si parte dal Semidiminuito!\n[ii7b5]Since you went a[V7|harm]way, [i]the days grow long\n[iv7]And soon I'll [bVII7]hear [bIIImaj7]old winter's song\n\n## Sezione C — Chiusura Malinconica\n[ii7b5]But I miss you [V7|harm]most of all, my [i7]darling  [bVImaj7]\n[ii7b5]When autumn [V7|harm]leaves [i]start to fall",
+            "notes": [
+                  {
+                        "title": "1. Il Semidiminuito sulla 6ª Corda: F#m7b5 (2-x-2-2-1-x)",
+                        "items": [
+                              "In <em>I Will Survive</em> hai imparato il semidiminuito sulla 5ª corda (<code>Bm7b5 = x-2-3-2-3-x</code>); in <em>Autumn Leaves</em> impari la <strong>seconda forma fondamentale</strong>, con tonica sulla <strong>6ª corda</strong>: <strong><code>F#m7b5 = 2-x-2-2-1-x</code></strong> (note <code>F# – E – A – C</code> = <code>1 – b7 – b3 – b5</code>).",
+                              "Con queste sole <strong>2 forme</strong> (5ª corda e 6ª corda) puoi suonare qualsiasi accordo <code>m7b5</code> in tutte le 12 tonalità!"
+                        ]
+                  },
+                  {
+                        "title": "2. Voice Leading Morbidissimo (zero salti!)",
+                        "items": [
+                              "Suona al 2º tasto: <code>Cmaj7 (x-3-2-0-0-0)</code> → <strong><code>F#m7b5 (2-x-2-2-1-x)</code></strong> → <code>B7 (x-2-1-2-0-2)</code> → <code>Em (0-2-2-0-0-0)</code>.",
+                              "<strong>Improvvisazione facile:</strong> su quasi tutto il brano funziona la scala di <strong>Mi minore naturale / Sol maggiore</strong>; quando arriva <strong><code>B7</code></strong>, fai cantare la sensibile <strong><code>D#</code></strong> (<code>G:8</code> o <code>B:4</code>, scala di Mi minore armonica) che risolve di mezzo tono su <code>E</code>!"
+                        ]
+                  }
+            ],
+            "fingerstyleGuide": {
+                  "badge": "Shell Voicings Jazz in Em (F#m7b5 6ª corda · 112 BPM swing)",
+                  "intro": "Accompagna in stile <em>Freddie Green / bossa lenta</em>: pizzica 4 corde insieme sul primo e terzo battito lasciando respirare gli accordi di settima.",
+                  "sections": [
+                        {
+                              "title": "Sezione A — Am7 → D7 → Gmaj7 → Cmaj7 → F#m7b5 (ø7!) → B7 → Em",
+                              "badge": "iv7 – bVII7 – bIIImaj7 – bVImaj7 – iiø7 – V7|harm – i",
+                              "tab": "   Am7         D7          Gmaj7       Cmaj7       F#m7b5 (ø7!) B7          Em\ne|-----------|-----------|-----------|-----------|------------|-----------|-----------|\nB|---1---1---|---1---1---|---0---0---|---0---0---|---1---1----|---0---0---|---0---0---|\nG|---0---0---|---2---2---|---0---0---|---0---0---|---2---2----|---2---2---|---0---0---|\nD|---2---2---|-0---------|---0---0---|---2---2---|---2---2----|---1---1---|---2---2---|\nA|-0---------|-----------|-----------|-3---------|------------|-2---------|-----------|\nE|-----------|-----------|-3---------|-----------|-2----------|-----------|-0---------|",
+                              "tip": "Su <code>F#m7b5 (2-x-2-2-1-x)</code> usa: medio su <code>E:2</code>, anulare su <code>D:2</code>, mignolo su <code>G:2</code> e indice su <code>B:1</code> (la <code>b5</code> = C!). Una volta presa la mano è comodissima!"
+                        }
+                  ],
+                  "tips": [
+                        "<strong>Esercizio d'oro:</strong> metti in loop solo le ultime 4 battute (<code>F#m7b5 → B7 → Em</code>) per 3 minuti al giorno: è la base del 70% del repertorio jazz e bossa nova!"
+                  ]
+            }
+      },
+      {
+            "id": "meraviglioso-domenico-modugno",
+            "youtubeUrl": "https://youtu.be/DqWBXzuKi74",
+            "title": "Meraviglioso",
+            "artist": "Domenico Modugno / Negramaro (1968 · Cantautorato Italiano)",
+            "category": "analisi",
+            "addedOrder": 39,
+            "lyricsComplete": false,
+            "isMinorKey": false,
+            "originalKey": "G",
+            "easyKey": "G",
+            "meter": "4/4",
+            "bpm": 84,
+            "tags": [
+                  "Diminuito Ascendente G#dim7",
+                  "Ponte Cromatico I→#i°7→ii",
+                  "Prestito Modale iv (Cm)",
+                  "Classico Italiano"
+            ],
+            "concepts": [
+                  "diminuito-vs-semidiminuito",
+                  "prestito-modale-iv-minore",
+                  "dominante-secondaria"
+            ],
+            "meta": {
+                  "keyDesc": "Sol Maggiore (G — 1 diesis, F#) · ponte cromatico G#dim7 & prestito iv (Cm)",
+                  "meterDesc": "4/4 ballata cantautorale · ~84 BPM (versione Modugno / Negramaro)",
+                  "structure": "Strofa (basso cromatico G→G#→A) – Pre-ritornello – Ritornello (\"Meraviglioso...\")",
+                  "conceptsText": "Diminuito cromatico ascendente I → #i°7 → ii7 (G → G#dim7/Abdim7 → Am7), Dominante secondaria II7 (A7 → D7), Prestito modale Eolio IV → iv (C → Cm → G)"
+            },
+            "readingTip": "La canzone italiana più facile e memorabile per imparare il <strong>diminuito ascendente (<code>G → G#dim7 → Am7</code>)</strong>! Senti subito come il basso sale di mezzo tono alla volta (<code>G → G# → A</code>) trasformando un giro banalissimo (<code>G → Am7</code>) in pura poesia.",
+            "summaryGrid": [
+                  {
+                        "title": "Strofa — Il Ponte Cromatico Ascendente (G → G#dim7 → Am7 → D7)",
+                        "badge": "I – #i°7 (Ab°7/G#°7!) – ii7 – V7",
+                        "variant": "mod",
+                        "cue": "\"È vero credi è accaduto di notte su di un ponte...\"",
+                        "grid": "Gradi:  | I (G) | #i°7 (G#dim7!) | ii7 (Am7) | V7 (D7) |\nIn G:   | G     | Abdim7 (=G#°7) | Am7       | D7      |\nBasso:  | G  →  | G# (semitono!) | A      →  | D       |"
+                  },
+                  {
+                        "title": "Ritornello — Apertura & Prestito Modale Minore (C → Cm → G)",
+                        "badge": "I – #i°7 – ii7 – V7  |  IV – iv (Cm!) – I – vi7 – ii7 – V7",
+                        "variant": "modal",
+                        "cue": "\"Meraviglioso, ma come non ti accorgi di quanto il mondo sia meraviglioso...\"",
+                        "grid": "Gradi:  | I (G)  | #i°7 (G#°7) | ii7 (Am7) | V7 (D7) |\n        | IV (C) | iv (Cm!)    | I (G)     | II7 (A7)| V7 (D7) |"
+                  }
+            ],
+            "transpositionTable": {
+                  "keys": [
+                        {
+                              "root": "G",
+                              "label": "In G (Orig. · 0 barrè!)"
+                        },
+                        {
+                              "root": "C",
+                              "label": "In C (C → C#dim7 → Dm7)"
+                        },
+                        {
+                              "root": "D",
+                              "label": "In D (D → D#dim7 → Em7)"
+                        },
+                        {
+                              "root": "A",
+                              "label": "In A (A → A#dim7 → Bm7)"
+                        }
+                  ],
+                  "rows": [
+                        {
+                              "degree": "I – #i°7 – ii7 – V7",
+                              "role": "Ponte cromatico firma!",
+                              "chords": [
+                                    "G – G#dim7 – Am7 – D7",
+                                    "C – C#dim7 – Dm7 – G7",
+                                    "D – D#dim7 – Em7 – A7",
+                                    "A – A#dim7 – Bm7 – E7"
+                              ]
+                        },
+                        {
+                              "degree": "IV – iv – I",
+                              "role": "Colore malinconico (prestito!)",
+                              "chords": [
+                                    "C – Cm – G",
+                                    "F – Fm – C",
+                                    "G – Gm – D",
+                                    "D – Dm – A"
+                              ]
+                        }
+                  ]
+            },
+            "transpositionTip": "<strong>In G originale</strong> è già comodissima! Usa <code>G#dim7 (4-x-3-4-3-x)</code> sulla 6ª corda (il basso sale liscio <code>E:3 → E:4 → A:0</code>!) oppure la forma jolly sulle 4 corde acute <code>x-x-0-1-0-1</code> (= <code>D – G# – B – F</code>, zero sforzo!).",
+            "body": "## Strofa 1 — Il Ponte Cromatico (G → G#dim7 → Am7 → D7)\n[I]È vero, credi, è acca[biidim7|secdom]duto di [ii7]notte su di un [V7]ponte\n[ii7]Guardando l'acqua [V7]scura con la [I]dannata voglia  [biidim7|secdom]\n[ii7]Di fare un tuffo [V7]giù...  [I]  [V7]\n\n## Pre-Ritornello — Salita Emotiva\n[I]D'un tratto qualcuno [biidim7|secdom]alle mie [ii7]spalle forse un [V7]angelo\n[IV]Vestito da pas[iv]sante mi por[I]tò via dicendomi  [II7|secdom]  [V7]\n\n## Ritornello — \"Meraviglioso!\"\n[I]Meravi[biidim7|secdom]glioso...  [ii7]ma come non ti ac[V7]corgi\n[ii7]Di quanto il mondo [V7]sia meravi[I]glioso?  [V7]\n[I]Meravi[biidim7|secdom]glioso...  [ii7]perfino il tuo do[V7]lore\n[IV]Potrà guarire [iv]poi, meravi[I]glioso  [vi7]  [ii7]  [V7]  [I]",
+            "notes": [
+                  {
+                        "title": "1. Il Diminuito di Passaggio più Famoso del Pop (I → #i°7 → ii7)",
+                        "items": [
+                              "Tra <code>G</code> (`I`) e <code>Am7</code> (`ii7`) c'è un tono intero: inserire <strong><code>G#dim7</code></strong> (scritto enarmonicamente <code>Abdim7</code>) riempie quel vuoto con un basso cromatico <code>G → G# → A</code>.",
+                              "Perché funziona così bene? Perché <code>G#dim7 (G# – B – D – F)</code> è esattamente un <strong><code>E7b9</code> senza la tonica <code>E</code></strong>, cioè la dominante secondaria di <code>Am7</code>!"
+                        ]
+                  },
+                  {
+                        "title": "2. Due Modi Facilissimi di Suonare G#dim7 sulla Chitarra",
+                        "items": [
+                              "<strong>Versione ultra-facile (2 dita, corde a vuoto!):</strong> <code>x-x-0-1-0-1</code> (note <code>D – G# – B – F</code> = <code>G#dim7</code> rivoltato!). Passare da <code>G</code> a <code>x-x-0-1-0-1</code> e poi ad <code>Am7 (x-0-2-0-1-0)</code> è un gioco da ragazzi!",
+                              "<strong>Versione con basso G# (la più bella!):</strong> <code>G (3-2-0-0-0-3)</code> → <strong><code>G#dim7 (4-x-3-4-3-x)</code></strong> → <code>Am7 (x-0-2-0-1-0)</code> → <code>D7 (x-x-0-2-1-2)</code>."
+                        ]
+                  }
+            ],
+            "fingerstyleGuide": {
+                  "badge": "Ponte Cromatico G → G#dim7 → Am7 → D7 (2 versioni · G · 84 BPM)",
+                  "intro": "Prima prova la versione con <code>G#dim7 (4-x-3-4-3-x)</code> per sentire il basso <code>G → G# → A</code>; se ti stanca, usa la versione ultra-facile <code>x-x-0-1-0-1</code>.",
+                  "sections": [
+                        {
+                              "title": "Giro Firma — G → G#dim7 → Am7 → D7 (con basso cromatico!)",
+                              "badge": "I – #i°7 – ii7 – V7",
+                              "tab": "   G             G#dim7 (4-x-3-4-3-x) Am7           D7\ne|---3---------|--------------------|---0---------|---2---------|\nB|---0---------|---3----------------|---1---------|---1---------|\nG|---0---------|---4----------------|---0---------|---2---------|\nD|---0---------|---3----------------|---2---------|-0-----------|\nA|-------------|--x-----------------|-0-----------|-------------|\nE|-3-----------|-4------------------|-------------|-------------|\n   G (I)         G# (#i°7!)           A (ii7)       D (V7)",
+                              "tip": "Nota che su <code>G#dim7 (4-x-3-4-3-x)</code> l'anulare (<code>G:4</code>) e il mignolo/medio disegnano una forma compatta: poi liberi tutto e cadi comodamente su <code>Am7 (x-0-2-0-1-0)</code>!"
+                        }
+                  ],
+                  "tips": [
+                        "<strong>Senti anche il <code>C → Cm → G</code> nel Ritornello:</strong> è la stessa cadenza plagale minore che hai studiato in <em>Too Much Love Will Kill You</em>!"
+                  ]
+            }
+      },
+      {
+            "id": "dont-know-why-norah-jones",
+            "youtubeUrl": "https://youtu.be/tO4dxvguQDk",
+            "title": "Don't Know Why",
+            "artist": "Norah Jones (2002 · Come Away With Me · Jesse Harris)",
+            "category": "analisi",
+            "addedOrder": 40,
+            "lyricsComplete": false,
+            "isMinorKey": false,
+            "originalKey": "Bb",
+            "easyKey": "G",
+            "meter": "4/4",
+            "bpm": 88,
+            "tags": [
+                  "Diminuito #iv°7 (Edim7 / C#dim7)",
+                  "Jazz-Pop Acustico",
+                  "Dominante I7 → IVmaj7",
+                  "Grammy Song of the Year"
+            ],
+            "concepts": [
+                  "diminuito-vs-semidiminuito",
+                  "dominante-secondaria",
+                  "cadenza-autentica-tritono"
+            ],
+            "meta": {
+                  "keyDesc": "Si Bemolle Maggiore (Bb — 2 bemolli) · comodissima in G (Capo 3º = pitch originale!)",
+                  "meterDesc": "4/4 ballad jazz-pop morbida · ~88 BPM (feel terzinato leggero)",
+                  "structure": "Strofa A (8 batt.) – Strofa A2 – Bridge B (Cm7–F7–Bb) – Solo Piano – Strofa A3 & Outro",
+                  "conceptsText": "Diminuito cromatico IVmaj7 → #iv°7 → I/5 (Ebmaj7 → Edim7 → Bb/F, oppure in G: Cmaj7 → C#dim7 → G/D), Dominante secondaria I7 → IVmaj7, Sospensione V7sus4"
+            },
+            "readingTip": "Un capolavoro di eleganza per <strong>sentire il diminuito lento e pulito sull'acustica</strong>! Nel cuore di ogni strofa c'è la sequenza d'oro del soul/jazz: <code>Imaj7 → I7 → IVmaj7 → #iv°7 → I/5 → V7 → I</code>. Clicca <strong>Zero barrè = G</strong> (e metti il <strong>Capo al 3º tasto</strong> per suonare esattamente sul disco di Norah Jones con <code>C#dim7 = x-4-5-3-5-x</code>)!",
+            "summaryGrid": [
+                  {
+                        "title": "Strofa A — La Sequenza d'Oro (Imaj7 → I7 → IVmaj7 → #iv°7 → I/5 → V7 → I)",
+                        "badge": "Imaj7 – I7|secdom – IVmaj7 – #iv°7! – I/5 – V7 – I",
+                        "variant": "mod",
+                        "cue": "\"I waited 'til I saw the sun, I don't know why I didn't come...\"",
+                        "grid": "Gradi:  | Imaj7   I7    | IVmaj7   #iv°7!  | I/5    V7   | I       |\nIn Bb:  | Bbmaj7  Bb7   | Ebmaj7   Edim7!  | Bb/F   F7   | Bb      |\nIn G*:  | Gmaj7   G7    | Cmaj7    C#dim7! | G/D    D7   | G       |"
+                  },
+                  {
+                        "title": "Bridge B — Respiro sul ii7 – V7 – I (\"Out across the endless sea...\")",
+                        "badge": "vi7 – ii7 – V7 – I  |  ii7 – V7sus4 – V7",
+                        "variant": "home",
+                        "cue": "Cadenze ii–V–I morbide prima di rientrare sul tema",
+                        "grid": "Gradi:  | vi7   ii7  | V7    I    | vi7   ii7  | V7sus4  V7 |\nIn Bb:  | Gm7   Cm7  | F7    Bb   | Gm7   Cm7  | F7sus4  F7 |\nIn G*:  | Em7   Am7  | D7    G    | Em7   Am7  | D7sus4  D7 |"
+                  }
+            ],
+            "transpositionTable": {
+                  "keys": [
+                        {
+                              "root": "Bb",
+                              "label": "In Bb (Orig. Norah Jones)"
+                        },
+                        {
+                              "root": "G",
+                              "label": "In G (Capo 3º = Orig.!)"
+                        },
+                        {
+                              "root": "C",
+                              "label": "In C (Fmaj7 → F#dim7)"
+                        },
+                        {
+                              "root": "D",
+                              "label": "In D (Gmaj7 → G#dim7)"
+                        }
+                  ],
+                  "rows": [
+                        {
+                              "degree": "Imaj7 – I7 – IVmaj7 – #iv°7",
+                              "role": "Salita cromatica Strofa!",
+                              "chords": [
+                                    "Bbmaj7 – Bb7 – Ebmaj7 – Edim7",
+                                    "Gmaj7 – G7 – Cmaj7 – C#dim7",
+                                    "Cmaj7 – C7 – Fmaj7 – F#dim7",
+                                    "Dmaj7 – D7 – Gmaj7 – G#dim7"
+                              ]
+                        },
+                        {
+                              "degree": "I/5 – V7 – I",
+                              "role": "Risoluzione cadenzale",
+                              "chords": [
+                                    "Bb/F – F7 – Bb",
+                                    "G/D – D7 – G",
+                                    "C/G – G7 – C",
+                                    "D/A – A7 – D"
+                              ]
+                        }
+                  ]
+            },
+            "transpositionTip": "<strong>Trucco da palco:</strong> imposta <strong>In G</strong> e metti il <strong>Capo al 3º tasto</strong>! Suoni con forme aperte facilissime (<code>Gmaj7 → G7 → Cmaj7 → C#dim7 (x-4-5-3-5-x) → G/D → D7 → G</code>) e sei esattamente nella tonalità originale <code>Bb</code> del disco!",
+            "body": "## Strofa 1 — Il Diminuito #iv°7 in Prima Fila\n[Imaj7]I waited 'til I [I7|secdom]saw the sun\n[IVmaj7]I don't know [#ivdim7|secdom]why I [I/5]didn't [V7]come  [I]\n[Imaj7]I left you by the [I7|secdom]house of fun\n[IVmaj7]I don't know [#ivdim7|secdom]why I [I/5]didn't [V7]come  [I]\n[IVmaj7]I don't know [#ivdim7|secdom]why I [I/5]didn't [V7]come  [I]\n\n## Strofa 2 — Seconda Tornata\n[Imaj7]When I saw the [I7|secdom]break of day\n[IVmaj7]I wished that [#ivdim7|secdom]I could [I/5]fly a[V7]way  [I]\n[Imaj7]Instead of kneeling [I7|secdom]in the sand\n[IVmaj7]Catching tear[#ivdim7|secdom]drops [I/5]in my [V7]hand  [I]\n\n## Bridge — Respiro ii7 – V7 – I\n[vi7]My heart is drenched in [ii7]wine  [V7]  [I]\n[vi7]But you'll be on my [ii7]mind  [V7sus4]forever  [V7]\n\n## Strofa 3 & Outro — Chiusura Sospesa\n[Imaj7]Out across the [I7|secdom]endless sea\n[IVmaj7]I would die [#ivdim7|secdom]in ec[I/5]sta[V7]sy  [I]\n[IVmaj7]I don't know [#ivdim7|secdom]why I [I/5]didn't [V7]come  [I]",
+            "notes": [
+                  {
+                        "title": "1. Il Movimento Cromatico IVmaj7 → #iv°7 → I/5",
+                        "items": [
+                              "Guarda il basso nella versione in <strong>G</strong> (Capo 3º): <code>C (Cmaj7) → C# (C#dim7) → D (G/D → D7) → G</code>. È una scala cromatica di 3 note che ti accompagna per mano fino alla risoluzione!",
+                              "Nella tonalità originale <strong>Bb</strong> è identico: <code>Eb (Ebmaj7) → E (Edim7, x-x-2-3-2-3!) → F (Bb/F → F7) → Bb</code>."
+                        ]
+                  },
+                  {
+                        "title": "2. Perché l'Intro/Strofa passa da Imaj7 a I7",
+                        "items": [
+                              "Passare da <code>Gmaj7 (F#)</code> a <code>G7 (F naturale!)</code> trasforma la tonica in una <strong>dominante secondaria (<code>V7/IV</code>)</strong> che ti spinge con dolcezza verso <code>Cmaj7</code>, dove poi scatta il <code>C#dim7</code>."
+                        ]
+                  }
+            ],
+            "fingerstyleGuide": {
+                  "badge": "Arpeggio Acustico Jazz-Pop (In G con Capo 3º = Bb originale · 88 BPM)",
+                  "intro": "Suona in <strong>G con Capo al 3º tasto</strong>: è il modo più rilassato e fedele per suonare <em>Don't Know Why</em> sulla chitarra acustica.",
+                  "sections": [
+                        {
+                              "title": "Giro Completo della Strofa (Gmaj7 → G7 → Cmaj7 → C#dim7 → G/D → D7 → G)",
+                              "badge": "Imaj7 – I7 – IVmaj7 – #iv°7 – I/5 – V7 – I",
+                              "tab": "   Gmaj7       G7          Cmaj7       C#dim7 (°7!) G/D         D7          G\ne|---2-------|---1-------|---0-------|------------|---3-------|---2-------|---3-------|\nB|---0-------|---0-------|---0-------|---5--------|---0-------|---1-------|---0-------|\nG|---0-------|---0-------|---0-------|---3--------|---0-------|---2-------|---0-------|\nD|---0-------|---0-------|---2-------|---5--------|-0---------|-0---------|---0-------|\nA|-----------|-----------|-3---------|-4----------|-----------|-----------|-----------|\nE|-3---------|-3---------|-----------|------------|-----------|-----------|-3---------|",
+                              "tip": "Su <code>Gmaj7 → G7</code> cambia solo il dito sulla 1ª corda (<code>e:2 → e:1</code>); poi su <code>Cmaj7 → C#dim7</code> il basso scivola di 1 tasto (<code>A:3 → A:4</code>) verso <code>D</code>!"
+                        }
+                  ],
+                  "tips": [
+                        "<strong>Consiglio acustico:</strong> pizzica senza plettro (polpastrelli morbidi) per avvicinarti al calore del Wurlitzer di Norah Jones."
+                  ]
+            }
+      },
+      {
+            "id": "my-way-frank-sinatra",
+            "youtubeUrl": "https://youtu.be/qQzdAsjWGPg",
+            "title": "My Way",
+            "artist": "Frank Sinatra (1969 · Claude François / Paul Anka)",
+            "category": "analisi",
+            "addedOrder": 41,
+            "lyricsComplete": false,
+            "isMinorKey": false,
+            "originalKey": "D",
+            "easyKey": "C",
+            "meter": "4/4",
+            "bpm": 75,
+            "tags": [
+                  "Diminuito Discendente Fdim7 / Ebdim7",
+                  "Line Cliché D→Dmaj7→D7",
+                  "Prestito Modale iv (Gm/Fm)",
+                  "Classico Crooner"
+            ],
+            "concepts": [
+                  "diminuiti-di-passaggio",
+                  "diminuito-vs-semidiminuito",
+                  "prestito-modale-iv-minore"
+            ],
+            "meta": {
+                  "keyDesc": "Re Maggiore (D — 2 diesis) · facilissima anche in C (Em → Ebdim7 → Dm7!)",
+                  "meterDesc": "4/4 ballata orchestrale solenne · ~75 BPM (crescendo dinamico)",
+                  "structure": "Strofa A (diminuito discendente!) – Strofa A2 – Ponte/Ritornello B (D7→G→Gm→D) – Climax Finale",
+                  "conceptsText": "Diminuito cromatico discendente iii → biii°7 → ii7 (F#m → Fdim7 → Em7, oppure in C: Em → Ebdim7 → Dm7), Line cliché discendente I→Imaj7→I7, Prestito modale IV→iv→I (G→Gm→D)"
+            },
+            "readingTip": "Ecco il <strong>terzo uso classico del diminuito</strong>: il <strong>diminuito discendente (<code>iii → biii°7 → ii7</code>)</strong>! In <em>Meraviglioso</em> e <em>Don't Know Why</em> il diminuito saliva; qui invece <strong>scende elegantemente di mezzo tono</strong>: in <strong>D</strong> fa <code>F#m → Fdim7 → Em7 → A7</code> (e in <strong>C</strong> fa <code>Em → Ebdim7 → Dm7 → G7</code>, usando la forma zig-zag <code>x-x-1-2-1-2</code>)!",
+            "summaryGrid": [
+                  {
+                        "title": "Strofa A — Il Diminuito Discendente (iii → biii°7 → ii7 → V7)",
+                        "badge": "I – iii – biii°7! (Fdim7 / Ebdim7) – ii7 – V7 – I",
+                        "variant": "mod",
+                        "cue": "\"And now, the end is near, and so I face the final curtain...\"",
+                        "grid": "Gradi:  | I (D)  | iii (F#m) | biii°7 (Fdim7!) | ii7 (Em7) | V7 (A7) | I (D) |\nIn C*:  | C      | Em        | Ebdim7!         | Dm7       | G7      | C     |\nBasso:  |        | F#     →  | F (scende ½t!)  | E      →  | A       | D     |"
+                  },
+                  {
+                        "title": "Ritornello / Climax — Line Cliché & Prestito Modale IV → iv → I",
+                        "badge": "I – Imaj7 – I7|secdom – IV – iv (Gm!) – I – vi7 – ii7 – V7 – I",
+                        "variant": "modal",
+                        "cue": "\"For what is a man, what has he got... I did it my way!\"",
+                        "grid": "Gradi:  | I (D)  Imaj7 | I7 (D7)  IV (G) | iv (Gm!) | I (D)  vi7 (Bm7) | ii7 (Em7)  V7 (A7) | I (D) |\nIn C*:  | C      Cmaj7 | C7       F      | Fm!      | C      Am7       | Dm7        G7      | C     |"
+                  }
+            ],
+            "transpositionTable": {
+                  "keys": [
+                        {
+                              "root": "D",
+                              "label": "In D (Orig. Sinatra)"
+                        },
+                        {
+                              "root": "C",
+                              "label": "In C (Ebdim7 1-2-1-2!)"
+                        },
+                        {
+                              "root": "G",
+                              "label": "In G (Bbdim7)"
+                        },
+                        {
+                              "root": "A",
+                              "label": "In A (Cdim7)"
+                        }
+                  ],
+                  "rows": [
+                        {
+                              "degree": "I – iii – biii°7 – ii7 – V7",
+                              "role": "Diminuito discendente Strofa!",
+                              "chords": [
+                                    "D – F#m – Fdim7 – Em7 – A7",
+                                    "C – Em – Ebdim7 – Dm7 – G7",
+                                    "G – Bm – Bbdim7 – Am7 – D7",
+                                    "A – C#m – Cdim7 – Bm7 – E7"
+                              ]
+                        },
+                        {
+                              "degree": "I7 – IV – iv – I",
+                              "role": "Climax \"I did it my way!\"",
+                              "chords": [
+                                    "D7 – G – Gm – D",
+                                    "C7 – F – Fm – C",
+                                    "G7 – C – Cm – G",
+                                    "A7 – D – Dm – A"
+                              ]
+                        }
+                  ]
+            },
+            "transpositionTip": "<strong>In D originale</strong> è già splendida sulla chitarra (<code>Fdim7 = x-x-3-4-3-4</code> oppure aperto <code>1-x-0-1-0-1</code>!). Se vuoi zero barrè assoluti per allenare il diminuito zig-zag al 1º tasto, clicca <strong>In C</strong>: <code>Em → Ebdim7 (x-x-1-2-1-2) → Dm7 → G7</code> (e col Capo al 2º tasto torni in <code>D</code> originale!).",
+            "body": "## Strofa 1 — Il Diminuito Discendente (F#m → Fdim7 → Em7)\n[I]And now, the end is [iii]near, and so I [biiidim7|secdom]face the final [ii7]curtain\n[ii7]My friend, I'll say it [V7]clear, I'll state my [V7sus4]case, of [V7]which I'm [I]certain\n[I]I've lived a life that's [I7|secdom]full, I traveled [IV]each and every [iv]highway\nAnd [I]more, much more than [V7]this, I did it [IV]my [I]way\n\n## Strofa 2 — Seconda Tornata\n[I]Regrets, I've had a [iii]few, but then a[biiidim7|secdom]gain, too few to [ii7]mention\n[ii7]I did what I had to [V7]do and saw it [V7sus4]through with[V7]out ex[I]emption\n[I]I planned each charted [I7|secdom]course, each careful [IV]step along the [iv]byway\nAnd [I]more, much more than [V7]this, I did it [IV]my [I]way\n\n## Ponte & Climax Finale — \"For what is a man...\"\n[I]Yes, there were times, I'm sure you [I7|secdom]knew, when I bit [IV]off more than I could [IV]chew\nBut through it [ii7]all, when there was [V7]doubt, I ate it [iii]up and spit it [vi7]out\nI faced it [ii7]all and I stood [V7]tall, and did it [IV]my [I]way\nFor what is a [IV]man, what has he [iv]got? If not him[I]self, then he has [vi7]naught\nTo say the [ii7]things he truly [II7|secdom]feels, and not the [V7sus4]words of one who [V7]kneels\nThe record [IV]shows I took the [iv]blows... and did it [I]my [V7]way!  [I]",
+            "notes": [
+                  {
+                        "title": "1. Il Diminuito Discendente (iii → biii°7 → ii7)",
+                        "items": [
+                              "È il \"gemello elegante\" del diminuito ascendente: collega il 3º grado (<code>F#m</code> in D, oppure <code>Em</code> in C) al 2º grado (<code>Em7</code> / <code>Dm7</code>) scendendo cromaticamente di un semitono.",
+                              "All'orecchio trasmette subito classe da orchestra anni '60 e dolce malinconia — lo trovi identico anche in <em>Have Yourself a Merry Little Christmas</em>!"
+                        ]
+                  },
+                  {
+                        "title": "2. Voicing Zig-Zag sulle 4 Corde Acute (facilissimo!)",
+                        "items": [
+                              "<strong>In D originale:</strong> <code>D (x-x-0-2-3-2)</code> → <code>F#m (2-4-4-2-2-2)</code> → <strong><code>Fdim7 (x-x-3-4-3-4)</code></strong> → <code>Em7 (0-2-2-0-3-0)</code> → <code>A7 (x-0-2-0-2-0)</code>.",
+                              "<strong>In C (Zero barrè!):</strong> <code>C (x-3-2-0-1-0)</code> → <code>Em (0-2-2-0-0-0)</code> → <strong><code>Ebdim7 (x-x-1-2-1-2)</code></strong> → <code>Dm7 (x-x-0-2-1-1)</code> → <code>G7 (3-2-0-0-0-1)</code>."
+                        ]
+                  }
+            ],
+            "fingerstyleGuide": {
+                  "badge": "Diminuito Discendente Zig-Zag (In C = 0 barrè · Capo 2º = D orig. · 75 BPM)",
+                  "intro": "Esercizio perfetto per fissare la forma zig-zag <code>x-x-1-2-1-2</code> sulle 4 corde acute: guarda come scivola liscia su <code>Dm7</code>!",
+                  "sections": [
+                        {
+                              "title": "Strofa — C → Em → Ebdim7 (1-2-1-2!) → Dm7 → G7 → C",
+                              "badge": "I – iii – biii°7 – ii7 – V7 – I",
+                              "tab": "   C            Em           Ebdim7 (1-2-1-2!) Dm7          G7           C\ne|---0--------|---0--------|---2-------------|---1--------|---1--------|---0--------|\nB|---1--------|---0--------|---1-------------|---1--------|---0--------|---1--------|\nG|---0--------|---0--------|---2-------------|---2--------|---0--------|---0--------|\nD|---2--------|---2--------|-1---------------|-0----------|---0--------|---2--------|\nA|-3----------|------------|-----------------|------------|---2--------|-3----------|\nE|------------|-0----------|-----------------|------------|-3----------|------------|",
+                              "tip": "Guarda il passaggio <strong><code>Ebdim7 (x-x-1-2-1-2) → Dm7 (x-x-0-2-1-1)</code></strong>: il medio resta fermo su <code>G:2</code> e l'anulare resta su <code>B:1</code> — liberi solo il basso da <code>D:1</code> a <code>D:0</code> e porti <code>e:2</code> su <code>e:1</code>!"
+                        }
+                  ],
+                  "tips": [
+                        "<strong>Confronta tutti e 3 i diminuiti del Canzoniere:</strong> ascendente (<em>Meraviglioso</em> <code>G→G#°7→Am7</code> e <em>Don't Know Why</em> <code>C→C#°7→G/D</code>) e discendente (<em>My Way</em> <code>Em→Eb°7→Dm7</code>) — sono sempre la stessa forma!"
+                  ]
+            }
       }
     ];
 
@@ -9163,7 +9805,7 @@ E|------------------------------|------------------------------------|`,
             { label: 'I (G · casa!)',       frets: [3,2,0,0,3,3],    ms: 1450 }
           ]
         },
-        songIds: ['city-of-stars-la-la-land', 'too-much-love-will-kill-you-queen', 'love-of-my-life-queen', 'have-yourself-a-merry-little-christmas']
+        songIds: ['i-will-survive-gloria-gaynor', 'autumn-leaves-jazz-standard', 'meraviglioso-domenico-modugno', 'dont-know-why-norah-jones', 'my-way-frank-sinatra', 'city-of-stars-la-la-land', 'too-much-love-will-kill-you-queen']
       },
       {
         id: 'pedale-di-tonica',
@@ -10812,6 +11454,46 @@ E|-----------------|-----------------|-----------------|-3---------------|
                             "<strong>Liv. 1 (Minime in 2 — feel contrabbasso):</strong> suona solo la fondamentale sull'1 e la 5ª sul 3 (<code>G → D</code> su <code>Gm7</code>, <code>C → G</code> su <code>C7</code>, <code>E → Bb</code> su <code>Em7b5</code>, <code>A → E</code> su <code>A7</code>).",
                             "<strong>Liv. 2 (Approccio cromatico sulla dominante):</strong> nel passaggio <code>Em7b5 → A7 → Dm</code> inserisci il <strong><code>C# (A:4)</code></strong> sul 4º battito prima di risolvere sul <code>D (A:5)</code> — sottolinei subito il colore diminuito <code>C#dim7</code>!",
                             "<strong>Liv. 3 (Walking in quarti):</strong> collega <code>Fmaj7 → Am/E → D7 → Gm7</code> nel Bridge scendendo per gradi congiunti <code>F (E:1) → E (E:0) → Eb (A:6) → D (A:5) → G (E:3)</code>."
+                  ]
+        },
+        'i-will-survive-gloria-gaynor': {
+                  "style": "Disco-Funk iconico in ottave & Circolo delle Quinte (Am · 4/4 · 117 BPM)",
+                  "tab": "GIRO COMPLETO IN 8 BATTUTE (Am – Dm – G – C – F – Bm7b5 – Esus4 – E7):\nG|-----------------|-----------------|-----------------|-----------------|\nD|---------2-------|---------0-------|-----------------|-----------------|\nA|-0---0-----------|-5---5-----------|---------2-------|-3---3---0---3---|\nE|-----------------|-----------------|-3---3-----------|-----------------|\n   Am (i)            Dm (iv)           G (bVII)          C (bIII)\n\nG|-----------------|-----------------|-----------------|-----------------|\nD|-----------------|-----------------|-----------------|---------2-------|\nA|-----------------|-2---2---0---2---|-----------------|-----------------|\nE|-1---1---3---1---|-----------------|-0---0---0---0---|-0---0-------0---|\n   F (bVI)           B (iiø7 = Bm7b5!) E (Vsus4)         E (V7 · → Am!)",
+                  "levels": [
+                            "<strong>Liv. 1 (Fondamentali in quarti):</strong> segui il Circolo delle Quinte <code>A (A:0) → D (A:5) → G (E:3) → C (A:3) → F (E:1) → B (A:2, Bm7b5!) → E (E:0)</code>.",
+                            "<strong>Liv. 2 (Ottave disco):</strong> alterna fondamentale e ottava (+2 tasti, 2 corde sotto) su ogni accordo per il classico tiro disco anni '70!"
+                  ]
+        },
+        'autumn-leaves-jazz-standard': {
+                  "style": "Walking Bass Jazz didattico in Em (4/4 swing · 112 BPM)",
+                  "tab": "SEZIONE A — WALKING IN 4 (Am7 – D7 – Gmaj7 – Cmaj7 – F#m7b5 – B7 – Em):\nG|-----------------|-----------------|-----------------|-----------------|\nD|---------2---0---|-----------------|-----------------|-----------------|\nA|-0---2-----------|-5---4---3---2---|-----------------|-3---2---0-------|\nE|-----------------|-----------------|-3---2---0---3---|-------------3---|\n   Am7               D7                Gmaj7             Cmaj7\n\nG|-----------------|-----------------|-----------------|-----------------|\nD|-----------------|-----------------|---------2---0---|-----------------|\nA|-----------------|-2---0-----------|-----------------|-----------------|\nE|-2---0---2---3---|---------3---2---|-0---3-----------|-0---------------|\n   F# (iiø7!)        B (V7)            Em (i)            Em",
+                  "levels": [
+                            "<strong>Liv. 1 (Minime in 2):</strong> suona 1ª e 5ª di ogni accordo (su <code>F#m7b5</code> la 5ª è bemolle: <code>F# E:2 → C A:3</code>!).",
+                            "<strong>Liv. 2 (Walking completo):</strong> collega ogni battuta con note di passaggio cromatiche ±1 tasto prima della nuova tonica."
+                  ]
+        },
+        'meraviglioso-domenico-modugno': {
+                  "style": "Ballata cantautorale con basso cromatico ascendente (G · 4/4 · 84 BPM)",
+                  "tab": "STROFA & RITORNELLO — BASSO CROMATICO (G → G#dim7 → Am7 → D7):\nG|-----------------|-----------------|-----------------|-----------------|\nD|-----------------|-----------------|-----------------|-0-------0-------|\nA|-----------------|-----------------|-0-------0-------|-----4-------2---|\nE|-3-------3-------|-4-------4-------|-----3-------2---|-----------------|\n   G (I)             G# (#i°7!)        A (ii7)           D (V7 → G!)",
+                  "levels": [
+                            "<strong>Liv. 1 (Salita cromatica pulita):</strong> fai cantare la salita <code>G (E:3) → G# (E:4) → A (A:0) → D (D:0)</code> con note lunghe e rotonde.",
+                            "<strong>Liv. 2 (Prestito Cm):</strong> nel ritornello sottolinea <code>C (A:3) → Cm (A:3 + Eb D:1) → G (E:3)</code>."
+                  ]
+        },
+        'dont-know-why-norah-jones': {
+                  "style": "Contrabbasso acustico caldo e minimalista (Bb orig. / G con Capo 3º · 88 BPM)",
+                  "tab": "STROFA IN Bb ORIGINALE (Bbmaj7 → Bb7 → Ebmaj7 → Edim7 → Bb/F → F7 → Bb):\nG|-----------------|-----------------|-----------------|-----------------|\nD|-----------------|---------1---2---|-3-------3-------|-----------------|\nA|-1-------1-------|-6---6-----------|-----------------|-1---------------|\nE|-----------------|-----------------|-----1-------1---|-----------------|\n   Bb                Eb      E (°7!)   F (Bb/F → F7)     Bb (casa!)",
+                  "levels": [
+                            "<strong>Liv. 1 (Note lunghe):</strong> lascia tanto spazio e fai risaltare il passaggio cromatico <code>Eb → E naturale (Edim7!) → F</code>.",
+                            "<strong>Liv. 2 (In G):</strong> sposta 3 tasti indietro: <code>G (E:3) → C (A:3) → C# (A:4, C#dim7!) → D (A:5) → G</code>!"
+                  ]
+        },
+        'my-way-frank-sinatra': {
+                  "style": "Ballata orchestrale solenne con basso cromatico discendente (D · 4/4 · 75 BPM)",
+                  "tab": "STROFA IN D — DISCESA CROMATICA (D → F#m → Fdim7 → Em7 → A7 → D):\nG|-----------------|-----------------|-----------------|-----------------|\nD|-0-------0-------|-----------------|-----------------|-----------------|\nA|-----------------|-----------------|-----------------|-0-------0-------|\nE|-----------------|-2-------1-------|-0-------0-------|-----------------|\n   D (I)             F#(iii) F(biii°7) E (ii7)           A (V7 → D!)",
+                  "levels": [
+                            "<strong>Liv. 1 (Discesa solenne):</strong> lega bene <code>F# (E:2) → F naturale (E:1, Fdim7!) → E (E:0) → A (A:0) → D (A:5)</code>.",
+                            "<strong>Liv. 2 (Crescendo sul finale):</strong> entra in quarti decisi su <code>G → Gm → D → Bm → Em7 → A7 → D</code>!"
                   ]
         }
       };
@@ -13054,6 +13736,80 @@ E|-----------------|-----------------|-----------------|-3---------------|
                       "have-yourself-a-merry-little-christmas",
                       "too-much-love-will-kill-you-queen",
                       "love-of-my-life-queen"
+              ]
+      },
+      'i-will-survive-gloria-gaynor': {
+              "era": "1978 · Love Tracks · Inno Disco & Emancipazione (Grammy Best Disco Recording)",
+              "mood": "Riscatto, energia travolgente, groove disco-funk su Circolo delle Quinte",
+              "genesis": "Scritta da <strong>Freddie Perren e Dino Fekaris</strong> (quest'ultimo l'aveva ideata dopo essere stato licenziato dalla Motown!), <em>I Will Survive</em> uscì inizialmente come lato B di un singolo nel 1978. I DJ dei club di New York iniziarono a girare il disco sul lato B e il brano esplose fino al #1 mondiale, diventando uno degli inni più iconici della storia del pop.",
+              "taste": "È l'esempio pop più celebre al mondo del <strong>Circolo delle Quinte in minore</strong> completo: 8 battute che scorrono senza interruzioni passando per il <strong>semidiminuito <code>Bm7b5 (iiø7)</code></strong> prima di <code>Esus4 → E7</code>.",
+              "curiosities": [
+                      "<strong>Un solo giro per tutta la canzone:</strong> la forza emotiva nasce tutta dalla dinamica (dal piano solo rubato all'esplosione di archi e bassi disco) sopra le stesse identiche 8 battute!",
+                      "<strong>Palestra d'oro per chitarristi:</strong> è il modo più divertente per fissare il <code>Bm7b5</code> nelle dita."
+              ],
+              "relatedIds": [
+                      "autumn-leaves-jazz-standard",
+                      "city-of-stars-la-la-land"
+              ]
+      },
+      'autumn-leaves-jazz-standard': {
+              "era": "1945 · Standard Jazz Universale (Joseph Kosma / Jacques Prévert / Johnny Mercer)",
+              "mood": "Nostalgico, autunnale, elegante · il \"primo standard\" di ogni jazzista",
+              "genesis": "Nata in Francia nel 1945 come <em>Les Feuilles Mortes</em> (musica dell'ungherese <strong>Joseph Kosma</strong>, versi del poeta <strong>Jacques Prévert</strong>) e poi resa immortale in inglese da Johnny Mercer con le versioni di Nat King Cole, Miles Davis, Cannonball Adderley e Chet Baker, è lo standard più suonato nelle jam session di tutto il mondo.",
+              "taste": "Unisce in sole 8 battute le <strong>due cadenze fondamentali della musica moderna</strong>: il <code>ii–V–I</code> maggiore (<code>Am7–D7–Gmaj7</code>) e il <strong><code>iiø7–V7–i</code> minore (<code>F#m7b5–B7–Em</code>)</strong>.",
+              "curiosities": [
+                      "<strong>Il brano-scuola per eccellenza:</strong> imparando <em>Autumn Leaves</em> in <code>Em</code> impari il 70% del linguaggio armonico del jazz e della bossa nova.",
+                      "<strong>Ponte tra Europa e America:</strong> una chanson francese diventata pietra miliare del jazz americano."
+              ],
+              "relatedIds": [
+                      "city-of-stars-la-la-land",
+                      "i-will-survive-gloria-gaynor",
+                      "dont-know-why-norah-jones"
+              ]
+      },
+      'meraviglioso-domenico-modugno': {
+              "era": "1968 (Modugno) / 2008 (Negramaro) · Grande Canzone Italiana",
+              "mood": "Intenso, poetico, salvifico · un inno alla bellezza della vita",
+              "genesis": "Composta da <strong>Domenico Modugno</strong> con testo di <strong>Riccardo Pazzaglia</strong> nel 1968, fu clamorosamente esclusa dal Festival di Sanremo di quell'anno perché parlava del tentato suicidio di un uomo salvato da un passante che gli ricorda quanto sia meraviglioso il mondo. Riscoperta e riportata in vetta alle classifiche dai <strong>Negramaro</strong> nel 2008, è oggi un classico immortale.",
+              "taste": "Un gioiello di armonia cantautorale in Sol Maggiore: usa il <strong>diminuito ascendente <code>G → G#dim7 → Am7</code></strong> fin dalla prima frase e il prestito modale <strong><code>C → Cm → G</code></strong> sul ritornello.",
+              "curiosities": [
+                      "<strong>Esclusa da Sanremo 1968:</strong> la commissione la ritenne troppo \"scomoda\", ma il pubblico la trasformò in un classico eterno.",
+                      "<strong>Scuola di diminuito:</strong> il passaggio <code>G → G#dim7 → Am7</code> è uno dei ponti cromatici più facili da riconoscere all'orecchio."
+              ],
+              "relatedIds": [
+                      "dont-know-why-norah-jones",
+                      "my-way-frank-sinatra",
+                      "too-much-love-will-kill-you-queen"
+              ]
+      },
+      'dont-know-why-norah-jones': {
+              "era": "2002 · Come Away With Me · 3 Grammy Awards (Record & Song of the Year)",
+              "mood": "Soffice, intimo, crepuscolare · jazz-pop acustico di pura classe",
+              "genesis": "Scritta dal cantautore <strong>Jesse Harris</strong> nel 1999 e incisa da una giovanissima <strong>Norah Jones</strong> sul suo album d'esordio <em>Come Away With Me</em> (2002, Blue Note Records), vendette oltre 27 milioni di copie riportando il jazz vocale acustico nelle radio pop di tutto il mondo.",
+              "taste": "L'armonia ruota attorno alla formula magica <strong><code>Imaj7 → I7 → IVmaj7 → #iv°7 → I/5 → V7 → I</code></strong> (in Bb: <code>Ebmaj7 → Edim7 → Bb/F</code>; in G con Capo 3º: <code>Cmaj7 → C#dim7 → G/D</code>).",
+              "curiosities": [
+                      "<strong>Registrata quasi in prima take:</strong> l'atmosfera così rilassata nasce dal fatto che la demo iniziale piacque talmente tanto da diventare il master definitivo.",
+                      "<strong>Perfetta con Capo al 3º tasto in G:</strong> ti permette di suonare sul disco originale senza fatica."
+              ],
+              "relatedIds": [
+                      "autumn-leaves-jazz-standard",
+                      "city-of-stars-la-la-land",
+                      "my-way-frank-sinatra"
+              ]
+      },
+      'my-way-frank-sinatra': {
+              "era": "1969 · My Way · Uno dei Brani più Celebri del Novecento",
+              "mood": "Solenne, fiero, orchestrale · bilancio di una vita vissuta a modo proprio",
+              "genesis": "La melodia nasce in Francia nel 1967 come <em>Comme d'habitude</em> (scritta da <strong>Claude François e Jacques Revaux</strong>). <strong>Paul Anka</strong> ascoltò la canzone in vacanza in Francia, ne comprò i diritti e scrisse un testo completamente nuovo in una sola notte pensando su misura a <strong>Frank Sinatra</strong>, che la incise nel dicembre 1968 trasformandola nella sua firma eterna.",
+              "taste": "È il manuale perfetto del <strong>diminuito cromatico discendente <code>iii → biii°7 → ii7</code></strong> (<code>F#m → Fdim7 → Em7</code> in D, oppure <code>Em → Ebdim7 → Dm7</code> in C), unito al prestito modale <code>IV → iv → I</code> sul finale.",
+              "curiosities": [
+                      "<strong>Anche David Bowie ci aveva provato:</strong> prima di Paul Anka, un giovane David Bowie scrisse un testo inglese parodistico sulla stessa musica (<em>Even a Fool Learns to Love</em>), poi scartato!",
+                      "<strong>Simmetria chitarristica:</strong> in C usa la comodissima forma zig-zag <code>Ebdim7 (x-x-1-2-1-2)</code>."
+              ],
+              "relatedIds": [
+                      "have-yourself-a-merry-little-christmas",
+                      "meraviglioso-domenico-modugno",
+                      "dont-know-why-norah-jones"
               ]
       }
     };
@@ -17555,6 +18311,131 @@ E|-----------------|-----------------|-----------------|-3---------------|
           [
             "City of stars, you never shined so brightly",
             "Città delle stelle, non hai mai brillato così intensamente"
+          ]
+        ]
+      }
+    ]
+  },
+  "i-will-survive-gloria-gaynor": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Rinascita personale, forza interiore e indipendenza dopo una rottura",
+    "meaning": "<strong>I Will Survive</strong> racconta il passaggio dalla paura iniziale (<em>«all'inizio ero impietrita»</em>) alla scoperta della propria forza: quando l'ex ritorna, la protagonista ha ormai imparato a vivere da sola e gli indica la porta con orgoglio.",
+    "sections": [
+      {
+        "title": "Intro & Ritornello — Dalla Paura alla Rinascita",
+        "lines": [
+          [
+            "At first I was afraid, I was petrified",
+            "All'inizio avevo paura, ero impietrita"
+          ],
+          [
+            "Go on now, go, walk out the door",
+            "Dai forza, vai, esci da quella porta"
+          ],
+          [
+            "Oh no, not I, I will survive",
+            "Oh no, non io: io sopravvivrò"
+          ],
+          [
+            "As long as I know how to love, I know I'll stay alive",
+            "Finché saprò come amare, so che resterò viva"
+          ]
+        ]
+      }
+    ]
+  },
+  "autumn-leaves-jazz-standard": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Nostalgia di un amore d'estate che svanisce con l'arrivo dell'autunno",
+    "meaning": "I versi di <strong>Johnny Mercer</strong> (ispirati a Jacques Prévert) usano le foglie rosse e dorate che cadono davanti alla finestra come metafora del tempo che passa e della mancanza della persona amata quando l'estate finisce.",
+    "sections": [
+      {
+        "title": "Tema & Chiusura — Le Foglie che Cadono",
+        "lines": [
+          [
+            "The falling leaves drift by my window",
+            "Le foglie che cadono scivolano davanti alla mia finestra"
+          ],
+          [
+            "The autumn leaves of red and gold",
+            "Le foglie d'autunno di rosso e d'oro"
+          ],
+          [
+            "But I miss you most of all, my darling",
+            "Ma mi manchi più di tutto, amore mio"
+          ],
+          [
+            "When autumn leaves start to fall",
+            "Quando le foglie d'autunno iniziano a cadere"
+          ]
+        ]
+      }
+    ]
+  },
+  "meraviglioso-domenico-modugno": {
+    "lang": "it",
+    "langLabel": "🇮🇹 Italiano (Testo & Significato)",
+    "theme": "Salvezza inattesa, gratitudine e riscoperta della bellezza della vita anche nel dolore",
+    "meaning": "<strong>Meraviglioso</strong> (Modugno / Pazzaglia, 1968) racconta un incontro notturno su un ponte: un uomo sul punto di arrendersi viene fermato da uno sconosciuto («forse un angelo») che lo invita a guardare di nuovo il cielo, il mare, la luce e persino il proprio dolore come parte di un mondo meraviglioso.",
+    "sections": [
+      {
+        "title": "Messaggio Chiave del Brano",
+        "lines": [
+          [
+            "Meraviglioso, ma come non ti accorgi di quanto il mondo sia meraviglioso",
+            "L'invito a riaprire gli occhi sulla bellezza quotidiana che spesso diamo per scontata"
+          ],
+          [
+            "Perfino il tuo dolore potrà guarire poi",
+            "La promessa di speranza che trasforma la crisi iniziale in rinascita"
+          ]
+        ]
+      }
+    ]
+  },
+  "dont-know-why-norah-jones": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Rimpianto silenzioso e dolce nostalgia per un appuntamento mancato",
+    "meaning": "<strong>Don't Know Why</strong> (scritta da Jesse Harris e cantata da Norah Jones) è un sussurro di rimpianto: la protagonista ricorda di non essersi presentata a un incontro importante senza sapere davvero perché, ma porta ancora quella persona nel cuore.",
+    "sections": [
+      {
+        "title": "Strofa & Bridge — Il Rimpianto Sussurrato",
+        "lines": [
+          [
+            "I waited 'til I saw the sun, I don't know why I didn't come",
+            "Ho aspettato finché ho visto il sole, non so perché non sono venuta"
+          ],
+          [
+            "My heart is drenched in wine, but you'll be on my mind forever",
+            "Il mio cuore è intriso di vino, ma resterai nei miei pensieri per sempre"
+          ]
+        ]
+      }
+    ]
+  },
+  "my-way-frank-sinatra": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Bilancio della vita, orgoglio, autenticità e coerenza con sé stessi",
+    "meaning": "Scritta da <strong>Paul Anka</strong> per <strong>Frank Sinatra</strong>, <em>My Way</em> è il testamento spirituale di un uomo che guarda indietro alla propria vita: ammette di aver avuto qualche rimpianto e momenti difficili, ma rivendica con fierezza di aver affrontato tutto a testa alta e soprattutto <em>«a modo mio»</em>.",
+    "sections": [
+      {
+        "title": "Strofa & Climax — A Modo Mio",
+        "lines": [
+          [
+            "And now, the end is near, and so I face the final curtain",
+            "E ora la fine è vicina, così affronto il sipario finale"
+          ],
+          [
+            "Regrets, I've had a few, but then again, too few to mention",
+            "Rimpianti, ne ho avuti alcuni, ma in fondo troppo pochi per contarli"
+          ],
+          [
+            "The record shows I took the blows, and did it my way",
+            "La storia dice che ho incassato i colpi, e l'ho fatto a modo mio"
           ]
         ]
       }
