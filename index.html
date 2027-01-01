@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.80</title>
+  <title>Canzoniere Armonico a Gradi · v1.81</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.80
+            v1.81
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.80';
+    const APP_VERSION = 'v1.81';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.81', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso in 6/8 con gradi Eoli e B7 armonico allineati su "Nothing Else Matters" dei Metallica (tutte e 6 le strofe, i 3 ritornelli incluso il climax esteso "Never cared for what they say / games they play" e la chiusura finale), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (33/34 brani completi!).' },
       { ver: 'v1.80', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi add9 allineati su "Every Breath You Take" dei Police (Strofe 1–3, Pre-Ritornelli con II7, Bridge in prestito modale bVI–bVII→V, Interludio vocale, Doppio Tag e Outro ipnotico completo in dissolvenza), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (32/34 brani completi!).' },
       { ver: 'v1.79', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi CAGED allineati su "Under the Bridge" dei Red Hot Chili Peppers (Strofe 1–3 con E–B–C#m–G#m–A e chiusura Emaj7/E7, Ritornelli 1–2 su F#m–E–B–F#m e Outro corale modulato in A mod:IV con prestito modale A–C–G–F), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (31/34 brani completi!).' },
       { ver: 'v1.78', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi e rivolti allineati (A → E/G# → F#m → A/E → D/F# → E7sus4 → A + Bridge modulato mod:bIII in C → E7!) su "Tears in Heaven" di Eric Clapton (Strofe 1–3, Pre-ritornelli 1–3, Bridge "Time can bring you down..." e "Beyond the door..."), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (30/34 brani completi!).' },
@@ -7510,7 +7511,7 @@ E|-------------------|-------------------|-------------------|`,
         category: 'progressions',
         isMinorKey: true,
         addedOrder: 34,
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'Nothing Else Matters',
         artist: 'Metallica (1991) · Pedale Corde Aperte dal 1º al 12º Tasto (Key of Em)',
         youtubeUrl: 'https://youtu.be/tAGnKpE4NCI',
@@ -7572,36 +7573,60 @@ Accordi:| C         | G          D        |        | C         B7      | Em     
 [i]   [bVII]   [bVI]   [i]   [bVII]   [bVI]   [bIII]   [V7|harm]   [i]
 
 ## Strofa 1 — Discesa Eolia + B7 Armonico (Zona 1 · zero barrè!) | mod:I | zone:open
-[i](Spunto: "So close, no matter how far...")   [bVII]   [bVI]
-[i](Spunto: "Couldn't be much more from the heart...")   [bVII]   [bVI]
-[i](Spunto: "Forever trusting who we are...")   [bVII]   [bVI]
-[bIII](Spunto: "...and nothing else...") [V7|harm]matters   [i]
+[i]So close no [bVII]matter how [bVI]far
+[i]Couldn't be much [bVII]more from the [bVI]heart
+[i]Forever [bVII]trusting who we [bVI]are
+[bIII]And [V7|harm]nothing else [i]matters
 
 ## Strofa 2 — Seconda tornata arpeggiata | mod:I | zone:open
-[i](Spunto: "Never opened myself this way...")   [bVII]   [bVI]
-[i](Spunto: "Life is ours, we live it our way...")   [bVII]   [bVI]
-[i](Spunto: "All these words I don't just say...")   [bVII]   [bVI]
-[bIII](Spunto: "...and nothing else...") [V7|harm]matters   [i]
+[i]Never opened [bVII]myself this [bVI]way
+[i]Life is ours, we [bVII]live it our [bVI]way
+[i]All these words I [bVII]don't just [bVI]say
+[bIII]And [V7|harm]nothing else [i]matters
 
-## Ritornello 1 — Apertura solare bVI – bIII – bVII → B7 | mod:I | zone:open
-[bVI](Spunto: "Never cared for what they do...")   [bIII]   [bVII]
-[bVI](Spunto: "Never cared for what they know...")   [bIII]   [bVII]
-[bVI](Spunto: "But I know...")   [bIII]   [bVII]
-[bVI]   [V7|harm]   [i]
+## Strofa 3 — Fiducia & apertura | mod:I | zone:open
+[i]Trust I seek and I [bVII]find in [bVI]you
+[i]Every day for us [bVII]something [bVI]new
+[i]Open mind for a [bVII]different [bVI]view
+[bIII]And [V7|harm]nothing else [i]matters
 
-## Strofa 3 & Ritornello 2 — Ingresso batteria & dinamica | mod:I | zone:mid
-[i](Spunto: "Trust I seek and I find in you...")   [bVII]   [bVI]
-[i](Spunto: "Every day for us something new...")   [bVII]   [bVI]
-[i](Spunto: "Open mind for a different view...")   [bVII]   [bVI]
-[bIII](Spunto: "...and nothing else...") [V7|harm]matters   [i]
-[bVI](Spunto: "Never cared for what they say...")   [bIII]   [bVII]
-[bVI](Spunto: "Never cared for games they play...")   [bIII]   [bVII]
-[bVI](Spunto: "Never cared for what they do...")   [bIII]   [bVII]
-[bVI]   [V7|harm]   [i]
+## Ritornello 1 — Apertura sul Relativo Maggiore G (bIII) | mod:I | zone:open
+[bVI]Never cared for [bIII]what they [bVII]do
+[bVI]Never cared for [bIII]what they [bVII]know
+[bVI]But I [i]know
+
+## Strofa 4 & Ritornello 2 — Ingresso batteria & dinamica | mod:I | zone:mid
+[i]So close no [bVII]matter how [bVI]far
+[i]Couldn't be much [bVII]more from the [bVI]heart
+[i]Forever [bVII]trusting who we [bVI]are
+[bIII]And [V7|harm]nothing else [i]matters
+[bVI]Never cared for [bIII]what they [bVII]do
+[bVI]Never cared for [bIII]what they [bVII]know
+[bVI]But I [i]know
+
+## Strofa 5 & Strofa 6 — Crescendo elettrico | mod:I | zone:mid
+[i]I never opened [bVII]myself this [bVI]way
+[i]Life is ours, we [bVII]live it our [bVI]way
+[i]All these words I [bVII]don't just [bVI]say
+[bIII]And [V7|harm]nothing else [i]matters
+[i]Trust I seek and I [bVII]find in [bVI]you
+[i]Every day for us [bVII]something [bVI]new
+[i]Open mind for a [bVII]different [bVI]view
+[bIII]And [V7|harm]nothing else [i]matters
+
+## Ritornello 3 — Climax esteso (×4 giri C–G–D) | mod:I | zone:mid
+[bVI]Never cared for [bIII]what they [bVII]say
+[bVI]Never cared for [bIII]games they [bVII]play
+[bVI]Never cared for [bIII]what they [bVII]do
+[bVI]Never cared for [bIII]what they [bVII]know
+[bVI]And I [i]know
 
 ## Assolo di James Hetfield, Strofa Finale & Outro | mod:I | zone:high
 [i](Assolo in 6/8 · Em pentatonica + Eolio!)   [bVII]   [bVI]   [bIII]   [V7|harm]   [i]
-[i](Spunto: "So close, no matter how far...")   [bVII]   [bVI]   [bIII]   [V7|harm]   [i]
+[i]So close no [bVII]matter how [bVI]far
+[i]Couldn't be much [bVII]more from the [bVI]heart
+[i]Forever [bVII]trusting who we [bVI]are
+[bIII]No [V7|harm]nothing else [i]matters
 [i](Outro: ritorno alle 4 corde a vuoto E–G–B–e + armonici 12º tasto!)`,
         notes: [
           {
@@ -12225,7 +12250,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (32 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (33 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -16168,6 +16193,126 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           [
             "(Every breath you take... Every single day... Every move you make...) I'll be watching you",
             "(Ogni respiro che fai... Ogni singolo giorno... Ogni mossa che fai...) Io ti starò guardando"
+          ]
+        ]
+      }
+    ]
+  },
+  "nothing-else-matters-metallica": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Vicini oltre la distanza, fiducia incondizionata & autenticità contro il giudizio",
+    "meaning": "Scritta da <strong>James Hetfield</strong> nel <strong>1990–91</strong> durante un lungo tour lontano dalla propria compagna (e diventata l'inno più universale dei <strong>Metallica</strong> sul <em>Black Album</em>), <strong>Nothing Else Matters</strong> racconta la scelta radicale di <strong>abbassare le difese e fidarsi completamente</strong> di chi si ama, anche a migliaia di chilometri di distanza (<em>\"So close, no matter how far\"</em>). Mentre il mondo esterno parla, giudica e fa i propri giochi (<em>\"Never cared for what they say, never cared for games they play\"</em>), la canzone oppone una sola bussola incrollabile: restare fedeli a ciò che siamo davvero — perché <strong>tutto il resto non conta</strong>.",
+    "keyImages": [
+      "<strong>\"So close, no matter how far / Couldn't be much more from the heart\":</strong> il paradosso della distanza fisica annullata dalla vicinanza interiore — parole che nascono letteralmente dal cuore durante i mesi in tour.",
+      "<strong>\"Never opened myself this way / Life is ours, we live it our way\":</strong> un'ammissione di vulnerabilità rara nell'heavy metal degli anni '90, che ha reso il brano un inno generazionale sulla libertà di essere se stessi.",
+      "<strong>\"Open mind for a different view\":</strong> l'amore maturo non chiude gli orizzonti ma apre lo sguardo a un punto di vista nuovo ogni giorno.",
+      "<strong>\"Never cared for what they do / Never cared for what they know / But I know\":</strong> il contrasto secco tra il chiacchiericcio superficiale degli altri e la certezza silenziosa di chi sente la propria verità."
+    ],
+    "harmonyLink": "Il <strong>6/8 arpeggiato su corde a vuoto</strong> trasmette subito intimità e solennità da ballata classica: nelle Strofe la discesa Eolia <strong><code>Em – D – C (i – bVII – bVI)</code></strong> accompagna la confessione personale, sigillata ogni volta dalla <strong>dominante armonica <code>B7 (V7|harm)</code></strong> proprio su <em>\"and nothing else matters\"</em>. Nel Ritornello (<em>\"Never cared for what they do...\"</em>) l'armonia si apre sul <strong>relativo maggiore <code>C – G – D</code></strong> dando fierezza e respiro alla risposta <em>\"But I know\"</em>!",
+    "sections": [
+      {
+        "title": "Strofa 1 — Vicini oltre la distanza",
+        "lines": [
+          [
+            "So close no matter how far",
+            "Così vicini, non importa quanto lontani"
+          ],
+          [
+            "Couldn't be much more from the heart",
+            "Non potrebbe venire più dal cuore di così"
+          ],
+          [
+            "Forever trusting who we are",
+            "Fidandoci per sempre di chi siamo"
+          ],
+          [
+            "And nothing else matters",
+            "E nient'altro conta"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 2 — Aprirsi davvero",
+        "lines": [
+          [
+            "Never opened myself this way",
+            "Non mi sono mai aperto in questo modo"
+          ],
+          [
+            "Life is ours, we live it our way",
+            "La vita è nostra, la viviamo a modo nostro"
+          ],
+          [
+            "All these words I don't just say",
+            "Tutte queste parole non le dico tanto per dire"
+          ],
+          [
+            "And nothing else matters",
+            "E nient'altro conta"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 3 — Fiducia e sguardo nuovo",
+        "lines": [
+          [
+            "Trust I seek and I find in you",
+            "Cerco fiducia e la trovo in te"
+          ],
+          [
+            "Every day for us something new",
+            "Ogni giorno per noi qualcosa di nuovo"
+          ],
+          [
+            "Open mind for a different view",
+            "Mente aperta verso un punto di vista diverso"
+          ],
+          [
+            "And nothing else matters",
+            "E nient'altro conta"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornelli 1, 2 & Climax Esteso — Oltre il giudizio",
+        "lines": [
+          [
+            "Never cared for what they say / Never cared for games they play",
+            "Non mi è mai importato di ciò che dicono / Né dei giochi a cui giocano"
+          ],
+          [
+            "Never cared for what they do",
+            "Non mi è mai importato di quello che fanno"
+          ],
+          [
+            "Never cared for what they know",
+            "Non mi è mai importato di quello che sanno"
+          ],
+          [
+            "But I know / And I know",
+            "Ma io so / E io so"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa Finale — Chiusura circolare",
+        "lines": [
+          [
+            "So close no matter how far",
+            "Così vicini, non importa quanto lontani"
+          ],
+          [
+            "Couldn't be much more from the heart",
+            "Non potrebbe venire più dal cuore di così"
+          ],
+          [
+            "Forever trusting who we are",
+            "Fidandoci per sempre di chi siamo"
+          ],
+          [
+            "No nothing else matters",
+            "No, nient'altro conta"
           ]
         ]
       }
