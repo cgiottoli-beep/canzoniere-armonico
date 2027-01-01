@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.69</title>
+  <title>Canzoniere Armonico a Gradi · v1.70</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -339,12 +339,12 @@
       <!-- Brand + Song Selector + Mobile Options Toggle -->
       <div class="flex items-center gap-2 min-w-0 sm:flex-1">
         <div class="flex flex-col items-center gap-0.5 shrink-0">
-          <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm" title="Canzoniere Armonico a Gradi">
+          <button id="btnBrandHome" type="button" class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm hover:opacity-90 transition cursor-pointer" title="Torna alla lista dei brani">
             I–V
-          </div>
+          </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.38
+            v1.70
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -359,6 +359,10 @@
 
       <!-- Quick actions (single compact row on mobile, right-aligned on desktop) -->
       <div class="flex items-center gap-1.5 w-full sm:w-auto shrink-0 overflow-x-auto no-scrollbar">
+        <button id="btnOpenHomeList" type="button" title="Mostra la lista di tutti i brani"
+          class="shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold whitespace-nowrap transition shadow-sm">
+          <span>📋</span><span>Brani</span>
+        </button>
         <button id="btnOpenManualeHeader" type="button" title="Apri il Manuale di Teoria Armonica integrato (9 capitoli · sincronizzato con la tonalità attiva)"
           class="shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--secondary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-semibold whitespace-nowrap transition">
           <span>📖</span><span>Manuale</span>
@@ -483,6 +487,49 @@
       </div>
     </section>
 
+    <!-- HOME SONG LIST VIEW (Landing Screen: Ultime 3 aggiunte + Tutte le altre A–Z) -->
+    <section id="homeSongListView" class="space-y-4">
+      <div class="surface-card border rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[var(--foreground)]">Lista Brani</h1>
+          <span id="homeSongCountBadge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]"></span>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input id="homeSearchInput" type="search" placeholder="🔍 Cerca titolo, artista o tonalità..."
+            class="w-full px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+      </div>
+
+      <!-- Ultime 3 aggiunte -->
+      <div id="homeLatestSection" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight text-[var(--foreground)] flex items-center gap-1.5">
+            <span>✨</span>
+            <span>Ultime 3 aggiunte</span>
+          </h2>
+          <span class="text-[11px] text-[var(--muted-foreground)]">Più recenti prima</span>
+        </div>
+        <div id="homeLatestGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Tutte le altre (ordine alfabetico) -->
+      <div id="homeAllSection" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 id="homeAllHeading" class="text-xs sm:text-sm font-bold tracking-tight text-[var(--foreground)] flex items-center gap-1.5">
+            <span>📚</span>
+            <span>Tutti gli altri brani</span>
+          </h2>
+        </div>
+        <div id="homeAllSongsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div id="homeEmptyState" class="hidden surface-card border rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">
+        Nessun brano trovato con i filtri attuali. Prova a cambiare categoria, autore o ricerca.
+      </div>
+    </section>
+
+    <!-- SONG WORKSPACE (Hero + Tabs + Panels — hidden while browsing Home list) -->
+    <div id="songWorkspaceWrap" class="hidden space-y-3 sm:space-y-4">
     <!-- Song Meta & Chord Strip Card -->
     <section id="songHeroCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-2.5">
@@ -719,6 +766,7 @@
         </div>
       </div>
     </div>
+    </div> <!-- /#songWorkspaceWrap -->
   </main>
 
   <!-- FLOATING RETURN-TO-SONG PILL (always visible while reading Manuale / Teoria!) -->
@@ -876,7 +924,7 @@
   </aside>
 
   <!-- STICKY AUTO-SCROLL & METRONOME BAR -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 surface-card border-t px-2.5 sm:px-5 pt-2 footer-safe">
+  <footer id="stickyFooterBar" class="hidden fixed bottom-0 inset-x-0 z-30 surface-card border-t px-2.5 sm:px-5 pt-2 footer-safe">
     <div class="max-w-5xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2 text-xs">
       <!-- Play / Pause + Reset -->
       <div class="order-1 flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -1069,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.69';
+    const APP_VERSION = 'v1.70';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.70', date: '1 Gen 2027', note: 'Nuova schermata iniziale "Lista Brani" all\'apertura dell\'app: mette subito in evidenza le "✨ Ultime 3 aggiunte" (These Days, Le_Ali, Con un deca — aggiornate automaticamente ad ogni nuovo brano!) seguite da tutte le altre canzoni in ordine alfabetico con ricerca istantanea, filtri Categoria/Autore/Natale, tonalità e badge YT/Testo completo. In qualsiasi momento puoi tornare alla lista con un tap su "📋 Brani" o sul logo "I–V"!' },
       { ver: 'v1.69', date: '1 Gen 2027', note: 'Player audio potenziato a doppia modalità: 1) YouTube integrato su https:// (GitHub Pages!) senza Errore 153 — e anteprima con copertina + apertura rapida YouTube se aperto da Google Drive/file locale; 2) Nuovo Player Audio Locale (MP3 / M4A / WAV dal telefono) con velocità rallentabile mantenendo la tonalità (0.5x, 0.75x, 0.85x, 1x, 1.15x), salti rapidi −5s/+5s, Loop e controllo ▶/⏸ nella barra ridotta! Aggiunti anche meta tag e icona per "Aggiungi a schermata Home".' },
       { ver: 'v1.68', date: '31 Dic 2026', note: 'Fix critico del Mini-Player YouTube: corretto un riferimento interno (extractAuthorName) che bloccava il caricamento del video e i pulsanti "▾ Riduci", "YouTube ↗" e "✕" all\'apertura del player.' },
       { ver: 'v1.67', date: '31 Dic 2026', note: 'Nuovo Mini-Player YouTube flottante ("▶ Ascolta originale") per ascoltare il brano originale mentre leggi, scorri o trasponi lo spartito! Supporta la modalità "▾ Riduci" (barra sottile sopra l\'Auto-Scroll che mantiene l\'audio attivo a tutto schermo), il cambio/collegamento rapido di qualsiasi link YouTube per ogni canzone (salvato in locale e nell\'Editor) e l\'apertura diretta sull\'app YouTube. Già collegato il brano originale di "These Days" (Bon Jovi)!' },
@@ -7201,6 +7250,8 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
     const STORAGE_KEY = 'canzoniere_armonico_v1';
     let songs = [];
     let state = {
+      screen: 'home',        // 'home' (Lista brani) | 'song' (Scheda brano / Manuale)
+      homeSearch: '',
       songId: '',
       activeKey: 'G',
       categoryFilter: 'all', // 'all' | 'analisi' | 'progressions' | 'christmas'
@@ -7214,7 +7265,7 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
       activeTab: 'sheet',    // 'sheet' | 'notes' | 'meaning' | 'story' | 'theory'
       meaningViewMode: 'bilingual', // 'bilingual' | 'itOnly'
       theorySubView: 'schede', // 'schede' | 'manuale'
-      returnOrigin: null,      // { tab, songId, songTitle, scrollY }
+      returnOrigin: null,      // { wasHome, tab, songId, songTitle, scrollY }
       theoryCategory: 'all',
       theorySearch: '',
       scrolling: false,
@@ -7230,6 +7281,10 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
       return Array.isArray(list) ? list.sort(compareSongsByTitle) : [];
     }
 
+    // Preserve chronological insertion order BEFORE sorting alphabetically (so Home always highlights the latest 3!)
+    DEFAULT_SONGS.forEach((s, idx) => {
+      if (s.addedOrder === undefined) s.addedOrder = idx + 1;
+    });
     sortSongsAlphabetically(DEFAULT_SONGS);
 
     function extractAuthorName(artistStr) {
@@ -7255,7 +7310,7 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
                 songs.push(structuredClone(defSong));
                 updated = true;
               } else {
-                const syncFields = ['category', 'tags', 'meta', 'readingTip', 'summaryGrid', 'transpositionTable', 'transpositionTip', 'notes', 'fingerstyleGuide', 'concepts', 'isMinorKey'];
+                const syncFields = ['category', 'tags', 'addedOrder', 'meta', 'readingTip', 'summaryGrid', 'transpositionTable', 'transpositionTip', 'notes', 'fingerstyleGuide', 'concepts', 'isMinorKey'];
                 for (const key of syncFields) {
                   if (defSong[key] !== undefined) {
                     existing[key] = structuredClone(defSong[key]);
@@ -8851,10 +8906,18 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     }
 
     function captureReturnOrigin() {
+      if (state.screen === 'home') {
+        state.returnOrigin = {
+          wasHome: true,
+          scrollY: (typeof window !== 'undefined' && window.scrollY) ? window.scrollY : 0
+        };
+        return;
+      }
       if (state.activeTab === 'theory') return;
       const song = getCurrentSong();
       if (!song) return;
       state.returnOrigin = {
+        wasHome: false,
         tab: state.activeTab || 'sheet',
         songId: song.id,
         songTitle: song.title,
@@ -8863,10 +8926,12 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     }
 
     function updateReturnButtons() {
-      const show = state.activeTab === 'theory' && Boolean(state.returnOrigin);
+      const show = state.screen !== 'home' && state.activeTab === 'theory' && Boolean(state.returnOrigin);
       const tabNames = { sheet: 'Spartito', notes: 'Analisi', meaning: 'Traduzione & Significato', story: 'Storia' };
       const label = state.returnOrigin
-        ? `Torna a ${state.returnOrigin.songTitle} (${tabNames[state.returnOrigin.tab] || 'Brano'})`
+        ? (state.returnOrigin.wasHome
+          ? 'Torna alla lista dei brani'
+          : `Torna a ${state.returnOrigin.songTitle} (${tabNames[state.returnOrigin.tab] || 'Brano'})`)
         : 'Torna al brano';
 
       const floatBtn = document.getElementById('btnFloatingReturnToSong');
@@ -8889,11 +8954,20 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     function returnToOriginSong() {
       const origin = state.returnOrigin;
       if (!origin) {
-        switchTab('sheet');
+        openHomeList(true);
         return;
       }
       stopProgressionAudio();
       if (typeof MANUALE_BOOK !== 'undefined') MANUALE_BOOK.stopAudio();
+      if (origin.wasHome) {
+        openHomeList(false);
+        setTimeout(() => {
+          if (typeof window !== 'undefined' && window.scrollTo) {
+            window.scrollTo({ top: origin.scrollY || 0, behavior: 'smooth' });
+          }
+        }, 30);
+        return;
+      }
       if (origin.songId && state.songId !== origin.songId) {
         const originSong = songs.find(s => s.id === origin.songId);
         if (originSong && isChristmasSong(originSong) && !state.showChristmas) {
@@ -8903,6 +8977,8 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
         populateSongSelect();
         renderAll();
       }
+      state.screen = 'song';
+      syncScreenVisibility();
       const targetTab = origin.tab || 'sheet';
       const targetY = origin.scrollY || 0;
       switchTab(targetTab);
@@ -8915,6 +8991,10 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
 
     function openManualeInApp(capId = null) {
       captureReturnOrigin();
+      if (state.screen === 'home') {
+        state.screen = 'song';
+        syncScreenVisibility();
+      }
       switchTab('theory');
       switchTheorySubView('manuale', capId);
       updateReturnButtons();
@@ -10921,22 +11001,9 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
 
       container.querySelectorAll('[data-story-open-song]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const sid = btn.dataset.storyOpenSong;
-          const target = songs.find(s => s.id === sid);
-          if (!target) return;
-          stopScroll();
-          stopMetronome();
-          if (isChristmasSong(target) && !state.showChristmas) {
-            state.showChristmas = true;
-          }
           state.categoryFilter = 'all';
           state.authorFilter = 'all';
-          state.songId = target.id;
-          state.activeKey = target.originalKey || 'A';
-          state.voicingZone = target.category === 'progressions' ? 'mid' : 'open';
-          populateSongSelect();
-          renderAll();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          openSongById(btn.dataset.storyOpenSong, state.activeTab || 'story');
         });
       });
 
@@ -14396,22 +14463,9 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
       // Wire song deep-link chips
       container.querySelectorAll('[data-open-song]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const sid = btn.dataset.openSong;
-          const target = songs.find(s => s.id === sid);
-          if (!target) return;
-          stopProgressionAudio();
-          if (isChristmasSong(target) && !state.showChristmas) {
-            state.showChristmas = true;
-          }
           state.categoryFilter = 'all';
           state.authorFilter = 'all';
-          state.songId = target.id;
-          state.activeKey = target.originalKey || 'A';
-          state.voicingZone = target.category === 'progressions' ? 'mid' : 'open';
-          populateSongSelect();
-          renderAll();
-          switchTab('sheet');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          openSongById(btn.dataset.openSong, 'sheet');
         });
       });
     }
@@ -14809,16 +14863,19 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
         }
       } else {
         const id = 'song-' + Date.now();
-        const newSong = { id, title, artist, originalKey, easyKey, meter, bpm, lyricsComplete, concepts: ['Personalizzato'], body, notes: [] };
+        const newSong = { id, title, artist, originalKey, easyKey, meter, bpm, lyricsComplete, addedOrder: Date.now(), concepts: ['Personalizzato'], body, notes: [] };
         if (youtubeUrl) newSong.youtubeUrl = youtubeUrl;
         songs.push(newSong);
         state.songId = id;
         state.activeKey = originalKey;
+        state.screen = 'song';
       }
       sortSongsAlphabetically(songs);
       saveSongs();
       populateSongSelect();
       renderAll();
+      if (state.screen === 'home') renderHomeSongList();
+      else syncScreenVisibility();
       editorModal.classList.add('hidden');
     });
 
@@ -14903,6 +14960,7 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
       if (tab === 'theory') switchTheorySubView(state.theorySubView || 'schede');
       if (tab === 'meaning') renderSongMeaning(curSong);
       if (tab === 'story') renderSongStory(curSong);
+      document.getElementById('stickyFooterBar')?.classList.toggle('hidden', state.screen === 'home' || tab === 'theory');
       updateReturnButtons();
     }
 
@@ -14931,6 +14989,10 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
         state.categoryFilter = btn.dataset.cat;
         if (getFilteredSongs().length === 0) state.authorFilter = 'all';
         populateSongSelect();
+        if (state.screen === 'home') {
+          renderHomeSongList();
+          return;
+        }
         const song = getCurrentSong();
         if (song) {
           state.activeKey = song.originalKey || 'A';
@@ -14949,6 +15011,10 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
         state.authorFilter = e.target.value;
         if (getFilteredSongs().length === 0) state.categoryFilter = 'all';
         populateSongSelect();
+        if (state.screen === 'home') {
+          renderHomeSongList();
+          return;
+        }
         const song = getCurrentSong();
         if (song) {
           state.activeKey = song.originalKey || 'A';
@@ -14968,6 +15034,10 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
           state.categoryFilter = 'all';
         }
         populateSongSelect();
+        if (state.screen === 'home') {
+          renderHomeSongList();
+          return;
+        }
         if (state.songId !== prevSongId) {
           stopScroll();
           stopMetronome();
@@ -15018,14 +15088,7 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     });
 
     elSongSelect.addEventListener('change', (e) => {
-      stopScroll();
-      stopMetronome();
-      state.songId = e.target.value;
-      const song = getCurrentSong();
-      state.activeKey = song.originalKey || 'A';
-      state.voicingZone = song.category === 'progressions' ? 'mid' : 'open';
-      renderAll();
-      if (state.activeTab === 'theory') switchTab('sheet');
+      openSongById(e.target.value, state.activeTab === 'theory' ? 'sheet' : (state.screen === 'home' ? 'sheet' : state.activeTab));
     });
 
     function toggleChordsVisibility() {
@@ -15617,6 +15680,192 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     });
     setLocalPlaybackRate(1);
 
+    // =========================================================================
+    // 12. HOME SONG LIST VIEW (Ultime 3 aggiunte + Tutte le altre A–Z)
+    // =========================================================================
+    function syncScreenVisibility() {
+      const isHome = state.screen === 'home';
+      document.getElementById('homeSongListView')?.classList.toggle('hidden', !isHome);
+      document.getElementById('songWorkspaceWrap')?.classList.toggle('hidden', isHome);
+      document.getElementById('stickyFooterBar')?.classList.toggle('hidden', isHome || state.activeTab === 'theory');
+
+      // Keep top quick-actions clean on Home vs inside a Song
+      document.getElementById('btnToggleChords')?.classList.toggle('hidden', isHome);
+      document.getElementById('btnEditSong')?.classList.toggle('hidden', isHome);
+      document.getElementById('btnToggleControls')?.classList.toggle('hidden', isHome);
+
+      const btnHome = document.getElementById('btnOpenHomeList');
+      if (btnHome) {
+        btnHome.className = isHome
+          ? 'shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold whitespace-nowrap transition shadow-sm'
+          : 'shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-semibold whitespace-nowrap transition';
+      }
+      if (isHome) {
+        setMobileControlsOpen(false);
+        updateReturnButtons();
+      }
+    }
+
+    function buildSongListCardHtml(s, badgeText = null) {
+      const isMin = Boolean(s.isMinorKey);
+      const keyLbl = formatKeyLabel(s.originalKey || 'C', isMin);
+      const author = extractAuthorName(s.artist);
+      const isProg = s.category === 'progressions';
+      const isComplete = isLyricsComplete(s);
+      const hasYt = Boolean(parseYouTubeUrl(s.youtubeUrl));
+      const borderAccent = isComplete ? 'border-l-4 border-l-emerald-500' : 'border-l-4 border-l-amber-500';
+      const catBadge = isProg
+        ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md badge-modal">Progressions</span>'
+        : '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md badge-home">Analisi</span>';
+      const latestPill = badgeText
+        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">${escapeHtml(badgeText)}</span>`
+        : '';
+      const xmasPill = isChristmasSong(s)
+        ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md badge-christmas">🎄</span>'
+        : '';
+      const ytPill = hasYt
+        ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md badge-yt">▶ YT</span>'
+        : '';
+      const statusIcon = isComplete
+        ? '<span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400" title="Testo completo">✓ Completo</span>'
+        : '<span class="text-[10px] font-medium text-amber-600 dark:text-amber-400" title="Solo spunti di sezione">✎ Parziale</span>';
+
+      return `
+        <button type="button" data-home-open-song="${escapeHtml(s.id)}"
+          class="w-full text-left surface-card border rounded-xl p-3 sm:p-3.5 ${borderAccent} hover:border-[var(--primary)] hover:shadow-md transition flex flex-col gap-1.5 cursor-pointer group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-sm sm:text-[15px] text-[var(--foreground)] group-hover:text-[var(--primary)] transition leading-snug truncate">${escapeHtml(s.title)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(author)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${latestPill}
+              <span class="font-mono font-bold text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(keyLbl)}</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-1">
+              ${catBadge}
+              <span class="text-[10px] font-mono text-[var(--muted-foreground)] px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]">${escapeHtml(s.meter || '4/4')}</span>
+              ${xmasPill}
+              ${ytPill}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${statusIcon}
+              <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--primary)] font-bold">→</span>
+            </div>
+          </div>
+        </button>`;
+    }
+
+    function renderHomeSongList() {
+      const latestGrid = document.getElementById('homeLatestGrid');
+      const allGrid = document.getElementById('homeAllSongsGrid');
+      const latestSection = document.getElementById('homeLatestSection');
+      const allSection = document.getElementById('homeAllSection');
+      const emptyBox = document.getElementById('homeEmptyState');
+      const countBadge = document.getElementById('homeSongCountBadge');
+      const allHeading = document.getElementById('homeAllHeading');
+      if (!latestGrid || !allGrid) return;
+
+      const q = (state.homeSearch || '').trim().toLowerCase();
+      let list = getFilteredSongs();
+      if (q) {
+        list = list.filter(s => {
+          const hay = `${s.title || ''} ${s.artist || ''} ${s.originalKey || ''} ${s.isMinorKey ? (s.originalKey + 'm') : ''} ${(s.concepts || []).join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      if (countBadge) {
+        countBadge.textContent = `${list.length} ${list.length === 1 ? 'brano' : 'brani'}`;
+      }
+
+      if (list.length === 0) {
+        if (latestSection) latestSection.classList.add('hidden');
+        if (allSection) allSection.classList.add('hidden');
+        if (emptyBox) emptyBox.classList.remove('hidden');
+        return;
+      }
+      if (emptyBox) emptyBox.classList.add('hidden');
+
+      // Show "Ultime 3 aggiunte" when not searching (and we have at least 1 song), then the rest A-Z
+      let latestSongs = [];
+      let restSongs = [];
+      if (!q) {
+        const byNewest = [...list].sort((a, b) => (b.addedOrder || 0) - (a.addedOrder || 0));
+        latestSongs = byNewest.slice(0, 3);
+        const latestIds = new Set(latestSongs.map(s => s.id));
+        restSongs = list.filter(s => !latestIds.has(s.id));
+      } else {
+        restSongs = list;
+      }
+
+      if (latestSection) {
+        latestSection.classList.toggle('hidden', latestSongs.length === 0);
+        if (latestSongs.length > 0) {
+          const labels = ['Ultimo aggiunto', 'Recente', 'Recente'];
+          latestGrid.innerHTML = latestSongs.map((s, idx) => buildSongListCardHtml(s, labels[idx] || 'Nuovo')).join('');
+        }
+      }
+
+      if (allSection) {
+        allSection.classList.toggle('hidden', restSongs.length === 0);
+        if (allHeading) {
+          allHeading.textContent = q
+            ? `Risultati della ricerca (${restSongs.length})`
+            : `Tutti gli altri brani (${restSongs.length} · ordine alfabetico)`;
+        }
+        allGrid.innerHTML = restSongs.map(s => buildSongListCardHtml(s, null)).join('');
+      }
+
+      document.querySelectorAll('[data-home-open-song]').forEach(btn => {
+        btn.addEventListener('click', () => openSongById(btn.dataset.homeOpenSong, 'sheet'));
+      });
+    }
+
+    function openHomeList(scrollToTop = true) {
+      stopScroll();
+      stopMetronome();
+      stopProgressionAudio();
+      if (typeof MANUALE_BOOK !== 'undefined') MANUALE_BOOK.stopAudio();
+      state.screen = 'home';
+      syncScreenVisibility();
+      renderHomeSongList();
+      if (scrollToTop && typeof window !== 'undefined' && window.scrollTo) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openSongById(songId, targetTab = 'sheet') {
+      const target = songs.find(s => s.id === songId);
+      if (!target) return;
+      stopScroll();
+      stopMetronome();
+      stopProgressionAudio();
+      if (isChristmasSong(target) && !state.showChristmas) {
+        state.showChristmas = true;
+      }
+      state.songId = target.id;
+      state.activeKey = target.originalKey || 'A';
+      state.voicingZone = target.category === 'progressions' ? 'mid' : 'open';
+      state.screen = 'song';
+      populateSongSelect();
+      renderAll();
+      syncScreenVisibility();
+      switchTab(targetTab);
+      if (typeof window !== 'undefined' && window.scrollTo) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('btnBrandHome')?.addEventListener('click', () => openHomeList(true));
+    document.getElementById('btnOpenHomeList')?.addEventListener('click', () => openHomeList(true));
+    document.getElementById('homeSearchInput')?.addEventListener('input', (e) => {
+      state.homeSearch = e.target.value;
+      renderHomeSongList();
+    });
+
     // Redraw SVG if host theme toggles while chord modal is open
     window.addEventListener('themechange', () => {
       if (currentModalVoicing && !chordModal.classList.contains('hidden')) {
@@ -15635,6 +15884,7 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     setSpeed(state.speedPxPerSec);
     renderAll();
     renderTheoryPanel();
+    openHomeList(false);
   </script>
 </body>
 </html>
