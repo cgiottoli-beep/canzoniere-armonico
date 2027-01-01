@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.95
+            v1.96
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.95';
+    const APP_VERSION = 'v1.96';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.96',
+        date: '1 Gen 2027',
+        items: [
+          'Testo completo allineato ai gradi + traduzione integrale EN→IT per «My Way» (Frank Sinatra · D maggiore / C zero barrè).'
+        ]
+      },
       {
         version: 'v1.95',
         date: '1 Gen 2027',
@@ -9027,7 +9034,7 @@ E|------------------------------|------------------------------------|`,
             "artist": "Frank Sinatra (1969 · Claude François / Paul Anka)",
             "category": "analisi",
             "addedOrder": 41,
-            "lyricsComplete": false,
+            "lyricsComplete": true,
             "isMinorKey": false,
             "originalKey": "D",
             "easyKey": "C",
@@ -9110,7 +9117,7 @@ E|------------------------------|------------------------------------|`,
                   ]
             },
             "transpositionTip": "<strong>In D originale</strong> è già splendida sulla chitarra (<code>Fdim7 = x-x-3-4-3-4</code> oppure aperto <code>1-x-0-1-0-1</code>!). Se vuoi zero barrè assoluti per allenare il diminuito zig-zag al 1º tasto, clicca <strong>In C</strong>: <code>Em → Ebdim7 (x-x-1-2-1-2) → Dm7 → G7</code> (e col Capo al 2º tasto torni in <code>D</code> originale!).",
-            "body": "## Strofa 1 — Il Diminuito Discendente (F#m → Fdim7 → Em7)\n[I]And now, the end is [iii]near, and so I [biiidim7|secdom]face the final [ii7]curtain\n[ii7]My friend, I'll say it [V7]clear, I'll state my [V7sus4]case, of [V7]which I'm [I]certain\n[I]I've lived a life that's [I7|secdom]full, I traveled [IV]each and every [iv]highway\nAnd [I]more, much more than [V7]this, I did it [IV]my [I]way\n\n## Strofa 2 — Seconda Tornata\n[I]Regrets, I've had a [iii]few, but then a[biiidim7|secdom]gain, too few to [ii7]mention\n[ii7]I did what I had to [V7]do and saw it [V7sus4]through with[V7]out ex[I]emption\n[I]I planned each charted [I7|secdom]course, each careful [IV]step along the [iv]byway\nAnd [I]more, much more than [V7]this, I did it [IV]my [I]way\n\n## Ponte & Climax Finale — \"For what is a man...\"\n[I]Yes, there were times, I'm sure you [I7|secdom]knew, when I bit [IV]off more than I could [IV]chew\nBut through it [ii7]all, when there was [V7]doubt, I ate it [iii]up and spit it [vi7]out\nI faced it [ii7]all and I stood [V7]tall, and did it [IV]my [I]way\nFor what is a [IV]man, what has he [iv]got? If not him[I]self, then he has [vi7]naught\nTo say the [ii7]things he truly [II7|secdom]feels, and not the [V7sus4]words of one who [V7]kneels\nThe record [IV]shows I took the [iv]blows... and did it [I]my [V7]way!  [I]",
+            "body": "## Strofa 1 — Il Diminuito Discendente (F#m → Fdim7 → Em7)\nAnd [I]now, the end is [iii]near\nAnd so I [biiidim7|secdom]face the final [ii7]curtain\nMy [ii7]friend, I'll say it [V7]clear\nI'll state my [V7sus4]case, of [V7]which I'm [I]certain\nI've [I]lived a life that's [I7|secdom]full\nI traveled [IV]each and every [iv]byway\nOh, and [I]more, much more than [V7]this\nI did it [IV]my [I]way\n\n## Strofa 2 — Nessun Rimpianto\nRe[I]grets, I've had a [iii]few\nBut then a[biiidim7|secdom]gain, too few to [ii7]mention\nI [ii7]did what I had to [V7]do\nAnd saw it [V7sus4]through with[V7]out ex[I]emption\nI [I]planned each charted [I7|secdom]course\nEach careful [IV]step along the [iv]byway\nOh, and [I]more, much more than [V7]this\nI did it [IV]my [I]way\n\n## Ponte 1 — A Testa Alta\nYes, there were [I]times, I'm sure you [I7|secdom]knew\nWhen I bit [IV]off more than I could [IV]chew\nBut through it [ii7]all, when there was [V7]doubt\nI ate it [iii]up and I spit it [vi7]out\nI faced it [ii7]all and I stood [V7]tall\nAnd did it [IV]my [I]way\n\n## Strofa 3 — Ho Amato, Riso e Pianto\nI've [I]loved, I've laughed and [iii]cried\nI had my [biiidim7|secdom]fill, my share of [ii7]losing\nAnd [ii7]now, as tears sub[V7]side\nI find it [V7sus4]all so [V7]a[I]musing\nTo [I]think I did all [I7|secdom]that\nAnd may I [IV]say, not in a [iv]shy way\nOh [I]no, oh no, not [V7]me\nI did it [IV]my [I]way\n\n## Ponte 2 & Climax Finale — \"For what is a man...\"\nFor what is a [I]man, what has he [I7|secdom]got?\nIf not him[IV]self, then he has [iv]naught\nTo say the [ii7]words he truly [II7|secdom]feels\nAnd not the [V7sus4]words of one who [V7]kneels\nThe record [IV]shows I took the [iv]blows\nAnd did it [I]my [V7]way  [I]\nThe record [IV]shows I took the [iv]blows\nAnd did it [I]my [V7]way!  [IV]  [I]",
             "notes": [
                   {
                         "title": "1. Il Diminuito Discendente (iii → biii°7 → ii7)",
@@ -18544,19 +18551,81 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "meaning": "Scritta da <strong>Paul Anka</strong> per <strong>Frank Sinatra</strong>, <em>My Way</em> è il testamento spirituale di un uomo che guarda indietro alla propria vita: ammette di aver avuto qualche rimpianto e momenti difficili, ma rivendica con fierezza di aver affrontato tutto a testa alta e soprattutto <em>«a modo mio»</em>.",
     "sections": [
       {
-        "title": "Strofa & Climax — A Modo Mio",
+        "title": "Strofa 1 — Il Sipario Finale",
         "lines": [
           [
-            "And now, the end is near, and so I face the final curtain",
-            "E ora la fine è vicina, così affronto il sipario finale"
+            "And now, the end is near / And so I face the final curtain",
+            "E ora la fine è vicina / E così affronto il sipario finale"
           ],
           [
-            "Regrets, I've had a few, but then again, too few to mention",
-            "Rimpianti, ne ho avuti alcuni, ma in fondo troppo pochi per contarli"
+            "My friend, I'll say it clear / I'll state my case, of which I'm certain",
+            "Amico mio, lo dirò chiaramente / Esporrò la mia storia, di cui sono certo"
           ],
           [
-            "The record shows I took the blows, and did it my way",
-            "La storia dice che ho incassato i colpi, e l'ho fatto a modo mio"
+            "I've lived a life that's full / I traveled each and every byway",
+            "Ho vissuto una vita piena / Ho percorso ogni singola strada secondaria"
+          ],
+          [
+            "Oh, and more, much more than this / I did it my way",
+            "Oh, e di più, molto più di questo / L'ho fatto a modo mio"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 2 & Ponte 1 — Rimpianti e Sfide",
+        "lines": [
+          [
+            "Regrets, I've had a few / But then again, too few to mention",
+            "Rimpianti, ne ho avuti alcuni / Ma in fondo troppo pochi per citarli"
+          ],
+          [
+            "I did what I had to do / And saw it through without exemption",
+            "Ho fatto ciò che dovevo fare / E l'ho portato a termine senza sconti"
+          ],
+          [
+            "I planned each charted course / Each careful step along the byway",
+            "Ho tracciato ogni rotta / Ogni passo attento lungo il cammino"
+          ],
+          [
+            "Yes, there were times, I'm sure you knew / When I bit off more than I could chew",
+            "Sì, ci sono state volte, sono sicuro che lo sapevi / In cui ho fatto il passo più lungo della gamba"
+          ],
+          [
+            "But through it all, when there was doubt / I ate it up and I spit it out",
+            "Ma nonostante tutto, quando c'era il dubbio / L'ho ingoiato e l'ho sputato fuori"
+          ],
+          [
+            "I faced it all and I stood tall / And did it my way",
+            "Ho affrontato tutto a testa alta / E l'ho fatto a modo mio"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 3 & Climax Finale — Che Cos'è un Uomo",
+        "lines": [
+          [
+            "I've loved, I've laughed and cried / I had my fill, my share of losing",
+            "Ho amato, ho riso e pianto / Ho avuto la mia parte piena di sconfitte"
+          ],
+          [
+            "And now, as tears subside / I find it all so amusing",
+            "E ora, mentre le lacrime si asciugano / Trovo tutto così divertente"
+          ],
+          [
+            "To think I did all that / And may I say, not in a shy way",
+            "Pensare che ho fatto tutto questo / E lasciamelo dire, senza timidezza"
+          ],
+          [
+            "For what is a man, what has he got / If not himself, then he has naught",
+            "Perché che cos'è un uomo, cos'ha / Se non ha sé stesso, allora non ha nulla"
+          ],
+          [
+            "To say the words he truly feels / And not the words of one who kneels",
+            "Per dire le parole che sente davvero / E non quelle di chi si inginocchia"
+          ],
+          [
+            "The record shows I took the blows / And did it my way",
+            "La storia dimostra che ho incassato i colpi / E l'ho fatto a modo mio"
           ]
         ]
       }
