@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.81</title>
+  <title>Canzoniere Armonico a Gradi · v1.82</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.81
+            v1.82
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,18 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.81';
+    const APP_VERSION = 'v1.82';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.82',
+        date: '1 Gen 2027',
+        items: [
+          'Testo completo allineato ai gradi per «Stairway to Heaven» (Led Zeppelin): line cliché discendente (i → i/7 → bIII/5 → IV/3|dorian → bVImaj7 → bVII → i), sezioni B–E in arpeggio e strumming, fanfara/assolo e climax rock (Am – G – F – G) fino al finale sussurrato.',
+          'Nuova scheda «Traduzione & Significato» per «Stairway to Heaven» con traduzione fedele EN→IT in 5 sezioni, immagini simboliche (May Queen, Piper, due sentieri) e legame tra crescita armonica e narrativa.',
+          'Traguardo 34/34 (100%): tutti i 34 brani del Canzoniere (21 Analisi Armonica + 13 Voicing & Manico) hanno ora testo completo allineato ai gradi, Analisi, Fingerstyle/TAB, Basso, Storia e Traduzione/Significato!'
+        ]
+      },
       { ver: 'v1.81', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso in 6/8 con gradi Eoli e B7 armonico allineati su "Nothing Else Matters" dei Metallica (tutte e 6 le strofe, i 3 ritornelli incluso il climax esteso "Never cared for what they say / games they play" e la chiusura finale), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (33/34 brani completi!).' },
       { ver: 'v1.80', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi add9 allineati su "Every Breath You Take" dei Police (Strofe 1–3, Pre-Ritornelli con II7, Bridge in prestito modale bVI–bVII→V, Interludio vocale, Doppio Tag e Outro ipnotico completo in dissolvenza), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (32/34 brani completi!).' },
       { ver: 'v1.79', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi CAGED allineati su "Under the Bridge" dei Red Hot Chili Peppers (Strofe 1–3 con E–B–C#m–G#m–A e chiusura Emaj7/E7, Ritornelli 1–2 su F#m–E–B–F#m e Outro corale modulato in A mod:IV con prestito modale A–C–G–F), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (31/34 brani completi!).' },
@@ -7135,7 +7144,7 @@ E|------------|---------------|--------------|-2------------|-3------------|-0--
         category: 'progressions',
         isMinorKey: true,
         addedOrder: 32,
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'Stairway to Heaven',
         artist: 'Led Zeppelin (1971) · Line Cliché & Voicing Tasti 5–10 (Key of Am)',
         youtubeUrl: 'https://youtu.be/QkF3oxziUI4',
@@ -7196,29 +7205,64 @@ In Am:  | Am        | G         | F         | G         | (→ coda: Am – G �
         transpositionTip: 'In <strong>Am originale</strong> (zero capotasto) il mini-barrè al 5º tasto (<code>x-x-7-5-5-5 → x-x-6-5-5-5 → x-x-5-5-5-8</code>) cade nel punto più comodo e risonante della chitarra acustica, permettendoti di scendere fino a <code>Fmaj7 (x-x-3-2-1-0)</code> con le corde acute a vuoto!',
         body: `## Intro & Strofa 1 — Line Cliché ai tasti 5–8 (Zona 2) | mod:I | zone:mid
 [i]   [i/7]   [bIII/5]   [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
-[i](Spunto: "There's a lady who's sure...") [i/7]   [bIII/5]   [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
-[bIII](Spunto: "And she's buying a stairway to heaven...") [bVII]   [IV/3|dorian]   [bVImaj7]   [i]   [bVII]   [i]
+[i]There's a lady who's [i/7]sure all that [bIII/5]glitters is [IV/3|dorian]gold
+And she's [bVImaj7]buying a stairway to [bVII]Hea[i]ven
+[i]When she gets there she [i/7]knows, if the [bIII/5]stores are all [IV/3|dorian]closed
+With a [bVImaj7]word she can get what she [bVII]came [i]for
+[bIII]Ooh, [IV|dorian]ooh, and she's [bVImaj7]buying a [i]stairway to [bIII]Hea[bVII]ven   [IV|dorian]
 
-## Strofa 2 — Seconda discesa cromatica | mod:I | zone:mid
-[i](Spunto: "When she gets there she knows...") [i/7]   [bIII/5]   [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
-[bIII](Spunto: "With a word she can get...") [bVII]   [IV/3|dorian]   [bVImaj7]   [i]   [bVII]   [i]
+## Strofa 2 — Seconda discesa cromatica & "Makes me wonder" | mod:I | zone:mid
+[bIII]There's a sign on the [IV|dorian]wall, but she [bVImaj7]wants to be [i]sure
+'Cause you [bIII]know sometimes [bVII]words have two [IV|dorian]meanings
+In a [i]tree by the [i/7]brook, there's a [bIII/5]songbird who [IV/3|dorian]sings
+Sometimes [bVImaj7]all of our thoughts are mis[bVII]gi[i]ven
+[i7]Ooh, [IV/3|dorian]makes me [bVImaj7]wonder   [i7]
+[i7]Ooh, [IV/3|dorian]makes me [bVImaj7]wonder   [i7]
 
-## Sezione B — Flauti & Arpeggi 12 Corde ("Ooh, it makes me wonder...") | mod:I | zone:open
-[bIII](Spunto: "Ooh, it makes me wonder...") [bVII]   [i]
-[bIII]   [IV|dorian]   [bVImaj7]   [i]
-[bIII](Spunto: "There's a sign on the wall...") [bVII]   [i]
-[bIII]   [IV|dorian]   [bVImaj7]   [i]
+## Sezione B — Flauti & Arpeggi 12 Corde ("There's a feeling I get...") | mod:I | zone:open
+[bIII]There's a feeling I [bVII]get when I [i]look to the west
+And my [bIII]spirit is [bVII]crying for [bVImaj7]lea[i]ving
+In my [bIII]thoughts I have [bVII]seen rings of [i]smoke through the trees
+And the [bIII]voices of [bVII]those who stand [bVImaj7]loo[i]king
+[i7]Ooh, it [IV/3|dorian]makes me [bVImaj7]wonder   [i7]
+[i7]Ooh, really [IV/3|dorian]makes me [bVImaj7]wonder   [i7]
 
-## Sezione C — Ritmica Acustica & Sospensioni (Dsus4 – D – Dsus2) | mod:I | zone:open
-[i7](Spunto: "There's a feeling I get...") [IV/3|dorian]   [bVImaj7]   [bVII]
-[bIII](Spunto: "And my spirit is crying for leaving...") [IV|dorian]   [bVImaj7]   [i]
-[i7](Spunto: "If there's a bustle in your hedgerow...") [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
+## Sezione C — "And it's whispered that soon..." (Sospensioni Dsus4–D–Dsus2) | mod:I | zone:open
+[bIII]And it's whispered that [bVII]soon if we [i]all call the tune
+Then the [bIII]piper will [bVII]lead us to [bVImaj7]rea[i]son
+And a [bIII]new day will [bVII]dawn for those [i]who stand long
+And the [bIII]forests will [bVII]echo with [bVImaj7]laugh[i]ter
+[i7]Oh-oh-[IV/3|dorian]oh-oh-[bVImaj7]whoa   [i7]
+
+## Sezione D — Ingresso Batteria ("If there's a bustle in your hedgerow...") | mod:I | zone:open
+[i7]If there's a bustle in your [bVII]hedgerow, don't be a[bVImaj7]larmed, now
+It's just a [bIII]spring clean for the [bVII]May [i]queen
+[i7]Yes, there are two paths you can [bVII]go by, but in the [bVImaj7]long run
+There's still [bIII]time to change the [bVII]road you're [i]on
+[i7]And it [IV/3|dorian]makes me [bVImaj7]wonder   [i7]
+[i7]Oh, [IV/3|dorian]whoa   [bVImaj7]   [i7]
+
+## Sezione E — Verso la Fanfara ("Your head is humming...") | mod:I | zone:mid
+[i7]Your head is humming and it [bVII]won't go, in case you [bVImaj7]don't know
+The piper's [bIII]calling you to [bVII]join [i]him
+[i7]Dear lady, can you hear the [bVII]wind blow? And did you [bVImaj7]know
+Your stairway [bIII]lies on the [bVII]whispering [i]wind?
 
 ## Fanfara, Assolo & Climax Finale — Cadenza Eolia Epica (Zona 3) | mod:I | zone:high
+[IV|dorian]   [bVImaj7]   [bVII]   [i]
 [i](Assolo Jimmy Page · 16 battute!)   [bVII]   [bVI]   [bVII]
-[i](Spunto: "And as we wind on down the road...") [bVII]   [bVI]   [bVII]
-[i](Spunto: "There walks a lady we all know...") [bVII]   [bVI]   [bVII]
-[i](Finale sussurrato: "And she's buying...") [bVII]   [bVImaj7]   [i]`,
+[i]And as we [bVII]wind on down the [bVI]road   [bVII]
+[i]Our shadows [bVII]taller than our [bVI]soul   [bVII]
+[i]There walks a [bVII]lady we all [bVI]know   [bVII]
+[i]Who shines white [bVII]light and wants to [bVI]show   [bVII]
+[i]How every[bVII]thing still turns to [bVI]gold   [bVII]
+[i]And if you [bVII]listen very [bVI]hard   [bVII]
+[i]The tune will [bVII]come to you at [bVI]last   [bVII]
+[i]When all are [bVII]one and one is [bVI]all   [bVII]
+[i]To be a [bVII]rock and not to [bVI]roll   [bVII]
+
+## Finale Sussurrato | mod:I | zone:open
+And she's [bVImaj7]buying a stairway to [bVII]Hea[i]ven`,
         notes: [
           {
             title: 'Analisi Armonica: 3 scale minori unite da un solo filo cromatico',
@@ -12250,7 +12294,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (33 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (34 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -16313,6 +16357,127 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           [
             "No nothing else matters",
             "No, nient'altro conta"
+          ]
+        ]
+      }
+    ]
+  },
+  "stairway-to-heaven-led-zeppelin": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Illusione materialista vs risveglio spirituale, mito celtico & scelta del proprio sentiero",
+    "meaning": "Composta da <strong>Robert Plant</strong> e <strong>Jimmy Page</strong> per <em>Led Zeppelin IV</em> (<strong>1971</strong>), <strong>Stairway to Heaven</strong> è un poema simbolico in 8 minuti che contrappone due mondi: da una parte la <strong>\"Signora\" materialista</strong> convinta che tutto ciò che luccica sia oro e di poter <em>comprare</em> perfino la scala verso il Paradiso; dall'altra il <strong>richiamo della natura e dello spirito</strong> — il pifferaio (<em>\"the piper\"</em>), la Regina di Maggio (<em>\"May queen\"</em>, figura del folklore celtico primaverile), il vento che sussurra e la promessa che <strong><em>\"c'è ancora tempo per cambiare la strada su cui cammini\"</em></strong>. Nel climax finale l'oro torna, ma trasfigurato in luce bianca interiore: <em>\"essere una roccia e non rotolare\"</em> (<em>\"To be a rock and not to roll\"</em>).",
+    "keyImages": [
+      "<strong>\"All that glitters is gold / And she's buying a stairway to Heaven\":</strong> rovesciamento ironico del proverbio shakespeariano (<em>\"non è tutto oro quel che luccica\"</em>): la donna crede che il denaro possa aprire perfino le porte del cielo.",
+      "<strong>\"Sometimes words have two meanings\":</strong> chiave di lettura dell'intera canzone — ogni verso gioca sul doppio senso tra materiale e spirituale (l'oro comprato all'inizio vs la luce bianca finale).",
+      "<strong>\"There are two paths you can go by, but in the long run / There's still time to change the road you're on\":</strong> il cuore filosofico del brano — il libero arbitrio e la possibilità di cambiare rotta in qualsiasi momento.",
+      "<strong>\"When all are one and one is all / To be a rock and not to roll\":</strong> unione mistica e gioco di parole geniale sul <em>rock 'n' roll</em> — essere saldi come una roccia senza farsi trascinare via alla deriva."
+    ],
+    "harmonyLink": "L'architettura musicale rispecchia l'ascesa spirituale del testo: parte nell'incanto misterioso del <strong>Line Cliché cromatico sulla 4ª corda (<code>Am → Am/G# → C/G → D/F# → Fmaj7</code>)</strong> ai tasti 5–8; alterna la luce celtica del <strong>Dorico (<code>D</code>)</strong> alla malinconia dell'<strong>Eolio (<code>Fmaj7</code>)</strong> mentre la batteria entra sui due sentieri; infine esplode nel rock liberatorio di <strong><code>Am – G – F – G</code></strong> per poi spegnersi in un sussurro nudo sull'ultimo verso — riportandoci esattamente al punto di partenza con occhi nuovi!",
+    "sections": [
+      {
+        "title": "Strofe 1 & 2 — La Signora, le parole a doppio senso e l'uccellino",
+        "lines": [
+          [
+            "There's a lady who's sure all that glitters is gold",
+            "C'è una signora convinta che tutto ciò che luccica sia oro"
+          ],
+          [
+            "And she's buying a stairway to Heaven",
+            "E sta comprando una scala per il Paradiso"
+          ],
+          [
+            "When she gets there she knows, if the stores are all closed / With a word she can get what she came for",
+            "Quando arriverà lassù sa che, anche se i negozi fossero tutti chiusi / Con una sola parola potrà ottenere ciò per cui è venuta"
+          ],
+          [
+            "There's a sign on the wall, but she wants to be sure / 'Cause you know sometimes words have two meanings",
+            "C'è un'insegna sul muro, ma lei vuole essere sicura / Perché sai che a volte le parole hanno due significati"
+          ],
+          [
+            "In a tree by the brook, there's a songbird who sings / Sometimes all of our thoughts are misgiven",
+            "Su un albero accanto al ruscello c'è un uccellino che canta / A volte tutti i nostri pensieri ci ingannano (ci lasciano dubbi)"
+          ],
+          [
+            "Ooh, makes me wonder (×2)",
+            "Ooh, mi fa riflettere (×2)"
+          ]
+        ]
+      },
+      {
+        "title": "Sezione B — Lo sguardo a Ovest e il fumo tra gli alberi",
+        "lines": [
+          [
+            "There's a feeling I get when I look to the west / And my spirit is crying for leaving",
+            "C'è una sensazione che provo quando guardo a occidente / E il mio spirito grida di voler partire"
+          ],
+          [
+            "In my thoughts I have seen rings of smoke through the trees / And the voices of those who stand looking",
+            "Nei miei pensieri ho visto anelli di fumo tra gli alberi / E le voci di coloro che restano a guardare"
+          ],
+          [
+            "Ooh, it makes me wonder / Ooh, really makes me wonder",
+            "Ooh, mi fa riflettere / Ooh, mi fa davvero riflettere"
+          ]
+        ]
+      },
+      {
+        "title": "Sezione C — Il Pifferaio e il nuovo giorno",
+        "lines": [
+          [
+            "And it's whispered that soon if we all call the tune / Then the piper will lead us to reason",
+            "E si sussurra che presto, se saremo noi tutti a scegliere la melodia / Allora il pifferaio ci guiderà alla ragione"
+          ],
+          [
+            "And a new day will dawn for those who stand long / And the forests will echo with laughter",
+            "E sorgerà un nuovo giorno per chi saprà resistere a lungo / E le foreste echeggeranno di risate"
+          ]
+        ]
+      },
+      {
+        "title": "Sezioni D & E — La Regina di Maggio, i due sentieri e il vento",
+        "note": "\"May queen\" richiama i riti primaverili celtici (Beltane): il fermento nella siepe non va temuto, è solo la natura che si rinnova.",
+        "lines": [
+          [
+            "If there's a bustle in your hedgerow, don't be alarmed, now / It's just a spring clean for the May queen",
+            "Se c'è un trambusto nella tua siepe, non allarmarti adesso / Sono solo le pulizie di primavera per la Regina di Maggio"
+          ],
+          [
+            "Yes, there are two paths you can go by, but in the long run / There's still time to change the road you're on",
+            "Sì, ci sono due sentieri che puoi percorrere, ma sul lungo cammino / C'è ancora tempo per cambiare la strada su cui sei"
+          ],
+          [
+            "Your head is humming and it won't go, in case you don't know / The piper's calling you to join him",
+            "La tua testa ronza e non smette, nel caso tu non lo sappia / È il pifferaio che ti chiama a unirti a lui"
+          ],
+          [
+            "Dear lady, can you hear the wind blow? And did you know / Your stairway lies on the whispering wind?",
+            "Cara signora, senti soffiare il vento? E sapevi / Che la tua scala poggia sul vento che sussurra?"
+          ]
+        ]
+      },
+      {
+        "title": "Climax Finale & Chiusura Sussurrata — Luce bianca e roccia",
+        "lines": [
+          [
+            "And as we wind on down the road / Our shadows taller than our soul",
+            "E mentre procediamo lungo la strada tortuosa / Le nostre ombre più alte della nostra anima"
+          ],
+          [
+            "There walks a lady we all know / Who shines white light and wants to show / How everything still turns to gold",
+            "Lì cammina una signora che tutti conosciamo / Che risplende di luce bianca e vuole mostrarci / Come tutto si trasformi ancora in oro"
+          ],
+          [
+            "And if you listen very hard / The tune will come to you at last",
+            "E se ascolterai con grande attenzione / La melodia arriverà finalmente fino a te"
+          ],
+          [
+            "When all are one and one is all / To be a rock and not to roll",
+            "Quando tutti sono uno e uno è tutto / Essere una roccia e non rotolare via"
+          ],
+          [
+            "And she's buying a stairway to Heaven",
+            "E lei sta comprando una scala per il Paradiso"
           ]
         ]
       }
