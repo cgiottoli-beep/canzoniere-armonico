@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.92
+            v1.93
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.92';
+    const APP_VERSION = 'v1.93';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.93',
+        date: '1 Gen 2027',
+        items: [
+          'Testo completo allineato ai gradi + traduzione integrale verso per verso EN→IT per «Autumn Leaves» (Standard Jazz in Em).'
+        ]
+      },
       {
         version: 'v1.92',
         date: '1 Gen 2027',
@@ -8631,7 +8638,7 @@ E|------------------------------|------------------------------------|`,
             "artist": "Joseph Kosma / Nat King Cole (1945 · Standard Jazz)",
             "category": "analisi",
             "addedOrder": 38,
-            "lyricsComplete": false,
+            "lyricsComplete": true,
             "isMinorKey": true,
             "originalKey": "E",
             "easyKey": "E",
@@ -8721,7 +8728,7 @@ E|------------------------------|------------------------------------|`,
                   ]
             },
             "transpositionTip": "<strong>Em</strong> è la tonalità regina per i chitarristi (corde a vuoto e posizioni comodissime tra 1º e 3º tasto): ti insegna il <strong>semidiminuito con tonica sulla 6ª corda (<code>F#m7b5 = 2-x-2-2-1-x</code>)</strong>. Se vuoi allenare anche quello sulla 5ª corda, clicca <strong>In Am</strong> (<code>Bm7b5 = x-2-3-2-3-x</code>)!",
-            "body": "## Sezione A1 — Le Foglie d'Autunno\n[iv7]The falling [bVII7]leaves [bIIImaj7]drift by my [bVImaj7]window\n[ii7b5]The autumn [V7|harm]leaves [i]of red and gold\n\n## Sezione A2 — Ripresa del Tema\n[iv7]I see your [bVII7]lips, [bIIImaj7]the summer [bVImaj7]kisses\n[ii7b5]The sunburned [V7|harm]hands [i]I used to hold\n\n## Sezione B — Si parte dal Semidiminuito!\n[ii7b5]Since you went a[V7|harm]way, [i]the days grow long\n[iv7]And soon I'll [bVII7]hear [bIIImaj7]old winter's song\n\n## Sezione C — Chiusura Malinconica\n[ii7b5]But I miss you [V7|harm]most of all, my [i7]darling  [bVImaj7]\n[ii7b5]When autumn [V7|harm]leaves [i]start to fall",
+            "body": "## Sezione A1 — Le Foglie d'Autunno (ii–V–I Magg. → iiø7–V7–i Min.)\nThe falling [iv7]leaves [bVII7]drift by the [bIIImaj7]window  [bVImaj7]\nThe autumn [ii7b5]leaves [V7|harm]of red and [i]gold\n\n## Sezione A2 — Ripresa del Tema\nI see your [iv7]lips, [bVII7]the summer [bIIImaj7]kisses  [bVImaj7]\nThe sun-burned [ii7b5]hands [V7|harm]I used to [i]hold\n\n## Sezione B1 — Ingresso sul Semidiminuito (iiø7 → V7 → i)\nSince you went a[ii7b5]way, [V7|harm]the days grow [i]long\nAnd soon, I'll [iv7]hear [bVII7]old winter's [bIIImaj7]song  [bVImaj7]\n\n## Sezione C1 — Chiusura Malinconica\nBut I miss you [ii7b5]most of all, my [V7|harm]darling  [i7]  [bVImaj7]\nWhen autumn [ii7b5]leaves [V7|harm]start to [i]fall\n\n## Sezione B2 — Ripresa (Bridge)\nSince you went a[ii7b5]way, [V7|harm]the days grow [i]long\nAnd soon, I'll [iv7]hear [bVII7]old winter's [bIIImaj7]song  [bVImaj7]\n\n## Sezione C2 — Coda Finale\nBut I miss you [ii7b5]most of all, my [V7|harm]darling  [i7]  [bVImaj7]\nWhen autumn [ii7b5]leaves [V7|harm]start to [i]fall",
             "notes": [
                   {
                         "title": "1. Il Semidiminuito sulla 6ª Corda: F#m7b5 (2-x-2-2-1-x)",
@@ -18352,15 +18359,36 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "meaning": "I versi di <strong>Johnny Mercer</strong> (ispirati a Jacques Prévert) usano le foglie rosse e dorate che cadono davanti alla finestra come metafora del tempo che passa e della mancanza della persona amata quando l'estate finisce.",
     "sections": [
       {
-        "title": "Tema & Chiusura — Le Foglie che Cadono",
+        "title": "Sezioni A1 & A2 — Le Foglie e i Ricordi d'Estate",
         "lines": [
           [
-            "The falling leaves drift by my window",
-            "Le foglie che cadono scivolano davanti alla mia finestra"
+            "The falling leaves drift by the window",
+            "Le foglie che cadono scivolano davanti alla finestra"
           ],
           [
             "The autumn leaves of red and gold",
             "Le foglie d'autunno di rosso e d'oro"
+          ],
+          [
+            "I see your lips, the summer kisses",
+            "Rivedo le tue labbra, i baci d'estate"
+          ],
+          [
+            "The sun-burned hands I used to hold",
+            "Le mani abbronzate dal sole che stringevo"
+          ]
+        ]
+      },
+      {
+        "title": "Sezioni B & C — L'Inverno in Arrivo (×2)",
+        "lines": [
+          [
+            "Since you went away, the days grow long",
+            "Da quando te ne sei andata, i giorni si allungano"
+          ],
+          [
+            "And soon, I'll hear old winter's song",
+            "E presto sentirò il vecchio canto dell'inverno"
           ],
           [
             "But I miss you most of all, my darling",
