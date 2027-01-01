@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.98
+            v1.99
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.98';
+    const APP_VERSION = 'v1.99';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.99',
+        date: '1 Gen 2027',
+        items: [
+          'Fix schede «Traduzione & Significato» sui 6 nuovi brani (#36–#41: City of Stars, I Will Survive, Autumn Leaves, Meraviglioso, Don\'t Know Why, My Way): completati «Chiavi di Lettura, Metafore & Immagini» e «Come l\'Armonia Racconta il Testo» (eliminati tutti gli «undefined» in tutta l\'app!).'
+        ]
+      },
       {
         version: 'v1.98',
         date: '1 Gen 2027',
@@ -18317,6 +18324,12 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
     "theme": "Sogni artistici, amore appena nato e fragile equilibrio tra speranza e disillusione a Los Angeles",
     "meaning": "Scritta da <strong>Benj Pasek e Justin Paul</strong> sulla musica di <strong>Justin Hurwitz</strong>, <em>City of Stars</em> è una domanda rivolta a Los Angeles (\"la città delle stelle\"): le luci della città stanno brillando davvero per noi, oppure questo è solo l'ennesimo sogno destinato a svanire? Nel duetto tra Sebastian e Mia la risposta arriva nel Bridge: dietro la frenesia e il fumo dei locali, ciò che tutti cercano davvero è semplicemente l'amore — uno sguardo che accenda il cielo e una voce che dica <em>«sarò qui, e andrà tutto bene»</em>.",
+    "keyImages": [
+      "<strong>\"City of stars\" (Los Angeles):</strong> le stelle sono sia quelle del cielo notturno sia le celebrità di Hollywood — un miraggio bellissimo che può illuminare o illudere.",
+      "<strong>Il fumo dei locali (\"smokescreen of the crowded restaurants\"):</strong> dietro la frenesia e le apparenze della città, il desiderio di tutti è semplice e umano: essere amati.",
+      "<strong>\"A rat-tat-tat on my heart\":</strong> l'onomatopea jazz del battito del cuore trasforma l'innamoramento in ritmo musicale vivo."
+    ],
+    "harmonyLink": "L'armonia in <strong>Re minore (Dm)</strong> incarna il dubbio del testo: lo stesso <code>Gm7 → C7</code> atterra prima sulla malinconia di <code>Dm7</code> (<em>\"are you shining just for me?\"</em>) e poi sulla luce del relativo maggiore <code>Fmaj7</code> (<em>\"so much that I can't see\"</em>). Quando emerge la fragilità del sogno entra la cadenza jazz <strong><code>Em7b5 (iiø7) → A7 / C#dim7 → Dm</code></strong>.",
     "sections": [
       {
         "title": "Sezione A1 — Sebastian & Mia",
@@ -18400,6 +18413,12 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
     "theme": "Rinascita personale, forza interiore e indipendenza dopo una rottura",
     "meaning": "<strong>I Will Survive</strong> racconta il passaggio dalla paura iniziale (<em>«all'inizio ero impietrita»</em>) alla scoperta della propria forza: quando l'ex ritorna, la protagonista ha ormai imparato a vivere da sola e gli indica la porta con orgoglio.",
+    "keyImages": [
+      "<strong>\"From outer space\":</strong> il ritorno improvviso dell'ex sembra alieno e fuori dal tempo rispetto alla nuova vita della protagonista.",
+      "<strong>\"Changed that stupid lock\":</strong> la serratura e la chiave sono il simbolo concreto dei confini emotivi che ora ha imparato a difendere.",
+      "<strong>\"Not that chained-up little person\":</strong> l'immagine delle catene spezzate segna il passaggio definitivo dalla dipendenza affettiva alla libertà."
+    ],
+    "harmonyLink": "Il <strong>Circolo delle Quinte in La minore</strong> (<code>Am → Dm → G → C → F → Bm7b5 → Esus4 → E7</code>) crea un moto perpetuo inarrestabile: la musica non si ferma mai, proprio come la protagonista che non si volta più indietro. Il <strong>semidiminuito <code>Bm7b5</code></strong> è il picco di tensione drammatica prima che <code>Esus4 → E7</code> rilanci l'inno con nuova forza.",
     "sections": [
       {
         "title": "Intro & Strofa 1 — Dalla Paura al Ritorno dell'Ex",
@@ -18519,6 +18538,12 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
     "theme": "Nostalgia di un amore d'estate che svanisce con l'arrivo dell'autunno",
     "meaning": "I versi di <strong>Johnny Mercer</strong> (ispirati a Jacques Prévert) usano le foglie rosse e dorate che cadono davanti alla finestra come metafora del tempo che passa e della mancanza della persona amata quando l'estate finisce.",
+    "keyImages": [
+      "<strong>\"Red and gold\":</strong> i colori caldi dell'autunno rendono la malinconia luminosa e dolce, mai cupa.",
+      "<strong>Estate vs Inverno:</strong> i baci e le mani abbronzate dell'estate si contrappongono ai giorni che si allungano e al \"vecchio canto dell'inverno\", metafora della solitudine.",
+      "<strong>Le foglie che cadono davanti alla finestra:</strong> il tempo scorre silenziosamente fuori, mentre dentro il ricordo resta immobile."
+    ],
+    "harmonyLink": "L'armonia alterna luce e ombra con precisione poetica: il <code>ii–V–I</code> maggiore (<code>Am7 → D7 → Gmaj7</code>) evoca il calore dell'estate, mentre subito dopo il <strong>semidiminuito <code>F#m7b5 (iiø7) → B7 → Em</code></strong> introduce il brivido malinconico dell'autunno e dell'assenza.",
     "sections": [
       {
         "title": "Sezioni A1 & A2 — Le Foglie e i Ricordi d'Estate",
@@ -18569,19 +18594,30 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "langLabel": "🇮🇹 Italiano (Testo & Significato)",
     "theme": "Salvezza inattesa, gratitudine e riscoperta della bellezza della vita anche nel dolore",
     "meaning": "<strong>Meraviglioso</strong> (Modugno / Pazzaglia, 1968) racconta un incontro notturno su un ponte: un uomo sul punto di arrendersi viene fermato da uno sconosciuto («forse un angelo») che lo invita a guardare di nuovo il cielo, il mare, la luce e persino il proprio dolore come parte di un mondo meraviglioso.",
+    "keyImages": [
+      "<strong>La notte sul ponte e l'acqua scura:</strong> apertura cinematografica che mette subito al centro la fragilità umana senza retorica.",
+      "<strong>\"Un angelo vestito da passante\":</strong> la salvezza non arriva da un miracolo astratto, ma dallo sguardo gentile di un altro essere umano.",
+      "<strong>I doni quotidiani (il mare, il sole, la luce di un mattino, il viso di un bambino):</strong> la bellezza che cura è fatta di cose semplici che diamo per scontate."
+    ],
+    "harmonyLink": "In <strong>Sol Maggiore</strong>, il <strong>diminuito ascendente <code>G → G#dim7 → Am7</code></strong> spinge letteralmente verso l'alto fin dalla prima frase, dando respiro e meraviglia alla melodia; mentre il <strong>prestito modale <code>C → Cm → G</code></strong> (<code>IV → iv → I</code>) sui versi sul dolore aggiunge un tocco di tenerezza e commozione profonda.",
     "sections": [
       {
-        "title": "Messaggio Chiave del Brano",
+        "title": "Strofa — L'Incontro sul Ponte",
         "lines": [
-          [
-            "Meraviglioso, ma come non ti accorgi di quanto il mondo sia meraviglioso",
-            "L'invito a riaprire gli occhi sulla bellezza quotidiana che spesso diamo per scontata"
-          ],
-          [
-            "Perfino il tuo dolore potrà guarire poi",
-            "La promessa di speranza che trasforma la crisi iniziale in rinascita"
-          ]
-        ]
+          "È vero, credetemi, è accaduto / Di notte su di un ponte",
+          "Guardando l'acqua scura / Con la dannata voglia di fare un tuffo giù",
+          "D'un tratto qualcuno alle mie spalle / Forse un angelo vestito da passante"
+        ],
+        "gloss": "Il brano si apre con una confessione diretta in prima persona: il momento più buio viene interrotto all'improvviso dalla presenza salvifica di uno sconosciuto."
+      },
+      {
+        "title": "Ritornello & Bridge — I Doni della Vita",
+        "lines": [
+          "Meraviglioso, ma come non ti accorgi di quanto il mondo sia meraviglioso",
+          "Ma guarda intorno a te, che doni ti hanno fatto: ti hanno inventato il mare",
+          "La luce di un mattino, l'abbraccio di un amico, il viso di un bambino"
+        ],
+        "gloss": "Lo sconosciuto ribalta la prospettiva: invece di guardare in basso verso l'acqua scura, invita a guardarsi intorno e riscoprire la gratitudine per le cose essenziali."
       }
     ]
   },
@@ -18590,6 +18626,12 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
     "theme": "Rimpianto silenzioso e dolce nostalgia per un appuntamento mancato",
     "meaning": "<strong>Don't Know Why</strong> (scritta da Jesse Harris e cantata da Norah Jones) è un sussurro di rimpianto: la protagonista ricorda di non essersi presentata a un incontro importante senza sapere davvero perché, ma porta ancora quella persona nel cuore.",
+    "keyImages": [
+      "<strong>\"House of fun\" & \"empty as a drum\":</strong> il contrasto tra un luogo di festa e il vuoto interiore amplifica il senso di occasione mancata.",
+      "<strong>\"Kneeling in the sand / catching teardrops\":</strong> un'immagine intima e cinematografica di rimpianto solitario all'alba.",
+      "<strong>\"My heart is drenched in wine\":</strong> il vino non cancella il pensiero dell'altro, ma lo rende ancora più presente."
+    ],
+    "harmonyLink": "In <strong>Bb maggiore</strong> (o <strong>G</strong> con Capo 3º), il passaggio <code>Imaj7 → I7 → IVmaj7</code> apre come un sospiro, ma è il <strong>diminuito cromatico <code>#iv°7</code> (<code>Edim7</code> / <code>C#dim7</code>)</strong> esattamente sulla parola <em>\"why\"</em> a creare quella fitta agrodolce di rimpianto prima che <code>I/5 → V7 → I</code> riporti la calma.",
     "sections": [
       {
         "title": "Strofa 1 — L'Appuntamento Mancato",
@@ -18690,6 +18732,12 @@ E|-----------------|-----------------|-----------------|-3---------------|
     "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
     "theme": "Bilancio della vita, orgoglio, autenticità e coerenza con sé stessi",
     "meaning": "Scritta da <strong>Paul Anka</strong> per <strong>Frank Sinatra</strong>, <em>My Way</em> è il testamento spirituale di un uomo che guarda indietro alla propria vita: ammette di aver avuto qualche rimpianto e momenti difficili, ma rivendica con fierezza di aver affrontato tutto a testa alta e soprattutto <em>«a modo mio»</em>.",
+    "keyImages": [
+      "<strong>\"The final curtain\":</strong> la vita viene raccontata come un grande spettacolo teatrale di cui sta per calare il sipario.",
+      "<strong>\"Bit off more than I could chew / I ate it up and spit it out\":</strong> metafora fiera e concreta delle sfide più grandi di sé affrontate senza arrendersi.",
+      "<strong>\"Not the words of one who kneels\":</strong> rivendicazione di dignità e autenticità — restare in piedi con la propria voce fino all'ultimo."
+    ],
+    "harmonyLink": "Il <strong>diminuito discendente <code>F#m → Fdim7 → Em7</code></strong> (in C: <code>Em → Ebdim7 → Dm7</code>) accompagna con passo solenne la riflessione sul tempo che passa; poi, sul climax (<em>\"I did it my way\"</em>), il <strong>prestito modale <code>IV → iv → I</code></strong> (<code>G → Gm → D</code>) unisce commozione e orgoglio trionfale.",
     "sections": [
       {
         "title": "Strofa 1 — Il Sipario Finale",
