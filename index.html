@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.70</title>
+  <title>Canzoniere Armonico a Gradi · v1.71</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.70
+            v1.71
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.70';
+    const APP_VERSION = 'v1.71';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.71', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi armonici allineati su "Love of My Life" dei Queen (Strofe 1–2 con doppia riga mod:V e controcanti "(All my love)" / "(Please bring it back, back)", Ritornelli 1–3, Bridge con dominanti secondarie III7 → vi / VI7 → ii e Outro con prestito modale iv → I), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (26 brani completi)!' },
       { ver: 'v1.70', date: '1 Gen 2027', note: 'Nuova schermata iniziale "Lista Brani" all\'apertura dell\'app: mette subito in evidenza le "✨ Ultime 3 aggiunte" (These Days, Le_Ali, Con un deca — aggiornate automaticamente ad ogni nuovo brano!) seguite da tutte le altre canzoni in ordine alfabetico con ricerca istantanea, filtri Categoria/Autore/Natale, tonalità e badge YT/Testo completo. In qualsiasi momento puoi tornare alla lista con un tap su "📋 Brani" o sul logo "I–V"!' },
       { ver: 'v1.69', date: '1 Gen 2027', note: 'Player audio potenziato a doppia modalità: 1) YouTube integrato su https:// (GitHub Pages!) senza Errore 153 — e anteprima con copertina + apertura rapida YouTube se aperto da Google Drive/file locale; 2) Nuovo Player Audio Locale (MP3 / M4A / WAV dal telefono) con velocità rallentabile mantenendo la tonalità (0.5x, 0.75x, 0.85x, 1x, 1.15x), salti rapidi −5s/+5s, Loop e controllo ▶/⏸ nella barra ridotta! Aggiunti anche meta tag e icona per "Aggiungi a schermata Home".' },
       { ver: 'v1.68', date: '31 Dic 2026', note: 'Fix critico del Mini-Player YouTube: corretto un riferimento interno (extractAuthorName) che bloccava il caricamento del video e i pulsanti "▾ Riduci", "YouTube ↗" e "✕" all\'apertura del player.' },
@@ -5722,7 +5723,7 @@ Acc.Em*:| Cmaj7     B7        | Em        | (×2)  | Am7  B7        | Em  | (×2
       {
         id: 'love-of-my-life-queen',
         category: 'analisi',
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'Love of My Life',
         artist: 'Queen (1975)',
         originalKey: 'F',
@@ -5761,7 +5762,7 @@ Live D*:| A         | F#m       | Bm        | E7        | A        A7  | → D  
             title: 'Ritornelli 1, 2 & 3 — Sequenza lirica & chiusura ii7 – V7 – I',
             badge: 'vi – iii – IV – I  |  IV – I/3 – vi – ii7 – V7 – I',
             variant: 'home',
-            cue: '"Bring it back, bring it back..." / "Hurry back, hurry back..."',
+            cue: '"Bring it back, bring it back..." / "Back, hurry back..."',
             grid: `Gradi:  | vi        | iii       | IV        | I         | IV   I/3  | vi   ii7  | V7   I    |
 Studio: | Dm        | Am        | Bb        | F         | Bb   F/A  | Dm   Gm7  | C7   F    |
 Live D*:| Bm        | F#m       | G         | D         | G    D/F# | Bm   Em7  | A7   D    |`
@@ -5800,42 +5801,56 @@ Live D*:| Bm F#m| G  D | F#7|| Bm F#m| B7 | Em A7 | D  · Outro: Bm – F#m – 
 [IV]   [I/3]   [ii7]   [V7]   [I]   [II7]
 
 ## Strofa 1 — Modulazione alla Dominante (C in studio / A live!) | mod:V
-[I]Love of my life, [vi]you've hurt me...
-[ii]You've broken my heart, [V7]and now you leave me...
+[I]Love of my life, you've [vi]hurt me
+You've [ii]broken my heart
+And [V7]now you leave me
 [I|pivot]Love of my life, [I7]can't you [home:I]see?
 
 ## Ritornello 1 — Ritorno a casa & sequenza classica | mod:I
-[vi]Bring it back, [iii]bring it back, [IV]don't take it away from [I]me...
-[IV]Because you [I/3]don't [vi]know [ii7]what it [V7]means to [I]me
+[vi]Bring it back, [iii]bring it back
+[IV]Don't take it away from [I]me
+[IV]Because you [I/3]don't [vi]know
+[ii7]What it [V7]means to [I]me
 
 ## Interludio 1 — Ponte verso la 2ª Strofa (II7 = V7/V) | mod:I
 [IV]   [iii]   [ii]   [I]   [II7]
 
 ## Strofa 2 — Ritorno alla Dominante (mod:V) | mod:V
-[I]Love of my life, [vi]don't leave me...
-[ii]You've taken my love, [V7]and now desert me...
+[I]Love of my life, [vi]don't leave me
+You've [ii]taken my love
+(All my love)
+You [V7]now desert me
 [I|pivot]Love of my life, [I7]can't you [home:I]see?
+(Please bring it back, back)
 
 ## Ritornello 2 — Ritorno a casa | mod:I
-[vi]Bring it back, [iii]bring it back, [IV]don't take it away from [I]me...
-[IV]Because you [I/3]don't [vi]know [ii7]what it [V7]means to [I]me
+[vi]Bring it back, [iii]bring it back
+[IV]Don't take it away from [I]me
+[IV]Because you [I/3]don't [vi]know
+[ii7]What it [V7]means to [I]me
 
 ## Bridge Romantico — Catena di Dominanti Secondarie (III7 → vi, VI7 → ii) | mod:I
-[vi]You will remember, [iii]when this is blown over...
-[IV]And everything's all by the [I]way...   [III7]
-[vi]When I grow older, [iii]I will be there at your [VI7]side to remind you...
-[ii]How I still [V7]love you, still [I]love you...
+[vi]You will remember
+[iii]When this is blown over
+[IV]And everything's all by the [I]way   [III7]
+[vi]When I grow older
+[iii]I will be there at your [VI7]side
+To remind you [ii]how I still [V7]love you
+I still [I]love you
 
 ## Interludio 2 — Sospensione d'arpa | mod:I
 [I]   [V]   [IV]   [ii]   [I]
 
-## Ritornello 3 — Ripresa finale ("Hurry back...") | mod:I
-[vi]Hurry back, [iii]hurry back, [IV]please bring it back home to [I]me...
-[IV]Because you [I/3]don't [vi]know [ii7]what it [V7]means to [I]me
+## Ritornello 3 — Ripresa finale ("Back, hurry back...") | mod:I
+[vi]Back, [iii]hurry back
+[IV]Please, bring it back home to [I]me
+[IV]Because you [I/3]don't [vi]know
+[ii7]What it [V7]means to [I]me
 
 ## Outro — Coda intima con prestito modale (iv → I!) | mod:I
-[vi]Love of my life... [iii]Love of my life...
-[ii]   [iv]   [I]`,
+[vi]Love of my life
+[iii]Love of my life
+[ii]Ooh, [iv]ooh   [I]`,
         notes: [
           {
             title: 'Analisi Armonica: architettura chopiniana tra Dominante, Secondarie e Prestito Modale',
@@ -11017,7 +11032,7 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (25 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (26 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -13668,6 +13683,185 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
           [
             "It's a cold and it's a broken Hallelujah",
             "È un freddo e spezzato Alleluia"
+          ]
+        ]
+      }
+    ]
+  },
+  "love-of-my-life-queen": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Amore assoluto, ferita della separazione & promessa eterna oltre il tempo",
+    "meaning": "Scritta da <strong>Freddie Mercury</strong> nel <strong>1975</strong> per la sua compagna di una vita <strong>Mary Austin</strong> (inserita nel capolavoro <em>A Night at the Opera</em>), <strong>Love of My Life</strong> è una lettera d'amore ferita ma incrollabile. Non c'è rabbia né orgoglio: solo la supplica disarmata di chi implora di non vedersi portare via l'amore — <em>\"bring it back, don't take it away from me\"</em> — seguita nel Bridge da una <strong>promessa di fedeltà che sfida la vecchiaia e la distanza</strong>: anche quando tutto sarà passato, io sarò ancora lì al tuo fianco per ricordarti quanto ti amo.",
+    "keyImages": [
+      "<strong>\"Bring it back, don't take it away from me / Because you don't know what it means to me\":</strong> l'amore viene trattato come un bene prezioso e fragile che l'altro rischia di strappare via senza neppure rendersi conto del suo valore vitale.",
+      "<strong>\"When this is blown over / And everything's all by the way\":</strong> <em>\"blown over\"</em> (passata la tempesta) e <em>\"by the way\"</em> (ormai superato, messo da parte) spostano la prospettiva dal dolore immediato del presente alla calma lunga del tempo.",
+      "<strong>\"When I grow older, I will be there at your side / To remind you how I still love you\":</strong> il cuore emotivo del brano — una promessa diventata profetica nella storia reale tra Freddie e Mary, rimasti legati fino all'ultimo giorno."
+    ],
+    "harmonyLink": "Ogni svolta emotiva del testo è scolpita dall'armonia: le Strofe della ferita (<em>\"you've hurt me / don't leave me\"</em>) restano <strong>sospese sulla Dominante (<code>mod:V</code>: C in studio / A live)</strong>, poi sull'implorazione <em>\"can't you see?\"</em> la settima <strong><code>I7</code> (<code>C7</code> / <code>A7</code>)</strong> ti riporta di colpo a casa sul Ritornello (<code>vi–iii–IV–I</code>). Nel Bridge della promessa entrano le due <strong>dominanti secondarie <code>III7 → vi</code> e <code>VI7 → ii</code></strong> che fanno brillare la voce di pathos romantico, prima che l'Outro sigilli l'addio con il brivido malinconico del <strong>prestito modale <code>iv → I</code></strong> (<code>Bbm → F</code> / <code>Gm → D</code>).",
+    "sections": [
+      {
+        "title": "Strofa 1",
+        "lines": [
+          [
+            "Love of my life, you've hurt me",
+            "Amore della mia vita, mi hai ferito"
+          ],
+          [
+            "You've broken my heart",
+            "Mi hai spezzato il cuore"
+          ],
+          [
+            "And now you leave me",
+            "E adesso mi lasci"
+          ],
+          [
+            "Love of my life, can't you see?",
+            "Amore della mia vita, non riesci a vederlo?"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornello 1",
+        "lines": [
+          [
+            "Bring it back, bring it back",
+            "Riportalo indietro, riportalo indietro"
+          ],
+          [
+            "Don't take it away from me",
+            "Non portarmelo via"
+          ],
+          [
+            "Because you don't know",
+            "Perché tu non sai"
+          ],
+          [
+            "What it means to me",
+            "Che cosa significa per me"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 2",
+        "lines": [
+          [
+            "Love of my life, don't leave me",
+            "Amore della mia vita, non lasciarmi"
+          ],
+          [
+            "You've taken my love",
+            "Ti sei presa il mio amore"
+          ],
+          [
+            "(All my love)",
+            "(Tutto il mio amore)"
+          ],
+          [
+            "You now desert me",
+            "E ora mi abbandoni"
+          ],
+          [
+            "Love of my life, can't you see?",
+            "Amore della mia vita, non riesci a vederlo?"
+          ],
+          [
+            "(Please bring it back, back)",
+            "(Ti prego, riportalo indietro)"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornello 2",
+        "lines": [
+          [
+            "Bring it back, bring it back",
+            "Riportalo indietro, riportalo indietro"
+          ],
+          [
+            "Don't take it away from me",
+            "Non portarmelo via"
+          ],
+          [
+            "Because you don't know",
+            "Perché tu non sai"
+          ],
+          [
+            "What it means to me",
+            "Che cosa significa per me"
+          ]
+        ]
+      },
+      {
+        "title": "Bridge Romantico",
+        "note": "Qui la prospettiva cambia: dal dolore presente alla promessa eterna, sostenuta dalle dominanti secondarie III7 (V7/vi) e VI7 (V7/ii).",
+        "lines": [
+          [
+            "You will remember",
+            "Te ne ricorderai"
+          ],
+          [
+            "When this is blown over",
+            "Quando questa tempesta sarà passata"
+          ],
+          [
+            "And everything's all by the way",
+            "E tutto questo sarà ormai acqua passata"
+          ],
+          [
+            "When I grow older",
+            "Quando invecchierò"
+          ],
+          [
+            "I will be there at your side",
+            "Sarò ancora lì al tuo fianco"
+          ],
+          [
+            "To remind you how I still love you",
+            "Per ricordarti quanto ti amo ancora"
+          ],
+          [
+            "I still love you",
+            "Ti amo ancora"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornello 3 (Finale)",
+        "lines": [
+          [
+            "Back, hurry back",
+            "Torna, fai presto a tornare"
+          ],
+          [
+            "Please, bring it back home to me",
+            "Ti prego, riportalo a casa da me"
+          ],
+          [
+            "Because you don't know",
+            "Perché tu non sai"
+          ],
+          [
+            "What it means to me",
+            "Che cosa significa per me"
+          ]
+        ]
+      },
+      {
+        "title": "Outro",
+        "note": "Sulle ultime note (\"Ooh, ooh\") entra il prestito modale iv → I (Bbm → F in studio / Gm → D dal vivo): un ultimo respiro agrodolce.",
+        "lines": [
+          [
+            "Love of my life",
+            "Amore della mia vita"
+          ],
+          [
+            "Love of my life",
+            "Amore della mia vita"
+          ],
+          [
+            "Ooh, ooh",
+            "Ooh, ooh"
           ]
         ]
       }
