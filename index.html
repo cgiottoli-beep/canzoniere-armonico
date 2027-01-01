@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.78</title>
+  <title>Canzoniere Armonico a Gradi · v1.79</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.78
+            v1.79
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.78';
+    const APP_VERSION = 'v1.79';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.79', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi CAGED allineati su "Under the Bridge" dei Red Hot Chili Peppers (Strofe 1–3 con E–B–C#m–G#m–A e chiusura Emaj7/E7, Ritornelli 1–2 su F#m–E–B–F#m e Outro corale modulato in A mod:IV con prestito modale A–C–G–F), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (31/34 brani completi!).' },
       { ver: 'v1.78', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi e rivolti allineati (A → E/G# → F#m → A/E → D/F# → E7sus4 → A + Bridge modulato mod:bIII in C → E7!) su "Tears in Heaven" di Eric Clapton (Strofe 1–3, Pre-ritornelli 1–3, Bridge "Time can bring you down..." e "Beyond the door..."), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (30/34 brani completi!).' },
       { ver: 'v1.77', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi Dorici (mod:dorian: Dm ↔ G/D) ed Eoli (Bb → F/A → Gm → Em7b5 → Asus4 e giro Dm–Bb–F–C) allineati su "Luce (Tramonti a nord est)" di Elisa (Strofe 1–2, Pre-ritornelli, Ritornelli 1–2, Bridge con controcanto, Ritornello finale e Outro "Ascoltami → Ascoltati"), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Testo & Significato" (29 brani completi — tutti i brani di Analisi Armonica al 100%!) e collegata al videoclip ufficiale YouTube!' },
       { ver: 'v1.76', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi allineati su "L\'amore si odia" di Noemi & Fiorella Mannoia (Strofa 1, Pre-ritornello 1 e Ritornello 1 in Em + modulazione diretta +1 tono mod:ii in F#m su Strofa 2 di Fiorella, Pre-ritornello 2, Ritornello 2 e Climax finale), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Testo & Significato" commentato (28 brani completi!) e collegata al videoclip ufficiale YouTube!' },
@@ -6780,7 +6781,7 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
         id: 'under-the-bridge-rhcp',
         category: 'progressions',
         addedOrder: 30,
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'Under the Bridge',
         artist: 'Red Hot Chili Peppers (1991) · Triadi CAGED & Stile Hendrix (Key of E)',
         youtubeUrl: 'https://youtu.be/GLvohMXgcBo',
@@ -6844,33 +6845,54 @@ Outro A: | I (A)      | bIII (C!) | bVII (G!) | bVI (F!)   | (in casa E: IV – 
 [bVII]   [II]   [bVII]   [II]
 
 ## Strofa 1 — Triadi CAGED & Double-Stops (Metà Manico · tasti 4–9) | mod:I | zone:mid
-[I](Spunto: "Sometimes I feel...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "Sometimes I feel...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "It's hard to believe...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "Lonely as I am...") [V]   [vi]   [IV]   [I]   [Imaj7]
+[I]Sometimes I [V]feel like I [vi]don't have a [iii]part[IV]ner
+[I]Sometimes I [V]feel like my [vi]only [IV]friend
+Is the [I]city I [V]live in, The [vi]City of [iii]An[IV]gels
+[I]Lonely as [V]I am to[vi]gether we [IV]cry   [I]   [Imaj7]
 
 ## Strofa 2 — Groove & Abbellimenti Hendrix | mod:I | zone:mid
-[I](Spunto: "I drive on her streets...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "She sees my good deeds...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "I never worry...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "Give it away now...") [V]   [vi]   [IV]   [I]   [I7]
+[I]I drive on her [V]streets 'cause [vi]she's my com[iii]pan[IV]ion
+[I]I walk through her [V]hills 'cause she [vi]knows who I [IV]am
+She [I]sees my good [V]deeds and she [vi]kisses me [iii]win[IV]dy
+Well, [I]I never [V]worry, now [vi]that is a [IV]lie   [I]   [Imaj7]   [I7]
 
-## Ritornello 1 — Apertura drammatica (ii7 – I – V – ii7) | mod:I | zone:open
-[ii](Spunto: "I don't ever wanna feel...") [I]   [V]   [ii]
-[ii](Spunto: "Take me to the place I love...") [I]   [V]   [ii]
-[I]   [V]   [vi]   [iii]   [IV]
+## Ritornello 1 — Apertura drammatica (ii – I – V – ii) | mod:I | zone:open
+[ii]I don't ever wanna [I]feel [V]like I did that [ii]day
+But [ii]take me to the place I [I]love, [V]take me all the [ii]way
+[ii]I don't ever wanna [I]feel [V]like I did that [ii]day
+But [ii]take me to the place I [I]love [V]take me all the [ii]way
+[I]Yeah, [V]yeah [vi]yeah   [iii]   [IV]
 
-## Strofa 3 & Ritornello 2 | mod:I | zone:mid
-[I](Spunto: "It's hard to believe...") [V]   [vi]   [iii]   [IV]
-[I](Spunto: "At least I have her love...") [V]   [vi]   [IV]   [I]   [I7]
-[ii](Spunto: "I don't ever wanna feel...") [I]   [V]   [ii]
-[ii](Spunto: "Take me to the place I love...") [I]   [V]   [ii]
+## Strofa 3 — Ritorno a Metà Manico | mod:I | zone:mid
+[I]It's hard to be[V]lieve that there's [vi]nobody [iii]out [IV]there
+[I]It's hard to be[V]lieve that I'm [vi]all a[IV]lone
+At [I]least I have her [V]love
+The [vi]city, she [iii]loves [IV]me
+[I]Lonely as [V]I am to[vi]gether we [IV]cry   [I]   [Imaj7]   [I7]
+
+## Ritornello 2 — Crescendo verso l'Outro | mod:I | zone:open
+[ii]I don't ever wanna [I]feel [V]like I did that [ii]day
+But [ii]take me to the place I [I]love [V]take me all the [ii]way
+[ii]I don't ever wanna [I]feel [V]like I did that [ii]day
+But [ii]take me to the place I [I]love [V]take me all the [ii]way
+[I]Yeah, [V]yeah [vi]yeah   [IV]
+[I]Oh, no, [V]no, no, [vi]yeah [IV]yeah
+[I]Love me, [V]I say, [vi]yeah [IV]yeah
+[I]One time
 
 ## Outro Corale — Modulazione alla Sottodominante (mod:IV = A!) + Prestito Modale | mod:IV | zone:high
-[I](Spunto: "Under the bridge downtown...") [bIII]   [bVII]   [bVI]
-[I](Spunto: "...is where I drew some blood...") [bIII]   [bVII]   [bVI]
-[I](Spunto: "I could not get enough...") [bIII]   [bVII]   [bVI]
-[I](Coda strumentale: Amaj7 → C → G → Fmaj7) [bIII]   [bVII]   [bVImaj7]   [I]`,
+[I](Under the bridge downtown)
+[bIII]Is where I [bVII]drew some [bVI]blood
+[I](Under the bridge downtown)
+[bIII]I could not [bVII]get e[bVI]nough
+[I](Under the bridge downtown)
+[bIII]Forgot a[bVII]bout my [bVI]love
+[I](Under the bridge downtown)
+[bIII]I gave my [bVII]life a[bVI]way, yeah
+[I]Yeah yeah   [bIII]   [bVII]   [bVI]
+[I]Oh, no, no no no, [bIII]yeah [bVII]yeah   [bVI]
+[I]Oh no, I said oh, [bIII]yeah [bVII]yeah   [bVI]
+[I]Here I stay   [bIII]   [bVII]   [bVImaj7]   [I]`,
         notes: [
           {
             title: 'Analisi Armonica: 3 mondi tonali in un solo brano (D/F# → E → A)',
@@ -12156,7 +12178,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (30 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (31 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -15833,6 +15855,155 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           [
             "Here in heaven",
             "Qui in cielo"
+          ]
+        ]
+      }
+    ]
+  },
+  "under-the-bridge-rhcp": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Solitudine a Los Angeles, dipendenza & redenzione sotto il ponte",
+    "meaning": "Scritta da <strong>Anthony Kiedis</strong> nel <strong>1991</strong> come una poesia privata sulla propria solitudine durante la disintossicazione (e messa in musica da <strong>John Frusciante</strong> per <em>Blood Sugar Sex Magik</em>), <strong>Under the Bridge</strong> trasforma <strong>Los Angeles — \"The City of Angels\"</strong> — in una compagna viva e silenziosa: l'unica amica rimasta accanto a chi si sente isolato perfino dentro la propria band. Il ritornello è un giuramento di sopravvivenza (<em>\"Non voglio mai più sentirmi come quel giorno\"</em>), finché l'Outro corale rivela finalmente il luogo esatto di quel giorno buio: <em>\"sotto il ponte in centro\"</em>, dove Kiedis comprava eroina e rischiava di buttare via la vita, chiudendo però con una frase di resa e appartenenza: <strong><em>\"Here I stay\"</em></strong>.",
+    "keyImages": [
+      "<strong>\"The City of Angels / Lonely as I am, together we cry\":</strong> la personificazione di Los Angeles come donna che lo accompagna sulle sue strade, vede le sue buone azioni e gli manda baci col vento (<em>\"kisses me windy\"</em>).",
+      "<strong>\"Well, I never worry, now that is a lie\":</strong> un lampo di autoironia cruda che smaschera subito la corazza di sicurezza ostentata un secondo prima.",
+      "<strong>\"I don't ever wanna feel like I did that day\":</strong> il ricordo del momento più basso della dipendenza, contrapposto al desiderio di tornare al \"luogo che amo\" (la musica, la sobrietà, gli affetti).",
+      "<strong>\"Under the bridge downtown, is where I drew some blood / I gave my life away\":</strong> la confessione esplicita del finale (<em>\"drew some blood\"</em> allude direttamente alle iniezioni di eroina sotto un cavalcavia del centro di Los Angeles), trasfigurata dal coro gospel in un canto di liberazione."
+    ],
+    "harmonyLink": "La struttura a <strong>tre mondi armonici</strong> racconta il viaggio psicologico della canzone: l'<strong>Intro incerta <code>D ↔ F#</code></strong> evoca lo smarrimento prima della parola; le <strong>Strofe solari in <code>E maggiore</code></strong> (triadi CAGED stile Hendrix con chiusura <code>Emaj7</code>) accompagnano la passeggiata malinconica per Los Angeles; il <strong>Ritornello in <code>F#m7</code></strong> stringe la gola sul ricordo di quel giorno; infine la <strong>modulazione corale in <code>A (mod:IV)</code></strong> con i prestiti modali <code>A – C – G – F</code> spalanca la confessione catartica di <em>\"Under the bridge downtown\"</em>!",
+    "sections": [
+      {
+        "title": "Strofa 1 — La Città degli Angeli",
+        "lines": [
+          [
+            "Sometimes I feel like I don't have a partner",
+            "A volte sento di non avere nessuno al mio fianco"
+          ],
+          [
+            "Sometimes I feel like my only friend",
+            "A volte sento che la mia unica amica"
+          ],
+          [
+            "Is the city I live in, The City of Angels",
+            "È la città in cui vivo, la Città degli Angeli"
+          ],
+          [
+            "Lonely as I am together we cry",
+            "Solo come sono, piangiamo insieme"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 2 — Le strade e le colline",
+        "lines": [
+          [
+            "I drive on her streets 'cause she's my companion",
+            "Guido lungo le sue strade perché è la mia compagna"
+          ],
+          [
+            "I walk through her hills 'cause she knows who I am",
+            "Cammino tra le sue colline perché lei sa chi sono"
+          ],
+          [
+            "She sees my good deeds and she kisses me windy",
+            "Vede le mie buone azioni e mi bacia col vento"
+          ],
+          [
+            "Well, I never worry, now that is a lie",
+            "Beh, non mi preoccupo mai — ecco, questa è una bugia"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornello 1",
+        "lines": [
+          [
+            "I don't ever wanna feel like I did that day",
+            "Non voglio mai più sentirmi come mi sentii quel giorno"
+          ],
+          [
+            "But take me to the place I love, take me all the way",
+            "Ma portami nel posto che amo, portami fino in fondo"
+          ],
+          [
+            "I don't ever wanna feel like I did that day",
+            "Non voglio mai più sentirmi come mi sentii quel giorno"
+          ],
+          [
+            "But take me to the place I love take me all the way",
+            "Ma portami nel posto che amo, portami fino in fondo"
+          ],
+          [
+            "Yeah, yeah yeah",
+            "Sì, sì, sì"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 3 & Ritornello 2",
+        "lines": [
+          [
+            "It's hard to believe that there's nobody out there",
+            "È difficile credere che non ci sia nessuno là fuori"
+          ],
+          [
+            "It's hard to believe that I'm all alone",
+            "È difficile credere che io sia completamente solo"
+          ],
+          [
+            "At least I have her love",
+            "Almeno ho il suo amore"
+          ],
+          [
+            "The city, she loves me",
+            "La città, lei mi ama"
+          ],
+          [
+            "Lonely as I am together we cry",
+            "Solo come sono, piangiamo insieme"
+          ],
+          [
+            "I don't ever wanna feel like I did that day",
+            "Non voglio mai più sentirmi come mi sentii quel giorno"
+          ],
+          [
+            "But take me to the place I love take me all the way (×2)",
+            "Ma portami nel posto che amo, portami fino in fondo (×2)"
+          ],
+          [
+            "Yeah, yeah yeah / Oh, no, no, no, yeah yeah / Love me, I say, yeah yeah / One time",
+            "Sì, sì, sì / Oh, no, no, no, sì sì / Amami, dico, sì sì / Un'altra volta"
+          ]
+        ]
+      },
+      {
+        "title": "Outro Corale (Modulazione in A · mod:IV) — Sotto il ponte in centro",
+        "note": "Qui entra il coro gospel (con la madre di John Frusciante!) sulla modulazione in A maggiore con prestito modale A – C – G – F.",
+        "lines": [
+          [
+            "(Under the bridge downtown) / Is where I drew some blood",
+            "(Sotto il ponte in centro) / È dove mi sono bucato («ho tirato sangue»)"
+          ],
+          [
+            "(Under the bridge downtown) / I could not get enough",
+            "(Sotto il ponte in centro) / Non ne avevo mai abbastanza"
+          ],
+          [
+            "(Under the bridge downtown) / Forgot about my love",
+            "(Sotto il ponte in centro) / Ho dimenticato il mio amore"
+          ],
+          [
+            "(Under the bridge downtown) / I gave my life away, yeah",
+            "(Sotto il ponte in centro) / Ho buttato via la mia vita, sì"
+          ],
+          [
+            "Yeah yeah / Oh, no, no no no, yeah yeah / Oh no, I said oh, yeah yeah",
+            "Sì sì / Oh, no, no no no, sì sì / Oh no, ho detto oh, sì sì"
+          ],
+          [
+            "Here I stay",
+            "Qui io resto"
           ]
         ]
       }
