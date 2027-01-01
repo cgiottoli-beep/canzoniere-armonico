@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.86
+            v1.87
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -370,6 +370,10 @@
         <button id="btnOpenTuner" type="button" title="Accordatore cromatico per chitarra (usa il microfono)"
           class="shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--secondary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-bold whitespace-nowrap transition">
           <span>🎸</span><span>Accordatore</span>
+        </button>
+        <button id="btnOpenAnalyzer" type="button" title="Analizza tonalità e accordi in diretta (radio/chitarra) o da file audio/video"
+          class="shrink-0 inline-flex items-center gap-1 text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--secondary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-bold whitespace-nowrap transition">
+          <span>🎧</span><span>Analizza</span>
         </button>
         <button id="btnToggleChords" type="button" title="Nascondi o mostra i nomi degli accordi accanto ai gradi (tasto H)"
           class="flex-1 sm:flex-none text-center text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-semibold whitespace-nowrap">
@@ -1141,13 +1145,127 @@
     </div>
   </div>
 
+  <!-- AUDIO ANALYZER MODAL (v1.87) -->
+  <div id="audioAnalyzerModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-label="Analizzatore Tonalità e Accordi">
+    <div class="w-full max-w-2xl max-h-[92dvh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg flex items-center gap-1.5"><span>🎧</span><span>Analizzatore Tonalità &amp; Accordi</span></h2>
+          <p class="text-[11px] text-[var(--muted-foreground)]">100% nel browser · microfono (radio/chitarra) oppure file MP3, WAV, M4A, MP4</p>
+        </div>
+        <button id="anClose" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] font-semibold shrink-0">Chiudi ✕</button>
+      </div>
+
+      <!-- Mode Switch -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[var(--background)] p-1 rounded-xl border border-[var(--border)]">
+        <button id="anTabLive" type="button" class="text-xs sm:text-sm py-2 px-3 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition">🎙️ In diretta (Radio / Chitarra)</button>
+        <button id="anTabFile" type="button" class="text-xs sm:text-sm py-2 px-3 rounded-lg font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">📁 Da file Audio / Video</button>
+      </div>
+
+      <!-- Key Bar (shared) -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Tonalità stimata</div>
+          <div class="flex flex-wrap items-center gap-2 mt-0.5">
+            <span id="anKeyMain" class="text-base sm:text-lg font-black text-[var(--primary)]">—</span>
+            <span id="anKeyConf" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
+            <button id="anKeyAltBtn" type="button" class="hidden text-[11px] px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] text-[var(--foreground)]" title="Clicca per usare la seconda ipotesi (es. relativa minore/maggiore)"></button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <label class="text-[11px] text-[var(--muted-foreground)]" for="anKeyLock">Blocca:</label>
+          <select id="anKeyLock" class="text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] font-mono">
+            <option value="auto">Auto</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- LIVE PANEL -->
+      <div id="anPanelLive" class="space-y-3">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-center">
+          <div class="flex items-baseline justify-center gap-3">
+            <div id="anLiveChord" class="text-5xl sm:text-6xl font-black leading-none tracking-tight">—</div>
+            <div id="anLiveDegree" class="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--primary)]"></div>
+          </div>
+          <div id="anLiveStatus" class="text-xs text-[var(--muted-foreground)] mt-2">Premi «Avvia ascolto», avvicina alla radio o suona la chitarra</div>
+          <!-- 12-note Chromagram visual -->
+          <div id="anChromaBars" class="grid grid-cols-12 gap-1 mt-3 pt-2 border-t border-[var(--border)]/60 items-end h-14"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="anLiveToggle" type="button" class="flex-1 sm:flex-none text-sm px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm">🎙️ Avvia ascolto</button>
+          <select id="anLiveSmooth" class="text-xs px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] font-medium" title="Stabilità del riconoscimento">
+            <option value="fast">Chitarra (veloce)</option>
+            <option value="balanced" selected>Bilanciato</option>
+            <option value="radio">Radio (molto stabile)</option>
+          </select>
+          <button id="anLiveReset" type="button" class="text-xs px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] font-semibold">↺ Reset</button>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wider">Progressione rilevata (live)</span>
+            <span id="anLiveCount" class="text-[11px] font-mono text-[var(--muted-foreground)]">0 accordi</span>
+          </div>
+          <div id="anLiveHistory" class="flex flex-wrap gap-1.5 min-h-[2.25rem] max-h-36 overflow-y-auto text-xs">
+            <span class="text-[var(--muted-foreground)] italic">Gli accordi appariranno qui man mano che cambiano…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILE PANEL -->
+      <div id="anPanelFile" class="hidden space-y-3">
+        <label class="block rounded-xl border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] p-4 text-center cursor-pointer transition">
+          <div class="text-sm font-bold">📂 Scegli un file audio o video</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">MP3, WAV, M4A, OGG oppure video MP4/MOV (il browser estrae l’audio in locale)</div>
+          <input id="anFileInput" type="file" accept="audio/*,video/*" class="hidden" />
+        </label>
+        <div id="anFileStatus" class="text-xs text-[var(--muted-foreground)]">Nessun file caricato.</div>
+        <audio id="anAudioPlayer" controls class="hidden w-full h-10"></audio>
+        <div id="anFileNowBox" class="hidden rounded-xl border border-[var(--primary)]/40 bg-[var(--secondary)]/60 px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-xs text-[var(--muted-foreground)]">Accordo in riproduzione:</span>
+          <div class="flex items-baseline gap-2">
+            <span id="anFileNowChord" class="text-2xl font-black">—</span>
+            <span id="anFileNowDegree" class="text-base font-extrabold font-mono text-[var(--primary)]"></span>
+          </div>
+        </div>
+        <div id="anFileTimelineWrap" class="hidden rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wider">Timeline accordi (clicca per saltare al punto)</span>
+            <span id="anFileCount" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="anFileTimeline" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Export Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <p class="text-[11px] text-[var(--muted-foreground)] flex-1 min-w-[200px]">
+          💡 <strong>Consiglio radio:</strong> lascia ascoltare 8–10 secondi per far stabilizzare la tonalità. Su chitarra/piano puliti è molto preciso; su brani rock molto densi usa «Radio (molto stabile)».
+        </p>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="anCopyProg" type="button" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] font-semibold">📋 Copia gradi</button>
+          <button id="anSendEditor" type="button" class="text-xs px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90">✨ Crea bozza brano</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.86';
+    const APP_VERSION = 'v1.87';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.87',
+        date: '1 Gen 2027',
+        items: [
+          'Nuovo 🎧 Analizzatore Tonalità & Accordi nella barra in alto (100% nel browser, gratis, senza server): funziona sia in diretta dal microfono (radio, speaker o chitarra) sia caricando un file audio/video (MP3, WAV, M4A, MP4).',
+          'Stima la tonalità (algoritmo Krumhansl-Schmuckler con seconda ipotesi cliccabile e blocco manuale), mostra accordo + grado in tempo reale, cromagramma a 12 note, timeline cliccabile sincronizzata col player ed esportazione diretta in «+ Nuovo brano».'
+        ]
+      },
       {
         version: 'v1.86',
         date: '1 Gen 2027',
@@ -18829,6 +18947,658 @@ E|-----------------|-----------------|-----------------|-3---------------|
       modal.addEventListener('click',e=>{if(e.target===modal)close();});
       document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))close();});
       document.getElementById('btnOpenTuner').addEventListener('click',()=>{modal.classList.remove('hidden');});
+    })();
+
+    // ===== ANALIZZATORE AUDIO: TONALITA & ACCORDI (v1.87) =====
+    (function initAudioAnalyzer() {
+      const modal = document.getElementById('audioAnalyzerModal');
+      if (!modal) return;
+
+      const NOTE_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const NOTE_DISP  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+      // Krumhansl-Schmuckler key profiles
+      const KS_MAJ = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
+      const KS_MIN = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+
+      // Chord templates: [intervals, weights, suffix, complexityPenalty]
+      const CHORD_DEFS = [
+        { qual: '',     iv: [0, 4, 7],     w: [1.0, 0.85, 0.85], pen: 1.00 },
+        { qual: 'm',    iv: [0, 3, 7],     w: [1.0, 0.85, 0.85], pen: 1.00 },
+        { qual: '7',    iv: [0, 4, 7, 10], w: [1.0, 0.80, 0.75, 0.72], pen: 0.95 },
+        { qual: 'm7',   iv: [0, 3, 7, 10], w: [1.0, 0.80, 0.75, 0.72], pen: 0.95 },
+        { qual: 'maj7', iv: [0, 4, 7, 11], w: [1.0, 0.80, 0.75, 0.72], pen: 0.95 },
+        { qual: 'sus4', iv: [0, 5, 7],     w: [1.0, 0.80, 0.85], pen: 0.94 },
+        { qual: 'dim',  iv: [0, 3, 6],     w: [1.0, 0.85, 0.85], pen: 0.87 }
+      ];
+
+      // Precompute normalized 12-dim chord templates (84 chords)
+      const CHORD_TEMPLATES = [];
+      for (let root = 0; root < 12; root++) {
+        for (const def of CHORD_DEFS) {
+          const v = new Float32Array(12);
+          for (let i = 0; i < def.iv.length; i++) v[(root + def.iv[i]) % 12] = def.w[i];
+          let norm = 0;
+          for (let i = 0; i < 12; i++) norm += v[i] * v[i];
+          norm = Math.sqrt(norm) || 1;
+          for (let i = 0; i < 12; i++) v[i] /= norm;
+          CHORD_TEMPLATES.push({ root, qual: def.qual, name: NOTE_DISP[root] + def.qual, vec: v, pen: def.pen });
+        }
+      }
+
+      function pearson(a, b) {
+        let ma = 0, mb = 0;
+        for (let i = 0; i < 12; i++) { ma += a[i]; mb += b[i]; }
+        ma /= 12; mb /= 12;
+        let num = 0, da = 0, db = 0;
+        for (let i = 0; i < 12; i++) {
+          const x = a[i] - ma, y = b[i] - mb;
+          num += x * y; da += x * x; db += y * y;
+        }
+        return (da > 0 && db > 0) ? num / Math.sqrt(da * db) : 0;
+      }
+
+      function estimateKeyFromChroma(chroma) {
+        let sum = 0;
+        for (let i = 0; i < 12; i++) sum += chroma[i];
+        if (sum < 1e-6) return null;
+        const cands = [];
+        for (let r = 0; r < 12; r++) {
+          const rot = new Float32Array(12);
+          for (let i = 0; i < 12; i++) rot[i] = chroma[(r + i) % 12];
+          cands.push({ root: r, isMinor: false, score: pearson(rot, KS_MAJ) });
+          cands.push({ root: r, isMinor: true,  score: pearson(rot, KS_MIN) });
+        }
+        cands.sort((a, b) => b.score - a.score);
+        return { best: cands[0], second: cands[1] };
+      }
+
+      function detectChordFromChroma(chroma, bassChroma) {
+        let norm = 0;
+        for (let i = 0; i < 12; i++) norm += chroma[i] * chroma[i];
+        norm = Math.sqrt(norm);
+        if (norm < 1e-5) return null;
+        let bassSum = 0;
+        if (bassChroma) for (let i = 0; i < 12; i++) bassSum += bassChroma[i];
+
+        let best = null, bestScore = -1, secondScore = -1;
+        for (let t = 0; t < CHORD_TEMPLATES.length; t++) {
+          const tpl = CHORD_TEMPLATES[t];
+          let dot = 0;
+          for (let i = 0; i < 12; i++) dot += chroma[i] * tpl.vec[i];
+          let score = (dot / norm) * tpl.pen;
+          if (bassChroma && bassSum > 1e-5) {
+            score += 0.10 * (bassChroma[tpl.root] / bassSum);
+          }
+          if (score > bestScore) {
+            secondScore = bestScore;
+            bestScore = score;
+            best = tpl;
+          } else if (score > secondScore) {
+            secondScore = score;
+          }
+        }
+        if (!best || bestScore < 0.52) return null;
+        const margin = Math.max(0, bestScore - Math.max(0, secondScore));
+        const conf = Math.min(99, Math.round(bestScore * 85 + margin * 80));
+        return { root: best.root, qual: best.qual, name: best.name, score: bestScore, conf };
+      }
+
+      const MAJ_ROMAN = ['I', 'bII', 'II', 'bIII', 'III', 'IV', '#IV', 'V', 'bVI', 'VI', 'bVII', 'VII'];
+      const MIN_ROMAN = ['I', 'bII', 'II', 'bIII', 'III', 'IV', '#IV', 'V', 'bVI', 'VI', 'bVII', 'VII'];
+      function chordToDegree(chord, keyObj) {
+        if (!chord || !keyObj) return '';
+        const semi = (chord.root - keyObj.root + 12) % 12;
+        const base = (keyObj.isMinor ? MIN_ROMAN : MAJ_ROMAN)[semi];
+        const isMinQ = chord.qual === 'm' || chord.qual === 'm7' || chord.qual === 'dim';
+        const roman = isMinQ ? base.toLowerCase() : base;
+        if (chord.qual === 'm') return roman;
+        if (chord.qual === 'm7') return roman + '7';
+        if (chord.qual === 'dim') return roman + 'dim';
+        return roman + chord.qual;
+      }
+
+      function keyLabel(k) {
+        if (!k) return '—';
+        return NOTE_DISP[k.root] + (k.isMinor ? 'm (minore)' : ' maggiore');
+      }
+
+      // In-place radix-2 FFT for offline file analysis
+      function fftRadix2(re, im) {
+        const n = re.length;
+        for (let i = 1, j = 0; i < n; i++) {
+          let bit = n >> 1;
+          for (; j & bit; bit >>= 1) j ^= bit;
+          j ^= bit;
+          if (i < j) {
+            let t = re[i]; re[i] = re[j]; re[j] = t;
+            t = im[i]; im[i] = im[j]; im[j] = t;
+          }
+        }
+        for (let len = 2; len <= n; len <<= 1) {
+          const ang = -2 * Math.PI / len;
+          const wLenRe = Math.cos(ang), wLenIm = Math.sin(ang);
+          for (let i = 0; i < n; i += len) {
+            let wRe = 1, wIm = 0;
+            for (let j = 0; j < len / 2; j++) {
+              const uRe = re[i + j], uIm = im[i + j];
+              const vRe = re[i + j + len / 2] * wRe - im[i + j + len / 2] * wIm;
+              const vIm = re[i + j + len / 2] * wIm + im[i + j + len / 2] * wRe;
+              re[i + j] = uRe + vRe; im[i + j] = uIm + vIm;
+              re[i + j + len / 2] = uRe - vRe; im[i + j + len / 2] = uIm - vIm;
+              const nRe = wRe * wLenRe - wIm * wLenIm;
+              wIm = wRe * wLenIm + wIm * wLenRe;
+              wRe = nRe;
+            }
+          }
+        }
+      }
+
+      function spectrumToChroma(mags, sampleRate, fftSize) {
+        const chroma = new Float32Array(12);
+        const bass = new Float32Array(12);
+        const binHz = sampleRate / fftSize;
+        const minBin = Math.max(2, Math.floor(65 / binHz));
+        const maxBin = Math.min(mags.length - 2, Math.ceil(2000 / binHz));
+        for (let k = minBin; k <= maxBin; k++) {
+          const mag = mags[k];
+          if (mag <= 0 || mag < mags[k - 1] || mag < mags[k + 1]) continue;
+          // Parabolic interpolation for sub-bin frequency accuracy (avoids bass leakage)
+          const denom = mags[k - 1] - 2 * mag + mags[k + 1];
+          const delta = denom ? 0.5 * (mags[k - 1] - mags[k + 1]) / denom : 0;
+          const freq = (k + Math.max(-0.5, Math.min(0.5, delta))) * binHz;
+          const midi = 69 + 12 * Math.log2(freq / 440);
+          const pc = ((Math.round(midi) % 12) + 12) % 12;
+          const dist = Math.abs(midi - Math.round(midi));
+          if (dist > 0.42) continue;
+          const w = (1 - dist * 1.5) * (freq < 650 ? 1.25 : 0.75);
+          const val = Math.pow(mag, 1.15) * w;
+          chroma[pc] += val;
+          if (freq <= 260) bass[pc] += val;
+        }
+        return { chroma, bass };
+      }
+
+      // Expose pure DSP helpers for verification/debugging
+      window.__AUDIO_ANALYZER_DSP__ = { estimateKeyFromChroma, detectChordFromChroma, chordToDegree, fftRadix2, spectrumToChroma };
+
+      // UI elements
+      const tabLive = document.getElementById('anTabLive');
+      const tabFile = document.getElementById('anTabFile');
+      const panelLive = document.getElementById('anPanelLive');
+      const panelFile = document.getElementById('anPanelFile');
+      const elKeyMain = document.getElementById('anKeyMain');
+      const elKeyConf = document.getElementById('anKeyConf');
+      const elKeyAltBtn = document.getElementById('anKeyAltBtn');
+      const elKeyLock = document.getElementById('anKeyLock');
+
+      const elLiveChord = document.getElementById('anLiveChord');
+      const elLiveDegree = document.getElementById('anLiveDegree');
+      const elLiveStatus = document.getElementById('anLiveStatus');
+      const elLiveToggle = document.getElementById('anLiveToggle');
+      const elLiveSmooth = document.getElementById('anLiveSmooth');
+      const elLiveReset = document.getElementById('anLiveReset');
+      const elLiveHistory = document.getElementById('anLiveHistory');
+      const elLiveCount = document.getElementById('anLiveCount');
+      const elChromaBars = document.getElementById('anChromaBars');
+
+      const elFileInput = document.getElementById('anFileInput');
+      const elFileStatus = document.getElementById('anFileStatus');
+      const elAudioPlayer = document.getElementById('anAudioPlayer');
+      const elFileNowBox = document.getElementById('anFileNowBox');
+      const elFileNowChord = document.getElementById('anFileNowChord');
+      const elFileNowDegree = document.getElementById('anFileNowDegree');
+      const elFileTimelineWrap = document.getElementById('anFileTimelineWrap');
+      const elFileTimeline = document.getElementById('anFileTimeline');
+      const elFileCount = document.getElementById('anFileCount');
+
+      // Populate manual key lock dropdown (12 maj + 12 min)
+      for (let i = 0; i < 12; i++) {
+        const o1 = document.createElement('option');
+        o1.value = i + ':0'; o1.textContent = NOTE_DISP[i] + ' magg.';
+        elKeyLock.appendChild(o1);
+        const o2 = document.createElement('option');
+        o2.value = i + ':1'; o2.textContent = NOTE_DISP[i] + 'm min.';
+        elKeyLock.appendChild(o2);
+      }
+
+      // Build 12 chroma bars
+      const chromaBarEls = [];
+      for (let i = 0; i < 12; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-center justify-end h-full gap-0.5';
+        const bar = document.createElement('div');
+        bar.className = 'w-full rounded-t bg-[var(--primary)]/75 transition-all duration-75';
+        bar.style.height = '4%';
+        const lbl = document.createElement('span');
+        lbl.className = 'text-[9px] font-mono text-[var(--muted-foreground)] leading-none';
+        lbl.textContent = NOTE_SHARP[i];
+        wrap.appendChild(bar); wrap.appendChild(lbl);
+        elChromaBars.appendChild(wrap);
+        chromaBarEls.push(bar);
+      }
+
+      // State
+      let activeTab = 'live';
+      let detectedKey = null;     // { best, second }
+      let activeKey = null;       // { root, isMinor }
+      let liveRunning = false;
+      let audioCtx = null, micStream = null, analyser = null, freqBuf = null, rafId = 0;
+      let emaChroma = new Float32Array(12);
+      let emaBass = new Float32Array(12);
+      let globalChroma = new Float32Array(12);
+      let candName = null, candFrames = 0, currentChord = null;
+      let liveHistory = [];       // [{ chord, ts }]
+      let fileSegments = [];      // [{ start, end, chord }]
+      let fileObjectUrl = null;
+      let fileNameTitle = '';
+
+      function resolveActiveKey() {
+        const lock = elKeyLock.value;
+        if (lock !== 'auto') {
+          const [r, m] = lock.split(':').map(Number);
+          activeKey = { root: r, isMinor: m === 1 };
+        } else {
+          activeKey = detectedKey ? detectedKey.best : null;
+        }
+        renderKeyBar();
+        renderLiveHistory();
+        if (fileSegments.length) renderFileTimeline();
+      }
+
+      function renderKeyBar() {
+        if (!activeKey) {
+          elKeyMain.textContent = '—';
+          elKeyConf.textContent = '';
+          elKeyAltBtn.classList.add('hidden');
+          return;
+        }
+        elKeyMain.textContent = keyLabel(activeKey);
+        if (elKeyLock.value !== 'auto') {
+          elKeyConf.textContent = '(bloccata)';
+          elKeyAltBtn.classList.add('hidden');
+        } else if (detectedKey) {
+          const pct = Math.max(0, Math.min(99, Math.round((detectedKey.best.score + 1) * 50)));
+          elKeyConf.textContent = pct + '%';
+          if (detectedKey.second) {
+            elKeyAltBtn.textContent = 'o ' + keyLabel(detectedKey.second);
+            elKeyAltBtn.classList.remove('hidden');
+          }
+        }
+      }
+
+      elKeyLock.addEventListener('change', resolveActiveKey);
+      elKeyAltBtn.addEventListener('click', () => {
+        if (!detectedKey || !detectedKey.second) return;
+        const s = detectedKey.second;
+        elKeyLock.value = s.root + ':' + (s.isMinor ? '1' : '0');
+        resolveActiveKey();
+      });
+
+      function setTab(mode) {
+        activeTab = mode;
+        const isLive = mode === 'live';
+        panelLive.classList.toggle('hidden', !isLive);
+        panelFile.classList.toggle('hidden', isLive);
+        tabLive.className = isLive
+          ? 'text-xs sm:text-sm py-2 px-3 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+          : 'text-xs sm:text-sm py-2 px-3 rounded-lg font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition';
+        tabFile.className = !isLive
+          ? 'text-xs sm:text-sm py-2 px-3 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+          : 'text-xs sm:text-sm py-2 px-3 rounded-lg font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition';
+        if (!isLive && liveRunning) stopLive();
+      }
+      tabLive.addEventListener('click', () => setTab('live'));
+      tabFile.addEventListener('click', () => setTab('file'));
+
+      function renderLiveHistory() {
+        elLiveCount.textContent = liveHistory.length + (liveHistory.length === 1 ? ' accordo' : ' accordi');
+        if (!liveHistory.length) {
+          elLiveHistory.innerHTML = '<span class="text-[var(--muted-foreground)] italic">Gli accordi appariranno qui man mano che cambiano…</span>';
+          return;
+        }
+        elLiveHistory.innerHTML = liveHistory.map((item, idx) => {
+          const deg = chordToDegree(item.chord, activeKey);
+          const isLast = idx === liveHistory.length - 1;
+          return '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border ' +
+            (isLast ? 'border-[var(--primary)] bg-[var(--primary)]/15 font-bold' : 'border-[var(--border)] bg-[var(--secondary)]') + '">' +
+            (deg ? '<span class="font-mono text-[var(--primary)] font-bold">[' + deg + ']</span>' : '') +
+            '<span>' + item.chord.name + '</span></span>';
+        }).join('');
+        elLiveHistory.scrollTop = elLiveHistory.scrollHeight;
+      }
+
+      function resetLive() {
+        emaChroma.fill(0); emaBass.fill(0); globalChroma.fill(0);
+        candName = null; candFrames = 0; currentChord = null;
+        liveHistory = [];
+        detectedKey = null;
+        if (elKeyLock.value === 'auto') activeKey = null;
+        elLiveChord.textContent = '—';
+        elLiveDegree.textContent = '';
+        chromaBarEls.forEach(b => b.style.height = '4%');
+        renderKeyBar();
+        renderLiveHistory();
+      }
+      elLiveReset.addEventListener('click', resetLive);
+
+      function getSmoothParams() {
+        const v = elLiveSmooth.value;
+        if (v === 'fast') return { alpha: 0.60, hold: 4 };
+        if (v === 'radio') return { alpha: 0.86, hold: 12 };
+        return { alpha: 0.76, hold: 7 };
+      }
+
+      let frameCounter = 0;
+      function tickLive() {
+        if (!liveRunning) return;
+        rafId = requestAnimationFrame(tickLive);
+        analyser.getFloatFrequencyData(freqBuf);
+
+        // Convert dB to linear magnitude (threshold -82 dB)
+        const mags = new Float32Array(freqBuf.length);
+        let energy = 0;
+        for (let i = 1; i < freqBuf.length; i++) {
+          const db = freqBuf[i];
+          if (db > -82) {
+            const m = Math.pow(10, db / 20);
+            mags[i] = m;
+            energy += m;
+          }
+        }
+
+        if (energy < 0.008) {
+          elLiveStatus.textContent = 'In ascolto… avvicina alla fonte audio o suona un accordo';
+          return;
+        }
+
+        const { chroma, bass } = spectrumToChroma(mags, audioCtx.sampleRate, analyser.fftSize);
+        const { alpha, hold } = getSmoothParams();
+        let maxC = 1e-5;
+        for (let i = 0; i < 12; i++) {
+          emaChroma[i] = alpha * emaChroma[i] + (1 - alpha) * chroma[i];
+          emaBass[i]   = alpha * emaBass[i]   + (1 - alpha) * bass[i];
+          globalChroma[i] += chroma[i];
+          if (emaChroma[i] > maxC) maxC = emaChroma[i];
+        }
+        for (let i = 0; i < 12; i++) {
+          chromaBarEls[i].style.height = Math.max(4, Math.round((emaChroma[i] / maxC) * 100)) + '%';
+        }
+
+        frameCounter++;
+        if (frameCounter % 20 === 0) {
+          detectedKey = estimateKeyFromChroma(globalChroma);
+          if (elKeyLock.value === 'auto') {
+            activeKey = detectedKey ? detectedKey.best : null;
+            renderKeyBar();
+          }
+        }
+
+        const det = detectChordFromChroma(emaChroma, emaBass);
+        if (!det) return;
+
+        if (det.name === candName) {
+          candFrames++;
+        } else {
+          candName = det.name;
+          candFrames = 1;
+        }
+
+        if (candFrames >= hold && (!currentChord || currentChord.name !== det.name)) {
+          currentChord = det;
+          elLiveChord.textContent = det.name;
+          elLiveDegree.textContent = chordToDegree(det, activeKey);
+          elLiveStatus.textContent = 'Confidenza ' + det.conf + '% · in ascolto in diretta';
+          const last = liveHistory[liveHistory.length - 1];
+          if (!last || last.chord.name !== det.name) {
+            liveHistory.push({ chord: det, ts: Date.now() });
+            if (liveHistory.length > 64) liveHistory.shift();
+            renderLiveHistory();
+          }
+        } else if (currentChord) {
+          elLiveDegree.textContent = chordToDegree(currentChord, activeKey);
+        }
+      }
+
+      async function startLive() {
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no-mic');
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          const src = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 8192;
+          analyser.smoothingTimeConstant = 0.5;
+          src.connect(analyser);
+          freqBuf = new Float32Array(analyser.frequencyBinCount);
+          liveRunning = true;
+          frameCounter = 0;
+          elLiveToggle.textContent = '⏹ Ferma ascolto';
+          elLiveStatus.textContent = 'Microfono attivo · suona o avvicina alla radio…';
+          tickLive();
+        } catch (e) {
+          elLiveStatus.textContent = 'Microfono non disponibile o permesso negato (su browser serve HTTPS).';
+        }
+      }
+
+      function stopLive() {
+        liveRunning = false;
+        cancelAnimationFrame(rafId);
+        if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+        elLiveToggle.textContent = '🎙️ Avvia ascolto';
+        elLiveStatus.textContent = 'Ascolto in pausa.';
+      }
+      elLiveToggle.addEventListener('click', () => liveRunning ? stopLive() : startLive());
+
+      // ===== FILE ANALYSIS =====
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function renderFileTimeline() {
+        elFileCount.textContent = fileSegments.length + ' cambi';
+        elFileTimeline.innerHTML = fileSegments.map((seg, i) => {
+          const deg = chordToDegree(seg.chord, activeKey);
+          return '<button type="button" data-seg-idx="' + i + '" class="an-seg-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] transition">' +
+            '<span class="text-[10px] font-mono text-[var(--muted-foreground)]">' + fmtTime(seg.start) + '</span>' +
+            (deg ? '<span class="font-mono text-[var(--primary)] font-bold">[' + deg + ']</span>' : '') +
+            '<span class="font-bold">' + seg.chord.name + '</span></button>';
+        }).join('');
+        elFileTimeline.querySelectorAll('.an-seg-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const seg = fileSegments[Number(b.dataset.segIdx)];
+            if (seg && elAudioPlayer.src) {
+              elAudioPlayer.currentTime = seg.start;
+              elAudioPlayer.play().catch(() => {});
+            }
+          });
+        });
+      }
+
+      elAudioPlayer.addEventListener('timeupdate', () => {
+        if (!fileSegments.length) return;
+        const t = elAudioPlayer.currentTime;
+        let idx = -1;
+        for (let i = 0; i < fileSegments.length; i++) {
+          if (t >= fileSegments[i].start && t < fileSegments[i].end) { idx = i; break; }
+        }
+        if (idx >= 0) {
+          const seg = fileSegments[idx];
+          elFileNowChord.textContent = seg.chord.name;
+          elFileNowDegree.textContent = chordToDegree(seg.chord, activeKey);
+          elFileTimeline.querySelectorAll('.an-seg-btn').forEach((b, i) => {
+            b.classList.toggle('border-[var(--primary)]', i === idx);
+            b.classList.toggle('bg-[var(--primary)]/20', i === idx);
+          });
+        }
+      });
+
+      elFileInput.addEventListener('change', async (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        fileNameTitle = file.name.replace(/.[^.]+$/, '');
+        elFileStatus.textContent = 'Decodifica audio di «' + file.name + '» in corso…';
+        elFileTimelineWrap.classList.add('hidden');
+        elFileNowBox.classList.add('hidden');
+        try {
+          if (fileObjectUrl) URL.revokeObjectURL(fileObjectUrl);
+          fileObjectUrl = URL.createObjectURL(file);
+          elAudioPlayer.src = fileObjectUrl;
+          elAudioPlayer.classList.remove('hidden');
+
+          const arrBuf = await file.arrayBuffer();
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const decoded = await audioCtx.decodeAudioData(arrBuf);
+          const sr = decoded.sampleRate;
+          const len = decoded.length;
+          const ch0 = decoded.getChannelData(0);
+          const mono = new Float32Array(len);
+          if (decoded.numberOfChannels > 1) {
+            const ch1 = decoded.getChannelData(1);
+            for (let i = 0; i < len; i++) mono[i] = 0.5 * (ch0[i] + ch1[i]);
+          } else {
+            mono.set(ch0);
+          }
+
+          elFileStatus.textContent = 'Analisi spettro e accordi (' + fmtTime(decoded.duration) + ')…';
+          await new Promise(r => setTimeout(r, 20));
+
+          const fftSize = 8192;
+          const hop = Math.max(1, Math.round(sr * 0.5)); // 0.5s steps
+          const hann = new Float32Array(fftSize);
+          for (let i = 0; i < fftSize; i++) hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (fftSize - 1)));
+
+          const re = new Float32Array(fftSize);
+          const im = new Float32Array(fftSize);
+          const mags = new Float32Array(fftSize >> 1);
+          const rawFrames = [];
+          const totChroma = new Float32Array(12);
+
+          for (let pos = 0; pos + fftSize <= len; pos += hop) {
+            for (let i = 0; i < fftSize; i++) { re[i] = mono[pos + i] * hann[i]; im[i] = 0; }
+            fftRadix2(re, im);
+            for (let k = 0; k < mags.length; k++) mags[k] = Math.hypot(re[k], im[k]) / (fftSize * 0.5);
+            const { chroma, bass } = spectrumToChroma(mags, sr, fftSize);
+            for (let c = 0; c < 12; c++) totChroma[c] += chroma[c];
+            rawFrames.push({ time: pos / sr, chroma, bass });
+          }
+
+          detectedKey = estimateKeyFromChroma(totChroma);
+          elKeyLock.value = 'auto';
+          activeKey = detectedKey ? detectedKey.best : null;
+
+          // Smooth chromas over 3-frame window (1.5s) and detect chords
+          const frameChords = [];
+          for (let i = 0; i < rawFrames.length; i++) {
+            const smC = new Float32Array(12), smB = new Float32Array(12);
+            const lo = Math.max(0, i - 1), hi = Math.min(rawFrames.length - 1, i + 1);
+            for (let j = lo; j <= hi; j++) {
+              for (let c = 0; c < 12; c++) { smC[c] += rawFrames[j].chroma[c]; smB[c] += rawFrames[j].bass[c]; }
+            }
+            const det = detectChordFromChroma(smC, smB);
+            frameChords.push({ time: rawFrames[i].time, chord: det });
+          }
+
+          // Merge consecutive identical chords & filter blips < 0.9s
+          const merged = [];
+          for (const fc of frameChords) {
+            if (!fc.chord) continue;
+            const prev = merged[merged.length - 1];
+            if (prev && prev.chord.name === fc.chord.name) {
+              prev.end = fc.time + 0.5;
+            } else {
+              merged.push({ start: fc.time, end: fc.time + 0.5, chord: fc.chord });
+            }
+          }
+          fileSegments = merged.filter(s => (s.end - s.start) >= 0.9 || merged.length <= 8);
+          // Re-merge adjacent identical chords after blip removal
+          const clean = [];
+          for (const s of fileSegments) {
+            const prev = clean[clean.length - 1];
+            if (prev && prev.chord.name === s.chord.name) prev.end = s.end;
+            else clean.push(s);
+          }
+          fileSegments = clean;
+
+          renderKeyBar();
+          renderFileTimeline();
+          elFileTimelineWrap.classList.remove('hidden');
+          elFileNowBox.classList.remove('hidden');
+          elFileStatus.textContent = 'Analisi completata: ' + fileSegments.length + ' cambi di accordo trovati in ' + fmtTime(decoded.duration) + '.';
+        } catch (err) {
+          elFileStatus.textContent = 'Impossibile decodificare il file audio/video (prova con MP3 o WAV).';
+        }
+      });
+
+      // Export helpers
+      function getActiveSequence() {
+        return activeTab === 'live'
+          ? liveHistory.map(x => x.chord)
+          : fileSegments.map(x => x.chord);
+      }
+
+      function buildDegreesBody(seq) {
+        if (!seq.length) return '';
+        const lines = ['## Progressione rilevata | mod:I'];
+        for (let i = 0; i < seq.length; i += 4) {
+          const chunk = seq.slice(i, i + 4).map(ch => {
+            const d = chordToDegree(ch, activeKey) || 'I';
+            return '[' + d + '] ' + ch.name;
+          }).join('   ');
+          lines.push(chunk);
+        }
+        return lines.join('\n');
+      }
+
+      document.getElementById('anCopyProg').addEventListener('click', () => {
+        const seq = getActiveSequence();
+        if (!seq.length) return;
+        const txt = (activeKey ? 'Tonalità: ' + keyLabel(activeKey) + '\n' : '') + buildDegreesBody(seq);
+        navigator.clipboard?.writeText(txt).catch(() => {});
+        const btn = document.getElementById('anCopyProg');
+        const old = btn.textContent;
+        btn.textContent = '✔ Copiato!';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+
+      document.getElementById('anSendEditor').addEventListener('click', () => {
+        const seq = getActiveSequence();
+        if (!seq.length) return;
+        closeAnalyzer();
+        if (typeof openEditor === 'function') {
+          openEditor(true);
+          document.getElementById('edTitle').value = fileNameTitle || 'Nuova Analisi Audio';
+          if (activeKey) {
+            // edKey uses major key names; if minor, map to relative major so degrees align cleanly or use root
+            const keyRoot = activeKey.isMinor ? (activeKey.root + 3) % 12 : activeKey.root;
+            document.getElementById('edKey').value = NOTE_DISP[keyRoot];
+          }
+          // Build body with degrees relative to edKey (major)
+          const exportKey = activeKey
+            ? { root: activeKey.isMinor ? (activeKey.root + 3) % 12 : activeKey.root, isMinor: false }
+            : { root: 0, isMinor: false };
+          const lines = ['## Progressione rilevata' + (activeKey && activeKey.isMinor ? ' (Tonalità ' + NOTE_DISP[activeKey.root] + 'm)' : '') + ' | mod:I'];
+          for (let i = 0; i < seq.length; i += 4) {
+            lines.push(seq.slice(i, i + 4).map(ch => '[' + chordToDegree(ch, exportKey) + ']…').join('   '));
+          }
+          document.getElementById('edBody').value = lines.join('\n');
+        }
+      });
+
+      function closeAnalyzer() {
+        stopLive();
+        if (elAudioPlayer && !elAudioPlayer.paused) elAudioPlayer.pause();
+        modal.classList.add('hidden');
+      }
+      document.getElementById('anClose').addEventListener('click', closeAnalyzer);
+      modal.addEventListener('click', e => { if (e.target === modal) closeAnalyzer(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeAnalyzer(); });
+      document.getElementById('btnOpenAnalyzer').addEventListener('click', () => modal.classList.remove('hidden'));
     })();
   </script>
 </body>
