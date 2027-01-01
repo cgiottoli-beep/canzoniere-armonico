@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.73</title>
+  <title>Canzoniere Armonico a Gradi · v1.74</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.73
+            v1.74
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.73';
+    const APP_VERSION = 'v1.74';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.74', date: '1 Gen 2027', note: 'Rimossa "Free Fallin\'" (Tom Petty) dal Canzoniere (inclusa pulizia automatica dal salvataggio locale del browser, tab di basso, scheda Storia & Gusto e collegamenti Teoria). Ora il Canzoniere conta 29 brani (27/29 con testo integrale completo!).' },
       { ver: 'v1.73', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi I–vi–IV–V allineati sulle 3 zone di Progressions Vol. 1 (aperta → metà manico → registro acuto) su "Stand by Me" di Ben E. King (Strofe 1–2, Ritornelli 1–3, Solo d\'archi e Coda completa "Whenever you\'re in trouble..."), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Traduzione & Significato" (27 brani completi!) e collegata all\'audio ufficiale Ben E. King (1961) nel Mini-Player YouTube!' },
       { ver: 'v1.72', date: '1 Gen 2027', note: 'Nuova scheda "🎸 Arrangiamento Fingerstyle & TAB (6 corde)" stile Brian May live in D (Wembley \'86 / Rock in Rio) su "Love of My Life" dei Queen: TAB completa per Intro d\'arpa con lancio E7, Strofa modulata in A con perno a 1 dito A→A7→D, Ritornello con basso cantabile G→D/F#→Bm→Em7→A7→D, Bridge con F#7 e discesa di basso F#m→F#m/E→B7/D#→Em, e Outro con prestito modale Gm→D + variante pedale senza barrè Gm/D→D! Collegato anche il video ufficiale live acustico dei Queen al Mini-Player YouTube ("▶ Ascolta originale")!' },
       { ver: 'v1.71', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi armonici allineati su "Love of My Life" dei Queen (Strofe 1–2 con doppia riga mod:V e controcanti "(All my love)" / "(Please bring it back, back)", Ritornelli 1–3, Bridge con dominanti secondarie III7 → vi / VI7 → ii e Outro con prestito modale iv → I), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (26 brani completi)!' },
@@ -5311,139 +5312,6 @@ Halle[IV]lu-[V]u-[I]jah`,
         ]
       },
       {
-        id: 'free-fallin-tom-petty',
-        category: 'progressions',
-        lyricsComplete: false,
-        title: 'Free Fallin\'',
-        artist: 'Tom Petty (1989) · Progressions Vol. 2 pp. 71–72 (Key of F)',
-        originalKey: 'F',
-        easyKey: 'D',
-        meter: '4/4',
-        bpm: 84,
-        concepts: ['I – IV – I – V (Progressions Vol. 2 pp. 71–72)', 'Suonare in Key of F SENZA barrè intero!', 'Mini-barrè 1º tasto → Scaletta Bbmaj7 → Zona 8º tasto', 'Trucco studio: Capo 3º in D (= F!)'],
-        meta: {
-          keyDesc: 'F maggiore (Fa maggiore) — il capitolo chiave di Progressions Vol. 2 (I – IV – I – V, pp. 71–72): dimostra come dominare la "temuta" tonalità di Fa maggiore su 3 zone del manico senza mai fare un solo barrè faticoso su 6 corde!',
-          meterDesc: '4/4 rock acustico disteso (~84 BPM, accento sincopato caratteristico sul "e" del 2º battito)',
-          structure: 'Intro (×2) – Strofa 1 – Interludio 1 – Strofa 2 – Ritornello 1 – Strofa 3 – Ritornello 2 – Interludio Rock (×2) – Strofa 4 (Sospensione) – Ritornello finale & Outro',
-          conceptsText: 'Loop ipnotico a 3 accordi I – IV – I – V (F – Bb – F – C) con pedale sospeso; 3 set completi di Alternate Shapes estratti da Progressions Vol. 2 p. 72 (Pos. 1 mini-barrè 2 corde F/Bbsus2, Pos. 2–3 Bbmaj7 scaletta + F 4 corde + C, Pos. 4 acuta Fsus2/Bbsus2/C al tasto 8)'
-        },
-        readingTip: 'Hai sempre temuto la tonalità di <strong>F maggiore</strong> per il barrè al 1º tasto? Qui lo elimini per sempre con <em>Progressions Vol. 2 p. 72</em>! Nella <strong>Zona 1 (tasti 1–3)</strong> tieni un mini-barrè su sole 2 corde (<code>F: x-x-3-2-1-1</code> ↔ <code>Bbsus2: x-x-3-3-1-1</code>, si sposta 1 solo dito!); nella <strong>Zona 2 (tasti 5–8)</strong> usi la comodissima scaletta <code>Bbmaj7 (x-x-8-7-6-5)</code>; nella <strong>Zona 3 (tasti 8–11)</strong> voli su <code>Fsus2 (x-x-10-10-8-8)</code>! (Oppure clicca <strong>Zero barrè = D</strong> e metti il <strong>Capo al 3º tasto</strong> proprio come Tom Petty!).',
-        summaryGrid: [
-          {
-            title: 'Zona 1 — Pos. 1 (Tasti 1–3 · Mini-barrè 2 corde · Vol. 2 p. 72)',
-            badge: 'I – IVsus2 – I – V · 1 dito solo!',
-            variant: 'home',
-            cue: 'Intro, Strofa 1 & Strofa 2: "She\'s a good girl..." / "...livin\' in Reseda..."',
-            grid: `Gradi:  | I       IVsus2  | IVsus2   I  V   |  (1 giro completo per ogni verso!)
-In F:   | F       Bbsus2  | Bbsus2   F  C   |
-Tab:    x-x-3-2-1-1  x-x-3-3-1-1  →  x-x-3-2-1-1  x-3-2-0-1-3`
-          },
-          {
-            title: 'Zona 2 — Pos. 2 & 3 (Metà Manico · Tasti 5–8 · Vol. 2 p. 72)',
-            badge: 'F 4 corde + Bbmaj7 scaletta + C',
-            variant: 'mod',
-            cue: 'Ritornello 1, Strofa 3 & Ritornello 2: "Now I\'m free, free fallin\'..."',
-            grid: `Gradi:  | I       IVmaj7  | IVmaj7   I  V   |  (×4 per sezione)
-In F:   | F (Pos3) Bbmaj7 | Bbmaj7   F  C   |
-Tab:    x-x-7-5-6-5  x-x-8-7-6-5  →  x-x-7-5-6-5  x-x-5-5-5-8`
-          },
-          {
-            title: 'Zona 3 — Pos. 4 (Zona Acuta · Tasti 8–11 · Vol. 2 p. 72)',
-            badge: 'Fsus2 ↔ C con lo stesso mini-barrè 8–8!',
-            variant: 'modal',
-            cue: 'Strofa 4 ("Mulholland...") & Ritornello finale (perfetto come 2ª chitarra!)',
-            grid: `Gradi:  | Isus2   IVsus2  | IVsus2   Isus2  V   |
-In F:   | Fsus2   Bbsus2  | Bbsus2   Fsus2  C   |
-Tab:    x-x-10-10-8-8  x-x-8-10-11-8  →  x-x-10-10-8-8  x-x-10-9-8-8`
-          }
-        ],
-        transpositionTable: {
-          keys: [
-            { root: 'F', label: 'In F (Orig. · Vol. 2 p. 72)' },
-            { root: 'D', label: 'In D (Capo 3º = Disco!)' },
-            { root: 'G', label: 'In G (Tutto aperto)' },
-            { root: 'C', label: 'In C (Vol. 2 p. 62)' }
-          ],
-          rows: [
-            { degree: 'I',      role: 'Tonica (attacco)',         chords: ['F (x-x-3-2-1-1 / x-x-7-5-6-5)', 'D (x-x-0-2-3-2)', 'G (3-2-0-0-3-3)', 'C (x-3-2-0-1-0)'] },
-            { degree: 'IVsus2', role: 'Sospensione sincopata',    chords: ['Bbsus2 (x-x-3-3-1-1 / x-x-8-10-11-8)', 'Gsus2 (3-x-0-2-3-3)', 'Csus2 (x-3-0-0-3-3)', 'Fsus2 (x-x-3-0-1-3)'] },
-            { degree: 'IVmaj7', role: 'Colore metà manico',       chords: ['Bbmaj7 (x-x-8-7-6-5)', 'Gmaj7 (3-x-4-4-3-x)', 'Cmaj7 (x-3-5-4-0-0)', 'Fmaj7 (x-x-3-2-1-0)'] },
-            { degree: 'V',      role: 'Rilancio finale battuta',  chords: ['C (x-3-2-0-1-3 / x-x-10-9-8-8)', 'A (x-0-2-2-2-0)', 'D (x-x-0-2-3-2)', 'G (3-2-0-0-3-3)'] }
-          ]
-        },
-        transpositionTip: 'In studio Tom Petty e Mike Campbell sovrapposero due acustiche: una con <strong>Capo al 3º tasto in D</strong> (<code>D – Dsus4/G – D – Asus4</code>, clicca <strong>Zero barrè = D</strong> per vederla!) e l\'altra in <strong>F diretto</strong>. Imparando le 3 zone in <strong>F di Progressions Vol. 2 p. 72</strong> non avrai mai più bisogno del capotasto per suonare in Fa!',
-        body: `## Intro — Riff sincopato I–IVsus2–I–V (Zona 1: Pos. 1 · mini-barrè 1º) | mod:I | zone:open
-[I]   [IVsus2]   [IVsus2]   [I]   [V]
-[I]   [IVsus2]   [IVsus2]   [I]   [V]
-
-## Strofa 1 — 1 riff completo per verso (Zona 1: tasti 1–3) | mod:I | zone:open
-[I](Spunto: "She's a good girl...")   [IVsus2]   [IVsus2]   [I]   [V]
-[I](Spunto: "Loves Jesus...")   [IVsus2]   [IVsus2]   [I]   [V]
-[I](Spunto: "She's a good girl...")   [IVsus2]   [IVsus2]   [I]   [V]
-[I](Spunto: "Loves horses...")   [IVsus2]   [IVsus2]   [I]   [V]
-
-## Interludio 1 (1 giro strumentale) | mod:I | zone:open
-[I]   [IVsus2]   [IVsus2]   [I]   [V]
-
-## Strofa 2 — "Livin' in Reseda..." (Zona 1 → salita ritmica) | mod:I | zone:open
-[I](Spunto: "It's a long day...")   [IVsus2]   [IVsus2]   [I]   [V]
-[I](Spunto: "There's a freeway...")   [IVsus2]   [IVsus2]   [I]   [V]
-[I](Spunto: "And I'm a bad boy...")   [IVsus2]   [IVsus2]   [I]   [V]
-[I](Spunto: "I'm a bad boy...")   [IVsus2]   [IVsus2]   [I]   [V]
-
-## Ritornello 1 — Salita a Metà Manico (Zona 2: Pos. 2/3 · tasti 5–8!) | mod:I | zone:mid
-[I]Now I'm [IVmaj7]free   [IVmaj7]   [I]   [V]
-[I]   [IVmaj7]free [IVmaj7]fall-[I]in'   [V]
-[I]Yeah I'm [IVmaj7]free   [IVmaj7]   [I]   [V]
-[I]   [IVmaj7]free [IVmaj7]fall-[I]in'   [V]
-
-## Strofa 3 — Groove a Metà Manico (Zona 2: tasti 5–8) | mod:I | zone:mid
-[I](Spunto: "All the vampires...")   [IVmaj7]   [IVmaj7]   [I]   [V]
-[I](Spunto: "Move west down...")   [IVmaj7]   [IVmaj7]   [I]   [V]
-[I](Spunto: "All the bad boys...")   [IVmaj7]   [IVmaj7]   [I]   [V]
-[I](Spunto: "And the good girls...")   [IVmaj7]   [IVmaj7]   [I]   [V]
-
-## Ritornello 2 — Metà Manico pieno | mod:I | zone:mid
-[I]Now I'm [IVmaj7]free   [IVmaj7]   [I]   [V]
-[I]   [IVmaj7]free [IVmaj7]fall-[I]in'   [V]
-[I]Yeah I'm [IVmaj7]free   [IVmaj7]   [I]   [V]
-[I]   [IVmaj7]free [IVmaj7]fall-[I]in'   [V]
-
-## Interludio Rock — Power Chords & Dinamica (×2) | mod:I | zone:mid
-[I]   [IV]   [I]   [V]
-[I]   [IV]   [I]   [V]
-
-## Strofa 4 — Sospensione (Zona 3: Pos. 4 · tasti 8–11!) | mod:I | zone:high
-[Isus2](Spunto: "I wanna glide down...")   [IVsus2]   [IVsus2]   [Isus2]   [V]
-[Isus2](Spunto: "I wanna write her name...")   [IVsus2]   [IVsus2]   [Isus2]   [V]
-[Isus2](Spunto: "Gonna free fall...")   [IVsus2]   [IVsus2]   [Isus2]   [V]
-[Isus2](Spunto: "Gonna leave this world...")   [IVsus2]   [IVsus2]   [Isus2]   [V]
-
-## Ritornello finale & Outro — Registro Acuto (Zona 3) | mod:I | zone:high
-[Isus2]And I'm [IVsus2]free   [IVsus2]   [Isus2]   [V]
-[Isus2]   [IVsus2]free [IVsus2]fall-[Isus2]in'   [V]
-[Isus2]Yeah I'm [IVsus2]free   [IVsus2]   [Isus2]   [V]
-[Isus2]   [IVsus2]free [IVsus2]fall-[Isus2]in'   [V]   [I]`,
-        notes: [
-          {
-            title: 'Come Progressions Vol. 2 p. 72 ti libera per sempre dal barrè di Fa!',
-            items: [
-              '<strong>Zona 1 (Pos. 1 · tasti 1–3):</strong> dimentica il barrè faticoso su 6 corde! Suona <code>F (x-x-3-2-1-1)</code> con mini-barrè solo su B-e; per passare a <strong><code>Bbsus2 (x-x-3-3-1-1)</code></strong> appoggi semplicemente il mignolo sul 3º tasto della 3ª corda (<code>G:2 → G:3</code>). Il movimento delle note in cima (<code>C</code> e <code>F</code> fissi!) è identico a quello del disco!',
-              '<strong>Zona 2 (Pos. 2 &amp; 3 · tasti 5–8):</strong> qui scopri due tra le forme più comode e usate del rock/pop moderno: <strong><code>F (x-x-7-5-6-5)</code></strong> (forma C senza barrè intero) e <strong><code>Bbmaj7 (x-x-8-7-6-5)</code></strong> (4 dita a scaletta diagonale, zero barrè!), seguite dal mini-barrè <strong><code>C (x-x-5-5-5-8)</code></strong>.',
-              '<strong>Zona 3 (Pos. 4 · tasti 8–11):</strong> perfetta per il Climax o se suoni insieme a un altro chitarrista! Tieni il mini-barrè all\'8º tasto su B-e per <code>Fsus2 (x-x-10-10-8-8)</code> e <code>C (x-x-10-9-8-8)</code>, alternandolo a <code>Bbsus2 (x-x-8-10-11-8)</code>.'
-            ]
-          },
-          {
-            title: 'Ritmica sincopata, Pedale di Tonica & Scale CAGED in F',
-            items: [
-              '<strong>Il segreto del groove:</strong> la magia di <em>Free Fallin\'</em> è la sincope del cambio su <code>IV (Bb)</code> che arriva <strong>in anticipo sull\'ottavo prima del 3º battito</strong> (<code>1 - 2 - &amp;[Bb] - 3 - 4 | 1 - 2 - &amp;[F] - 3 - [C]4</code>).',
-              '<strong>Pedale di F e C sulle corde acute:</strong> in tutte e 3 le zone di <em>Progressions Vol. 2 p. 72</em>, la nota <code>F</code> (tonica) e la nota <code>C</code> (5ª) restano quasi sempre presenti in cima agli accordi — esattamente come l\'identità <code>Isus4 = IVsus2</code> degli U2!',
-              '<strong>Scale per improvvisare:</strong> <strong>F maggiore / D pentatonica minore</strong> al 10º tasto (6ª corda = D) oppure al 1º/13º tasto (6ª corda = F).'
-            ]
-          }
-        ]
-      },
-      {
         id: 'luce-elisa',
         category: 'analisi',
         isMinorKey: true,
@@ -7212,7 +7080,7 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
         title: 'Le 5 Posizioni CAGED & gli "Alternate Shapes" lungo il Manico (Vol. 1–6)',
         formula: 'Pos. 1 (E) → Pos. 2 (D) → Pos. 3 (C) → Pos. 4 (A) → Pos. 5 (G)   |   Zero barrè rigidi!',
         what: 'Il metodo di <em>Progressions Classics (Vol. 1–6)</em> divide il manico in <strong>5 posizioni basate sul sistema CAGED</strong> dell\'accordo <code>I</code>: <strong>Pos. 1 = forma E</strong>, <strong>Pos. 2 = forma D</strong>, <strong>Pos. 3 = forma C</strong>, <strong>Pos. 4 = forma A</strong>, <strong>Pos. 5 = forma G</strong>. In ogni posizione, la pagina degli <em>Alternate Shapes</em> sostituisce i barrè faticosi con <strong>triadi a 4 corde</strong> e <strong>voicing a corde aperte</strong> (<code>sus2</code>, <code>add9</code>, <code>m11</code>, <code>maj7</code>) così che tutti gli accordi della canzone restino nella stessa zona del manico con minimo sforzo e massima risonanza!',
-        feel: 'Trasforma un semplice giro di 3 o 4 accordi (come <em>Stand by Me</em>, <em>Hallelujah</em> o <em>Free Fallin\'</em>) in un arrangiamento da studio: puoi partire intimo in <strong>Zona 1</strong>, aprire in <strong>Zona 2 (Metà Manico)</strong> e far esplodere il Climax in <strong>Zona 3 (tasti 8–12)</strong>.',
+        feel: 'Trasforma un semplice giro di 3 o 4 accordi (come <em>Stand by Me</em>, <em>Hallelujah</em> o <em>With or Without You</em>) in un arrangiamento da studio: puoi partire intimo in <strong>Zona 1</strong>, aprire in <strong>Zona 2 (Metà Manico)</strong> e far esplodere il Climax in <strong>Zona 3 (tasti 8–12)</strong>.',
         guitarTry: 'Prova subito <strong>Key of A (Vol. 1 p. 4 · Pos. 4, zero barrè!)</strong>: <code>Asus2 (x-0-2-2-0-0)</code> → <code>F#m11 (2-x-2-2-0-0)</code> → <code>Dadd9 (x-0-4-2-3-0)</code> → <code>E5 (0-2-2-4-0-0)</code>! Poi prova lo stesso giro in <strong>Key of C (Vol. 3 p. 10 · Pos. 4)</strong>: <code>C (x-3-5-0-5-0)</code> → <code>G6 (3-5-5-4-0-0)</code> → <code>Am9 (5-x-5-5-0-0)</code>!',
         audioDemo: {
           label: 'Progressions Vol. 1 p. 4 (Key of A, Pos. 4 zero barrè: Asus2 → F#m11 → Dadd9 → E5 → Asus2)',
@@ -7224,7 +7092,7 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
             { label: 'I (Asus2)',   frets: [-1,0,2,2,0,0], ms: 1350 }
           ]
         },
-        songIds: ['dont-stop-believin-journey', 'free-fallin-tom-petty', 'hallelujah-cohen-buckley', 'stand-by-me-ben-e-king', 'with-or-without-you-u2', 'yellow-coldplay']
+        songIds: ['dont-stop-believin-journey', 'hallelujah-cohen-buckley', 'stand-by-me-ben-e-king', 'with-or-without-you-u2', 'yellow-coldplay']
       },
       {
         id: 'modo-dorico-pedale-eolio',
@@ -7457,8 +7325,12 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
             songs = parsed;
-            // Merge any newly added built-in songs & backfill rich analysis fields while keeping user lyric edits
+            // Remove retired built-in songs & merge newly added built-in songs while keeping user lyric edits
             let updated = false;
+            const REMOVED_BUILTIN_IDS = new Set(['free-fallin-tom-petty']);
+            const beforeLen = songs.length;
+            songs = songs.filter(s => !REMOVED_BUILTIN_IDS.has(s.id));
+            if (songs.length !== beforeLen) updated = true;
             for (const defSong of DEFAULT_SONGS) {
               const existing = songs.find(s => s.id === defSong.id);
               if (!existing) {
@@ -8634,27 +8506,6 @@ E|-1---------------|---------1-------|---------3-------|-----------------|
             '<strong>Liv. 1 (Respiro in 6/8):</strong> tieni note lunghe da 6 ottavi (o due semiminime puntate per battuta: <strong>1</strong>-2-3, <strong>4</strong>-5-6): <code>C (A:3)</code>, <code>Am (A:0)</code>, <code>F (E:1)</code>, <code>G (E:3)</code>, <code>E7 (E:0)</code>.',
             '<strong>Liv. 2 (La sensibile di E7!):</strong> sul verso <em>"composing Hallelujah"</em> suona <code>E (E:0) → G# (E:4) → A (E:5 o A:0)</code>: quel <code>G#</code> (3ª maggiore di E7) crea un brivido immediato prima di atterrare su <code>Am</code>!',
             '<strong>Liv. 3 (Walk-up nel Ritornello):</strong> tra <code>F (E:1)</code> e <code>Am (A:0)</code> passa morbido su <code>G (E:3)</code>; tra <code>C (A:3)</code> e <code>Am (A:0)</code> scendi sul <code>B (A:2)</code> di passaggio!'
-          ]
-        },
-        'free-fallin-tom-petty': {
-          style: 'Groove rock-acustico sincopato (F maggiore — anticipo sull\'ottavo prima del 3!)',
-          tab: `1) LOOP BASE I – IV – I – V (1ª posizione in F):
-G|-----------------|-----------------|-----------------|-----------------|
-D|-----------------|-----------------|-----------------|-----------------|
-A|-------1---1---1-|-1-----1---------|-------1---1---1-|-1-------3---3---|
-E|-1---1-----------|-----------1---1-|-1---1-----------|---1---1---------|
-   I(F)  IV(Bb)      IV(Bb)    I(F)    I(F)  IV(Bb)      IV  I   V(C)
-
-2) CLIMAX / ZONA ALTA (box tasti 6–8 in F, ottave rock!):
-G|-----------------|-----------------|-----------------|-----------------|
-D|-----10----------|-----8-----------|-----10----------|-----------------|
-A|-8---------8---8-|-----------8---8-|-8---------8---8-|---------10--10--|
-E|---------6-------|-6-------6-------|---------6-------|-6---8-----------|
-   I(F:1–8) IV(Bb)   IV(Bb:1–8) I(F)   I(F)    IV(Bb)    IV  V(C:1–5)`,
-          levels: [
-            '<strong>Liv. 1 (3 fondamentali + sincope):</strong> tutto tra 1º e 3º tasto! <code>F (E:1)</code> → <code>Bb (A:1)</code> → <code>F (E:1)</code> → <code>C (A:3)</code>. Cerca di anticipare <code>Bb</code> sull\'ottavo prima del 3º battito!',
-            '<strong>Liv. 2 (Box tasti 6–8):</strong> nel Ritornello finale sposta il box in alto (<code>F A:8</code>, <code>Bb E:6</code>, <code>C E:8</code>) per un suono più rotondo e corposo.',
-            '<strong>Liv. 3 (Ottave & 5ª):</strong> suona <code>F (A:8 → D:10)</code> e <code>Bb (E:6 → D:8)</code> sul Climax finale per spingere il brano senza affollare la chitarra!'
           ]
         },
         'luce-elisa': {
@@ -10970,18 +10821,6 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
           '<strong>Una lezione di teoria vivente:</strong> cantare i versi della prima strofa indicando i gradi sul manico è il miglior allenamento d\'orecchio possibile per riconoscere <code>I – IV – V – vi</code>!'
         ],
         relatedIds: ['wish-you-were-here-pink-floyd', 'blackbird-beatles', 'stand-by-me-ben-e-king']
-      },
-      'free-fallin-tom-petty': {
-        era: '1989 · Full Moon Fever · Heartland Rock',
-        mood: 'Aria aperta, California · 3 accordi, 3 zone in Fa',
-        genesis: 'Scritta da <strong>Tom Petty</strong> e <strong>Jeff Lynne</strong> (leader della ELO e produttore di <em>Full Moon Fever</em>) in appena due giorni nel <strong>1989</strong>, nata quasi per gioco mentre Tom strimpellava un giro alla tastiera cercando di far ridere Jeff con immagini della San Fernando Valley di Los Angeles (Ventura Boulevard, Mulholland Drive).',
-        taste: 'Tre soli accordi (<strong><code>I – IV – I – V</code> in Fa maggiore: <code>F – Bb – F – C</code></strong>), ma un\'energia ipnotica e ariosa da autostrada californiana! Il segreto è duplice: la <strong>sincope sul <code>IV</code> (<code>Bb</code>)</strong> che entra in anticipo prima del 3º battito, e il <strong>pedale fisso di <code>F</code> e <code>C</code> sulle corde acute</strong> che tiene insieme tutto il brano — esattamente come negli <em>Alternate Shapes</em> di <em>Progressions Vol. 2 p. 72</em>.',
-        curiosities: [
-          '<strong>Il trucco delle due chitarre in studio:</strong> Petty e Mike Campbell sovrapposero un\'acustica con <strong>Capo al 3º tasto in D</strong> (<code>D – Dsus4/G – D – Asus4</code>) e una chitarra in <code>F</code> diretto per ottenere quel suono larghissimo e cristallino.',
-          '<strong>La celebre cover acustica di John Mayer (2008):</strong> incisa dal vivo in <em>Where the Light Is</em> in fingerstyle morbido, è diventata una delle versioni più amate dai chitarristi acustici.',
-          '<strong>Addio paura del Fa maggiore:</strong> grazie alle 3 zone di <em>Progressions Vol. 2 p. 72</em> (mini-barrè al 1º → scaletta <code>Bbmaj7</code> al 5º–8º → <code>Fsus2/C</code> all\'8º), questo brano trasforma il temuto Fa in una delle tonalità più divertenti della chitarra!'
-        ],
-        relatedIds: ['i-still-havent-found-u2', 'with-or-without-you-u2', 'wish-you-were-here-pink-floyd']
       },
       'luce-elisa': {
         era: '2001 · Festival di Sanremo (1º posto) · Asile\'s World',
