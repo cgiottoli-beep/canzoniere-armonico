@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.82</title>
+  <title>Canzoniere Armonico a Gradi · v1.83</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.82
+            v1.83
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,17 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.82';
+    const APP_VERSION = 'v1.83';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.83',
+        date: '1 Gen 2027',
+        items: [
+          'Link YouTube ufficiali su tutti i 34 brani del Canzoniere (34/34 · 100%): aggiunti 24 nuovi collegamenti verificati (De André, Beatles, Pink Floyd, Eagles, U2, Queen, Coldplay, Journey, Jeff Buckley, Wham!, Mariah Carey, John Lennon, Frank Sinatra, Nat King Cole, Bing Crosby, 883 e Max Pezzali).',
+          'Sincronizzazione automatica in localStorage: i link YouTube vengono popolati automaticamente anche per chi ha già aperto il Canzoniere in precedenza, preservando eventuali URL personalizzati.'
+        ]
+      },
       {
         version: 'v1.82',
         date: '1 Gen 2027',
@@ -2502,6 +2510,7 @@
     const DEFAULT_SONGS = [
       {
         id: 'happy-xmas-lennon',
+        youtubeUrl: 'https://youtu.be/yN4Uu0OlmTg',
         category: 'analisi',
         tags: ['christmas'],
         lyricsComplete: true,
@@ -2658,6 +2667,7 @@ Without any [I|pivot]fear   [home:V7]
       },
       {
         id: 'hey-jude-beatles',
+        youtubeUrl: 'https://youtu.be/A_MjCqQoLLA',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Hey Jude',
@@ -2799,6 +2809,7 @@ Then you'll be[V7]gin to make it [I]better, better, better, better, better... oh
       },
       {
         id: 'hotel-california-eagles',
+        youtubeUrl: 'https://youtu.be/BciS5krYL80',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Hotel California',
@@ -3016,6 +3027,7 @@ G|-------11--|-------11--|--------9--|--------9--|--------7--|--------7--|------
       },
       {
         id: 'dont-stop-believin-journey',
+        youtubeUrl: 'https://youtu.be/1k8craCGpgs',
         category: 'progressions',
         lyricsComplete: true,
         title: "Don't Stop Believin'",
@@ -3149,6 +3161,7 @@ Their [IV]shadows searchin' in the [I]night
       },
       {
         id: 'with-or-without-you-u2',
+        youtubeUrl: 'https://youtu.be/ujNeHIo7oTE',
         category: 'progressions',
         lyricsComplete: true,
         title: 'With or Without You',
@@ -3276,6 +3289,7 @@ Tab:       x-x-12-11-10-10  x-x-11-9-10-9    x-x-9-11-10-10   x-x-12-12-10-10`
       },
       {
         id: 'all-i-want-for-christmas',
+        youtubeUrl: 'https://youtu.be/yXQViqx6GMY',
         category: 'analisi',
         tags: ['christmas'],
         lyricsComplete: true,
@@ -3404,6 +3418,7 @@ Is [I]you...
       },
       {
         id: 'have-yourself-a-merry-little-christmas',
+        youtubeUrl: 'https://youtu.be/-tJtsKngXJU',
         category: 'analisi',
         tags: ['christmas'],
         lyricsComplete: true,
@@ -3508,6 +3523,7 @@ Is [I]you...
       },
       {
         id: 'the-christmas-song',
+        youtubeUrl: 'https://youtu.be/wKhRnZZ0cJI',
         category: 'analisi',
         tags: ['christmas'],
         lyricsComplete: true,
@@ -3612,6 +3628,7 @@ To see if [home:ii7]reindeer really [home:V7]know how to fly
       },
       {
         id: 'last-christmas-wham',
+        youtubeUrl: 'https://youtu.be/E8gmARGvPlI',
         category: 'analisi',
         tags: ['christmas'],
         lyricsComplete: true,
@@ -3732,6 +3749,7 @@ I'll [V7sus4]give it to someone, I'll give it to someone [V]special (special)
       },
       {
         id: 'god-rest-ye-merry-gentlemen',
+        youtubeUrl: 'https://youtu.be/H4uIE9guH6Q',
         category: 'analisi',
         tags: ['christmas'],
         lyricsComplete: true,
@@ -3871,6 +3889,7 @@ O [home:iv]tidings of [home:i]comfort [home:V7|harm]and [home:i]joy`,
       },
       {
         id: 'la-canzone-di-marinella-de-andre',
+        youtubeUrl: 'https://youtu.be/b20i2ucjcGY',
         category: 'analisi',
         lyricsComplete: true,
         title: 'La canzone di Marinella',
@@ -3987,6 +4006,7 @@ Vivesti solo un giorno come le [i]rose`,
       },
       {
         id: 'via-del-campo-de-andre',
+        youtubeUrl: 'https://youtu.be/Qf0AxDw_eV4',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Via del Campo',
@@ -4096,6 +4116,7 @@ Vivesti solo un giorno come le [i]rose`,
       },
       {
         id: 'bocca-di-rosa-de-andre',
+        youtubeUrl: 'https://youtu.be/3Hk4QDafAGo',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Bocca di Rosa',
@@ -4269,6 +4290,7 @@ L'amore sacro e l'amor pro[i]fano`,
       },
       {
         id: 'amore-che-vieni-amore-che-vai-de-andre',
+        youtubeUrl: 'https://youtu.be/HJZWx7uqNlk',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Amore che vieni, amore che vai',
@@ -4363,6 +4385,7 @@ Basso:   G          → F#         → E          → D          → C → B →
       },
       {
         id: 'creuza-de-ma-de-andre',
+        youtubeUrl: 'https://youtu.be/y9DJupRvt2w',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Creuza de mä',
@@ -4498,6 +4521,7 @@ Basso:   G          → F#         → E          → D          → C → B →
       },
       {
         id: 'yellow-coldplay',
+        youtubeUrl: 'https://youtu.be/yKNxeF4KMsY',
         category: 'progressions',
         lyricsComplete: true,
         title: 'Yellow',
@@ -4621,6 +4645,7 @@ And all the things that you [IV]do   [I]`,
       },
       {
         id: 'wish-you-were-here-pink-floyd',
+        youtubeUrl: 'https://youtu.be/4K6cvc27_CE',
         category: 'progressions',
         lyricsComplete: true,
         title: 'Wish You Were Here',
@@ -4714,6 +4739,7 @@ The same old [ii]fears, wish you were [I]here`,
       },
       {
         id: 'blackbird-beatles',
+        youtubeUrl: 'https://youtu.be/Man4Xw8Xypo',
         category: 'progressions',
         lyricsComplete: true,
         title: 'Blackbird',
@@ -4820,6 +4846,7 @@ Tab:     x-3-x-0-5   x-3-x-0-4   x-2-x-0-3   x-0-x-0-2    x-5-x-0-3    3-x-x-0-0
       },
       {
         id: 'i-still-havent-found-u2',
+        youtubeUrl: 'https://youtu.be/e3-5YC_oHjE',
         category: 'progressions',
         lyricsComplete: true,
         title: 'I Still Haven\'t Found What I\'m Looking For',
@@ -4961,6 +4988,7 @@ But I [V]still haven't [IVsus2]found what I'm looking [I]for
       },
       {
         id: 'two-shots-of-happy-u2',
+        youtubeUrl: 'https://youtu.be/xeie1Pa26kM',
         category: 'analisi',
         isMinorKey: true,
         lyricsComplete: true,
@@ -5231,6 +5259,7 @@ Oh, [vi]stand by me
       },
       {
         id: 'hallelujah-cohen-buckley',
+        youtubeUrl: 'https://youtu.be/y8AWFf7EAc4',
         category: 'progressions',
         lyricsComplete: true,
         title: 'Hallelujah',
@@ -6009,6 +6038,7 @@ E|-0--------------------|----------------------------------------|--------------
       },
       {
         id: 'is-this-the-world-we-created-queen',
+        youtubeUrl: 'https://youtu.be/wllXY322K7Q',
         category: 'analisi',
         lyricsComplete: true,
         title: 'Is This the World We Created...?',
@@ -6136,6 +6166,7 @@ Wooh, [I]is this the world we cre[Imaj7]ated...?
       },
       {
         id: 'con-un-deca-883',
+        youtubeUrl: 'https://youtu.be/sDcjtESxa70',
         category: 'analisi',
         isMinorKey: true,
         lyricsComplete: true,
@@ -6313,6 +6344,7 @@ In Am*: | F         | G         | Am        | G         |`
       },
       {
         id: 'le-ali-max-pezzali',
+        youtubeUrl: 'https://youtu.be/fICpqMxaBFM',
         category: 'analisi',
         title: 'Le_Ali',
         artist: 'Max Pezzali · Max Forever Vol. 2 (2026 · colonna sonora 883)',
