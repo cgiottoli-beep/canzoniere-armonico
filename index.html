@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.89
+            v1.90
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.89';
+    const APP_VERSION = 'v1.90';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.90',
+        date: '1 Gen 2027',
+        items: [
+          'Nuove 2 schede nel Quaderno di Teoria Armonica (ora 32 schede totali!) con demo audio interattiva: «Accordo Diminuito (°7) vs Semidiminuito (ø7 / m7b5)» (con confronto diretto C#m7b5 vs C#dim7 e regola dei 3 tasti) e «Pedale di Tonica (G – D/G – C/G – G)».'
+        ]
+      },
       {
         version: 'v1.89',
         date: '1 Gen 2027',
@@ -8933,6 +8940,50 @@ E|------------------------------|------------------------------------|`,
           ]
         },
         songIds: ['too-much-love-will-kill-you-queen', 'love-of-my-life-queen']
+      },
+      {
+        id: 'diminuito-vs-semidiminuito',
+        category: 'modulazioni',
+        level: 'Intermedio',
+        title: 'Accordo Diminuito (°7) vs Semidiminuito (ø7 / m7b5)',
+        formula: 'dim7 (°7): 1 – b3 – b5 – bb7   vs   m7b5 (ø7): 1 – b3 – b5 – b7',
+        what: 'Cambiano di <strong>una sola nota di mezzo tono</strong>, ma hanno colori molto diversi! Il <strong>semidiminuito (<code>ø7</code> / <code>m7b5</code>)</strong> ha la 7ª minore (es. <code>C#m7b5 = C# – E – G – B</code>, che è un <code>Em/C#</code>) ed è malinconico e morbido; il <strong>diminuito di settima (<code>°7</code> / <code>dim7</code>)</strong> abbassa la 7ª di un altro semitono (<code>C#dim7 = C# – E – G – Bb</code>, cioè <code>A7b9</code> senza tonica!) creando una <strong>tensione drammatica e simmetrica</strong>. Siccome il <code>dim7</code> impila solo salti di 3 semitoni (<code>3+3+3+3 = 12</code>), <strong>spostare la stessa forma avanti di 3 tasti produce lo STESSO accordo rivoltato</strong> (<code>C#°7 = E°7 = G°7 = Bb°7</code>)!',
+        feel: '<strong>Semidiminuito (<code>ø7</code>):</strong> struggente, operistico, agrodolce (<em>Too Much Love Will Kill You</em>). <strong>Diminuito (<code>°7</code>):</strong> suspense cinematografica, spinta cromatica fortissima verso l\'accordo successivo.',
+        guitarTry: '<strong>Confronto immediato in Sol Maggiore (cambia 1 solo dito di 1 tasto!):</strong> suona <code>C (x-3-2-0-1-0)</code> → <strong><code>C#m7b5 (x-4-5-4-5-x)</code></strong> (oppure aperto <code>x-4-2-0-0-0</code>) → <code>G/D</code>; poi ripeti abbassando solo <code>G:4 → G:3</code>: <code>C</code> → <strong><code>C#dim7 (x-4-5-3-5-x)</code></strong> → <code>G/D → D7 → G</code>! Prova anche la forma sulle 4 corde acute <code>x-x-2-3-2-3</code> spostata avanti di 3 tasti (tasti 2 → 5 → 8 → 11): sempre lo stesso accordo che sale di tensione!',
+        audioDemo: {
+          label: 'Confronto diretto in G: C → C#m7b5 (ø7) vs C → C#dim7 (°7) → G/D → D7 → G',
+          steps: [
+            { label: 'IV (C)',              frets: [-1,3,2,0,1,0],   ms: 950 },
+            { label: '#ivø7 (C#m7b5)',      frets: [-1,4,5,4,5,-1],  ms: 1250 },
+            { label: 'IV (C)',              frets: [-1,3,2,0,1,0],   ms: 950 },
+            { label: '#iv°7 (C#dim7!)',     frets: [-1,4,5,3,5,-1],  ms: 1250 },
+            { label: 'I/5 (G/D)',           frets: [-1,-1,0,0,0,3],  ms: 900 },
+            { label: 'V7 (D7)',             frets: [-1,-1,0,2,1,2],  ms: 900 },
+            { label: 'I (G · casa!)',       frets: [3,2,0,0,3,3],    ms: 1450 }
+          ]
+        },
+        songIds: ['too-much-love-will-kill-you-queen', 'love-of-my-life-queen', 'have-yourself-a-merry-little-christmas']
+      },
+      {
+        id: 'pedale-di-tonica',
+        category: 'fondamenta',
+        level: 'Base',
+        title: 'Pedale di Tonica: Basso Fermo, Accordi in Movimento',
+        formula: 'I  →  V/4 (V su tonica)  →  IV/5 (IV su tonica)  →  I   (in G: G – D/G – C/G – G)',
+        what: 'Il <strong>pedale di tonica</strong> (dal pedale dell\'organo a canne) consiste nel tenere <strong>ferma al basso la tonica</strong> della tonalità mentre sopra gli accordi cambiano. In Sol Maggiore, ad esempio, il <code>Sol</code> resta ancorato sulla 6ª corda (3º tasto) mentre sopra passano <code>Gsus2 → G → D/G → C/G → G</code>: anche quando arriva il <code>V</code> grado (<code>D</code>), il basso fermo su <code>G</code> crea un attrito elegante e frena la risoluzione, preparando l\'ingresso della strofa.',
+        feel: 'Sospensione, respiro ampio, attesa maestosa e senso di "pavimento stabile" — amatissimo negli Intro di Queen, Van Halen e grandi ballad pop-rock.',
+        guitarTry: '<strong>In Sol Maggiore (non staccare mai il basso <code>E:3 = G</code>!):</strong> suona lentamente <code>Gsus2 (3-x-0-2-3-3)</code> → <code>G (3-x-0-0-3-3)</code> → <code>D/G (3-x-0-2-3-2)</code> → <code>C/G (3-3-2-0-1-0)</code> → <code>G (3-2-0-0-3-3)</code>. Nota il voice leading: l\'anulare resta fermo su <code>B:3 (D)</code> tra <code>Gsus2</code>, <code>G</code> e <code>D/G</code>!',
+        audioDemo: {
+          label: 'Pedale di tonica in Sol Maggiore (Intro Too Much Love Will Kill You)',
+          steps: [
+            { label: 'Isus2 (Gsus2)', frets: [3,-1,0,2,3,3], ms: 1000 },
+            { label: 'I (G)',         frets: [3,2,0,0,3,3],  ms: 1000 },
+            { label: 'V/4 (D/G)',     frets: [3,-1,0,2,3,2], ms: 1200 },
+            { label: 'IV/5 (C/G)',    frets: [3,3,2,0,1,0],  ms: 1200 },
+            { label: 'I (G)',         frets: [3,2,0,0,3,3],  ms: 1500 }
+          ]
+        },
+        songIds: ['too-much-love-will-kill-you-queen', 'nothing-else-matters-metallica']
       }
     ];
 
