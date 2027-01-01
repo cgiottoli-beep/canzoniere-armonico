@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.75</title>
+  <title>Canzoniere Armonico a Gradi · v1.76</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.75
+            v1.76
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.75';
+    const APP_VERSION = 'v1.76';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.76', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi allineati su "L\'amore si odia" di Noemi & Fiorella Mannoia (Strofa 1, Pre-ritornello 1 e Ritornello 1 in Em + modulazione diretta +1 tono mod:ii in F#m su Strofa 2 di Fiorella, Pre-ritornello 2, Ritornello 2 e Climax finale), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Testo & Significato" commentato (28 brani completi!) e collegata al videoclip ufficiale YouTube!' },
       { ver: 'v1.75', date: '1 Gen 2027', note: 'GRANDE ESPANSIONE "Voicing & Manico" (+5 capolavori leggendari, ora 34 brani totali!): aggiunte "Under the Bridge" (RHCP · triadi CAGED & double-stops stile Hendrix in E → mod:IV in A), "Tears in Heaven" (Eric Clapton · rivolti e bassi congiunti E/G#–A/E–D/F# in A → Bridge mod:bIII in C), "Stairway to Heaven" (Led Zeppelin · Line Cliché di 5 semitoni sulla 4ª corda ai tasti 5–8 in Am), "Every Breath You Take" (The Police · voicing add9 larghi di Andy Summers in Ab / G+Capo 1) e "Nothing Else Matters" (Metallica · pedale corde aperte dal 1º al 12º tasto in 6/8 Em)! Tutte e 5 complete di TAB fingerstyle a 6 corde, TAB di basso 4 corde, scheda Storia & Gusto (34/34), link YouTube ufficiale nel Mini-Player, +13 nuovi voicing in VOICING_DB e 2 nuove schede nel Quaderno di Teoria (#28 Voicing add9 Larghi & #29 Triadi CAGED Hendrix/Frusciante)!' },
       { ver: 'v1.74', date: '1 Gen 2027', note: 'Rimossa "Free Fallin\'" (Tom Petty) dal Canzoniere (inclusa pulizia automatica dal salvataggio locale del browser, tab di basso, scheda Storia & Gusto e collegamenti Teoria). Ora il Canzoniere conta 29 brani (27/29 con testo integrale completo!).' },
       { ver: 'v1.73', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi I–vi–IV–V allineati sulle 3 zone di Progressions Vol. 1 (aperta → metà manico → registro acuto) su "Stand by Me" di Ben E. King (Strofe 1–2, Ritornelli 1–3, Solo d\'archi e Coda completa "Whenever you\'re in trouble..."), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Traduzione & Significato" (27 brani completi!) e collegata all\'audio ufficiale Ben E. King (1961) nel Mini-Player YouTube!' },
@@ -5517,9 +5518,10 @@ In Em*: | C   Am    | Em  Bm7   || C   Am   | Em  Bsus4 |`
         id: 'lamore-si-odia-noemi',
         category: 'analisi',
         isMinorKey: true,
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'L\'amore si odia',
         artist: 'Noemi & Fiorella Mannoia (2009)',
+        youtubeUrl: 'https://youtu.be/MUWl1LDQFfk',
         originalKey: 'E',
         easyKey: 'D',
         meter: '4/4',
@@ -5593,40 +5595,66 @@ Acc.Em*:| Cmaj7     B7        | Em        | (×2)  | Am7  B7        | Em  | (×2
 [i7]   [bVImaj7]   [v7]   [iv7]   [V7|harm]
 
 ## Strofa 1 (Noemi) — Doppia anima del V: v7 eolio → V7 armonico | mod:i
-[i]Vieni qua, vieni qua, [bVImaj7]che ti dovevo dire...
-[v7]Tutte quelle cose che... [iv7]non hai voluto [bVI]sentire... [V7|harm]finire
-[i]Vieni qua, vieni qua, [bVImaj7]sempre la stessa storia...
-[v7]Un equilibrio instabile... [iv7]che crolla al vento... [bVI]l'amore [V7|harm]si odia
+[i]Vieni qua, vieni qua
+[bVImaj7]Che ti dovevo dire
+[v7]Tutte quelle cose che, cose che
+[iv7]Non hai voluto [bVI]sentire, soffrire, godere o fi[V7|harm]nire
+[i]Vieni qua, vieni qua
+[bVImaj7]Sempre la stessa storia
+[v7]Un equilibrio instabile, instabile
+[iv7]Che crolla al vento di una [bVI]nuova gloria
+L'amore [V7|harm]si odia
 
 ## Pre-ritornello 1 — Sospensione su bVImaj7 ↔ bVII → V7 | mod:i
-[bVImaj7]Ah, se fosse così [bVII]facile...
-[bVImaj7]Ah, se fosse ancora... [V7|harm](tensione sul V7)
+[bVImaj7]Ah, se fosse così [bVII]facile
+[bVImaj7]Ah, se fosse ancora innamorato di [V7|harm]me
 
 ## Ritornello 1 — Semitono bVImaj7 → V7 → i & cadenza iv7 → V7 → i | mod:i
-[bVImaj7]Ed ogni petalo sai... [V7|harm]si finge di essere una [i]rosa...
-[bVImaj7]Per ogni goccia vorrei... [V7|harm]diluvio sopra ogni [i]cosa...
-[iv7]Ma tu non meriti più... [V7|harm]un battito di questa [i]vita...
-[iv7]Per tutto quello che conta... [V7|harm]sei come colla... [i]   [bVI]   [V7|harm]
+[bVImaj7]Ed ogni petalo, sai
+[V7|harm]Si finge di essere una [i]rosa
+[bVImaj7]Per ogni goccia vorrei
+[V7|harm]Diluvio sopra ogni [i]cosa
+[iv7]Ma tu non meriti più
+[V7|harm]Un battito di questa [i]vita
+[iv7]Per tutto quello che conta, se conta
+Sei come [V7|harm]colla tra le [i]dita   [bVI]   [V7|harm]
 
 ## Strofa 2 (Fiorella) — Modulazione diretta +1 tono! (Em → F#m) | mod:ii
-[i]Vieni qua, vieni qua, [bVImaj7]io ti volevo bene...
-[v7]Ma riparlarne è inutile... [iv7]non ha più senso [bVI]pensarti... [V7|harm]sparire
-[i]Vieni qua, vieni qua, [bVImaj7]le solite parole...
-[v7]D'un sentimento fragile... [iv7]come l'asfalto... [bVI]l'amore [V7|harm]si odia
+[i]Vieni qua, vieni qua
+[bVImaj7]Io ti volevo bene
+[v7]Ma riparlarne è inutile, inutile
+[iv7]Non ha più senso [bVI]pensarti, capire, provare o spa[V7|harm]rire
+[i]Vieni qua, vieni qua
+[bVImaj7]Le solite parole
+[v7]Di un sentimento fragile, fragile
+[iv7]Come l'asfalto consuma [bVI]la suola
+L'amore [V7|harm]si odia
 
 ## Pre-ritornello 2 — Tensione rilanciata un tono sopra | mod:ii
-[bVImaj7]Ah, se fosse tutto [bVII]facile...
-[bVImaj7]Ah, se fosse ancora... [V7|harm](tensione sul V7)
+[bVImaj7]Ah, se fosse tutto [bVII]facile
+[bVImaj7]Ah, se fosse ancora innamorata di [V7|harm]te
 
-## Ritornello 2 & Finale (×2) — Duetto & Climax definitivo | mod:ii
-[bVImaj7]Ed ogni petalo sai... [V7|harm]si finge di essere una [i]rosa...
-[bVImaj7]Per ogni goccia vorrei... [V7|harm]diluvio sopra ogni [i]cosa...
-[iv7]Ma tu non meriti più... [V7|harm]un battito di questa [i]vita...
-[iv7]Che tutto quello che conta... [V7|harm]sei come colla... [i]
-[bVImaj7]Ed ogni petalo sai... [V7|harm]si finge di essere una [i]rosa...
-[bVImaj7]Per ogni goccia vorrei... [V7|harm]diluvio sopra ogni [i]cosa...
-[iv7]Ma tu non meriti più... [V7|harm]un attimo della mia [i]vita...
-[iv7]Per tutto quello che conta... [V7|harm]la mia impronta... [i]`,
+## Ritornello 2 — Duetto in F#m (mod:ii) | mod:ii
+[bVImaj7]Ed ogni petalo sai
+[V7|harm]Si finge di essere una [i]rosa
+[bVImaj7]Per ogni goccia vorrei
+[V7|harm]Diluvio sopra ogni [i]cosa
+[iv7]Ma tu non meriti più [V7|harm]un battito di questa [i]vita
+[iv7]Che tutto quello che conta
+Se conta
+Sei come [V7|harm]colla sulle [i]dita
+
+## Ritornello Finale — Climax definitivo in F#m (mod:ii) | mod:ii
+[bVImaj7]Ed ogni petalo, sai
+[V7|harm]Si finge di essere una [i]rosa
+[bVImaj7]Per ogni goccia vorrei
+[V7|harm]Diluvio sopra ogni [i]cosa
+Ogni cosa
+[iv7]Ma tu non meriti più
+[V7|harm]Un attimo della mia [i]vita
+[iv7]Per tutto quello che conta
+Se conta
+Sei la mia im[V7|harm]pronta sulle [i]dita`,
         notes: [
           {
             title: 'Analisi Armonica: 3 segreti dietro la forza drammatica del brano',
@@ -12093,7 +12121,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (27 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (28 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -15273,6 +15301,58 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           "In questa città (fermati un attimo all'automatico...)"
         ],
         "gloss": "Le due voci si sovrappongono sfumando nella notte, come un'auto che continua a girare per i viali vuoti della provincia."
+      }
+    ]
+  },
+  "lamore-si-odia-noemi": {
+    "lang": "it",
+    "langLabel": "🇮🇹 Testo originale in Italiano",
+    "theme": "La fine di un amore, rabbia & ferita indelebile (\"colla tra le dita\" → \"impronta sulle dita\")",
+    "meaning": "Scritta da <strong>Diego Calvetti</strong> e <strong>Marco Ciappelli</strong> per il duetto iconico tra <strong>Noemi e Fiorella Mannoia</strong> (<strong>2009</strong>), <strong>L'amore si odia</strong> fotografa quel momento sospeso e feroce in cui una storia è finita ma continua a bruciare sotto pelle. Le due voci incarnano due prospettive speculari — <em>\"se fosse ancora innamorato di me\"</em> (Noemi) contro <em>\"se fosse ancora innamorata di te\"</em> (Fiorella) — raccontando l'illusione di ciò che sembrava eterno e invece si rivela fragile come un petalo che si finge una rosa intera. Eppure, nonostante la rabbia (<em>\"ma tu non meriti più un battito di questa vita\"</em>), il verso finale confessa la verità più nuda: da fastidio appiccicoso (<em>\"colla tra le dita\"</em>), quell'amore è diventato ormai <strong><em>\"la mia impronta sulle dita\"</em></strong> — qualcosa che non si può più lavare via.",
+    "keyImages": [
+      "<strong>\"Ed ogni petalo, sai, si finge di essere una rosa\":</strong> un'immagine stupenda sulle illusioni sentimentali — scambiare un piccolo frammento di attenzione per un amore intero.",
+      "<strong>\"Per ogni goccia vorrei diluvio sopra ogni cosa\":</strong> il desiderio di una tempesta totale che lavi via il dolore e la misura ormai insopportabile delle mezze parole.",
+      "<strong>\"Sei come colla tra le dita\" → \"Sei la mia impronta sulle dita\":</strong> l'arco emotivo dell'intera canzone sta in questo cambio chirurgico dell'ultimissimo verso — dalla colla che vorresti strapparti via all'impronta digitale che invece ormai fa parte di chi sei.",
+      "<strong>\"Se fosse ancora innamorato di me\" ↔ \"Se fosse ancora innamorata di te\":</strong> il doppio sguardo del duetto tra Noemi e Fiorella trasforma il brano in un dialogo teatrale fra l'orgoglio ferito e la consapevolezza disincantata."
+    ],
+    "harmonyLink": "L'armonia amplifica ogni sfumatura del testo: nelle strofe il <strong>V grado minore eolio (<code>v7 = Bm7 / C#m7</code>)</strong> accompagna il tono amaro e stanco (<em>\"vieni qua, sempre la stessa storia\"</em>), poi su <em>\"l'amore si odia\"</em> morde di colpo la <strong>dominante armonica <code>V7 (B7 / C#7)</code></strong>! Il Ritornello esplode sul semitono drammatico <strong><code>bVImaj7 → V7 → i</code></strong> (la dolcezza della 7ª maggiore subito spezzata dal tritono), e la <strong>modulazione diretta +1 tono (<code>Em → F#m</code>, <code>mod:ii</code>)</strong> all'ingresso di Fiorella Mannoia trasforma il duetto in un secondo atto ancora più intenso.",
+    "sections": [
+      {
+        "title": "Strofa 1 & Pre-ritornello 1 (Noemi · in Em) — L'equilibrio che crolla",
+        "lines": [
+          "Vieni qua, vieni qua / Che ti dovevo dire / Tutte quelle cose che non hai voluto sentire, soffrire, godere o finire",
+          "Vieni qua, vieni qua / Sempre la stessa storia / Un equilibrio instabile che crolla al vento di una nuova gloria / L'amore si odia",
+          "Ah, se fosse così facile / Ah, se fosse ancora innamorato di me"
+        ],
+        "gloss": "Noemi apre il confronto con un tono quasi parlato e serrato (nota l'accumulo di verbi: \"sentire, soffrire, godere o finire\"), fino alla frattura del Pre-ritornello in cui emerge ancora la speranza ferita."
+      },
+      {
+        "title": "Ritornello 1 (in Em) — Il petalo, il diluvio e la colla",
+        "lines": [
+          "Ed ogni petalo, sai / Si finge di essere una rosa",
+          "Per ogni goccia vorrei / Diluvio sopra ogni cosa",
+          "Ma tu non meriti più / Un battito di questa vita",
+          "Per tutto quello che conta, se conta / Sei come colla tra le dita"
+        ],
+        "gloss": "Il cuore metaforico del brano: la delusione per aver scambiato un singolo petalo per una rosa, la rabbia orgogliosa e la sensazione soffocante di un legame che resta appiccicato addosso."
+      },
+      {
+        "title": "Strofa 2 & Pre-ritornello 2 (Fiorella Mannoia · mod:ii +1 tono in F#m!)",
+        "lines": [
+          "Vieni qua, vieni qua / Io ti volevo bene / Ma riparlarne è inutile / Non ha più senso pensarti, capire, provare o sparire",
+          "Vieni qua, vieni qua / Le solite parole / Di un sentimento fragile come l'asfalto consuma la suola / L'amore si odia",
+          "Ah, se fosse tutto facile / Ah, se fosse ancora innamorata di te"
+        ],
+        "gloss": "La tonalità sale di colpo di un tono intero (Em → F#m) e Fiorella ribalta il punto di vista: qui non è più rimpianto per chi non ti ama, ma la lucida presa d'atto di aver esaurito il sentimento (\"come l'asfalto consuma la suola\")."
+      },
+      {
+        "title": "Ritornello 2 & Finale (Duetto in F#m) — Dalla colla all'impronta",
+        "lines": [
+          "Ed ogni petalo sai / Si finge di essere una rosa / Per ogni goccia vorrei / Diluvio sopra ogni cosa",
+          "Ma tu non meriti più un battito di questa vita / Che tutto quello che conta, se conta / Sei come colla sulle dita",
+          "Ma tu non meriti più / Un attimo della mia vita / Per tutto quello che conta, se conta / Sei la mia impronta sulle dita"
+        ],
+        "gloss": "Nell'ultima ripresa \"un battito di questa vita\" diventa \"un attimo della mia vita\" e \"colla sulle dita\" si trasforma in \"la mia impronta sulle dita\": la resa definitiva alla memoria indelebile di quell'amore."
       }
     ]
   },
