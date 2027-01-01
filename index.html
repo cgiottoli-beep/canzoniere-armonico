@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.76</title>
+  <title>Canzoniere Armonico a Gradi · v1.77</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.76
+            v1.77
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.76';
+    const APP_VERSION = 'v1.77';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.77', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi Dorici (mod:dorian: Dm ↔ G/D) ed Eoli (Bb → F/A → Gm → Em7b5 → Asus4 e giro Dm–Bb–F–C) allineati su "Luce (Tramonti a nord est)" di Elisa (Strofe 1–2, Pre-ritornelli, Ritornelli 1–2, Bridge con controcanto, Ritornello finale e Outro "Ascoltami → Ascoltati"), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Testo & Significato" (29 brani completi — tutti i brani di Analisi Armonica al 100%!) e collegata al videoclip ufficiale YouTube!' },
       { ver: 'v1.76', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi allineati su "L\'amore si odia" di Noemi & Fiorella Mannoia (Strofa 1, Pre-ritornello 1 e Ritornello 1 in Em + modulazione diretta +1 tono mod:ii in F#m su Strofa 2 di Fiorella, Pre-ritornello 2, Ritornello 2 e Climax finale), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Testo & Significato" commentato (28 brani completi!) e collegata al videoclip ufficiale YouTube!' },
       { ver: 'v1.75', date: '1 Gen 2027', note: 'GRANDE ESPANSIONE "Voicing & Manico" (+5 capolavori leggendari, ora 34 brani totali!): aggiunte "Under the Bridge" (RHCP · triadi CAGED & double-stops stile Hendrix in E → mod:IV in A), "Tears in Heaven" (Eric Clapton · rivolti e bassi congiunti E/G#–A/E–D/F# in A → Bridge mod:bIII in C), "Stairway to Heaven" (Led Zeppelin · Line Cliché di 5 semitoni sulla 4ª corda ai tasti 5–8 in Am), "Every Breath You Take" (The Police · voicing add9 larghi di Andy Summers in Ab / G+Capo 1) e "Nothing Else Matters" (Metallica · pedale corde aperte dal 1º al 12º tasto in 6/8 Em)! Tutte e 5 complete di TAB fingerstyle a 6 corde, TAB di basso 4 corde, scheda Storia & Gusto (34/34), link YouTube ufficiale nel Mini-Player, +13 nuovi voicing in VOICING_DB e 2 nuove schede nel Quaderno di Teoria (#28 Voicing add9 Larghi & #29 Triadi CAGED Hendrix/Frusciante)!' },
       { ver: 'v1.74', date: '1 Gen 2027', note: 'Rimossa "Free Fallin\'" (Tom Petty) dal Canzoniere (inclusa pulizia automatica dal salvataggio locale del browser, tab di basso, scheda Storia & Gusto e collegamenti Teoria). Ora il Canzoniere conta 29 brani (27/29 con testo integrale completo!).' },
@@ -5367,9 +5368,10 @@ Halle[IV]lu-[V]u-[I]jah`,
         id: 'luce-elisa',
         category: 'analisi',
         isMinorKey: true,
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'Luce (Tramonti a nord est)',
         artist: 'Elisa (2001)',
+        youtubeUrl: 'https://youtu.be/tPwqOWK6EFw',
         originalKey: 'D',
         easyKey: 'E',
         meter: '4/4',
@@ -5445,46 +5447,72 @@ In Em*: | C   Am    | Em  Bm7   || C   Am   | Em  Bsus4 |`
 [i]   [IV/5|dorian]   [i]   [IV/5|dorian]
 
 ## Strofa 1 — Atmosfera Dorica ("Parlami..." · 8 oscillazioni i ↔ IV/5) | mod:dorian
-[i]Parlami, [IV/5|dorian]   [i]come vento fra gli alberi... [IV/5|dorian]
-[i]Parlami, [IV/5|dorian]   [i]come il cielo con la sua terra... [IV/5|dorian]
-[i]Non ho difese ma... [IV/5|dorian]   [i]ho scelto di essere libera... [IV/5|dorian]
-[i]Adesso è la verità... [IV/5|dorian]   [i]l'unica cosa che conta... [IV/5|dorian]
+[i]Parlami
+[IV/5|dorian]Come il vento fra gli [i]alberi   [IV/5|dorian]
+[i]Parlami
+[IV/5|dorian]Come il cielo con la sua [i]terra   [IV/5|dorian]
+[i]Non ho difese ma
+[IV/5|dorian]Ho scelto di essere [i]libera   [IV/5|dorian]
+[i]Adesso è la verità
+[IV/5|dorian]L'unica cosa che [i]conta   [IV/5|dorian]
 
 ## Pre-ritornello 1 — Caduta in Eolio & basso discendente | mod:i
-[bVI]Dimmi se farai qual-[bIII/3]cosa, [iv]se mi stai sentendo...
-[ii7b5]Avrei cura di tutto quello... [Vsus4]dato...
+[bVI]Dimmi se farai qual[bIII/3]cosa
+[iv]Se mi stai sentendo
+[ii7b5]Avrai cura di tutto quello che ti ho [Vsus4]dato, dimmi
 
 ## Ritornello 1 — Giro epico in minore con appoggiatura bVII/2 → i | mod:i
-[i]   [bVII/2]   [i]Siamo nella stessa [bVI]lacrima, [bIII]come un sole... [bVII]
-[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi, [bIII]sui tramonti... [bVII]su nuovi giorni
+[i]   [bVII/2]   [i]Siamo nella stessa [bVI]lacrima
+[bIII]Come un sole e una [bVII]stella
+[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi
+[bIII]Sui tramonti della mia [bVII]terra
+Su nuovi [i]giorni
 
 ## Strofa 2 — Ritorno al pedale Dorico ("Ascoltami..." · 4 oscillazioni) | mod:dorian
-[i]Ascoltami, [IV/5|dorian]   [i]ora so piangere... [IV/5|dorian]
-[i]So che ho bisogno di te, [IV/5|dorian]   [i]non ho mai saputo fingere... [IV/5|dorian]
+[i]Ascoltami
+[IV/5|dorian]Ora so [i]piangere   [IV/5|dorian]
+[i]So che ho bisogno di te
+[IV/5|dorian]Non ho mai saputo [i]fingere   [IV/5|dorian]
 
 ## Pre-ritornello 2 — Tensione discendente verso il Ritornello | mod:i
-[bVI]Ti sento vi-[bIII/3]cino, [iv]il respiro non mente...
-[ii7b5]In tanto dolore niente di sba-[Vsus4]gliato...
+[bVI]Ti sento vi[bIII/3]cino
+[iv]Il respiro non mente
+[ii7b5]In tanto dolore niente di sba[Vsus4]gliato, niente, niente
 
 ## Ritornello 2 (×2) — Apertura piena in Eolio | mod:i
-[i]   [bVII/2]   [i]Siamo nella stessa [bVI]lacrima, [bIII]come un sole... [bVII]
-[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi, [bIII]sui tramonti... [bVII]su nuovi giorni
-[i]   [bVII/2]   [i]In una [bVI]lacrima, [bIII]come un sole... [bVII]
-[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi, [bIII]sui tramonti... [bVII]su nuovi giorni
+[i]   [bVII/2]   [i]Siamo nella stessa [bVI]lacrima
+[bIII]Come un sole e una [bVII]stella
+[i]   [bVII/2]   [i]Siamo luce che cade dagli [bVI]occhi
+[bIII]Sui tramonti della mia [bVII]terra
+Su nuovi [i]giorni in una [bVI]lacrima
+[bIII]Come un sole e una [bVII]stella
+[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi
+[bIII]Sui tramonti della mia [bVII]terra
+Su nuovi [i]giorni, sì
 
 ## Bridge — Contrasto tra v7 (domanda) e Vsus4 (lancio) | mod:i
-[bVI]Il sole mi [iv]parla di [i]te... [v7]mi stai ascoltando?
-[bVI]La luna mi [iv]parla di [i]te... avrò cura di tutto... [Vsus4]dato...
+[bVI]Il sole mi [iv]parla di [i]te   [v7](Mi stai ascoltando, ora)
+[bVI]La luna mi [iv]parla di [i]te   (Avrò cura di tutto quello che mi hai [Vsus4]dato)
 
 ## Ritornello finale (×2) — Climax orchestrale | mod:i
-[i]   [bVII/2]   [i]Anche se dentro una [bVI]lacrima, [bIII]come un sole... [bVII]
-[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi, [bIII]sui tramonti... [bVII]
-[i]   [bVII/2]   [i]Su nuovi giorni in una [bVI]lacrima, [bIII]come un sole... [bVII]
-[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi, [bIII]sui tramonti... [bVII]su nuovi giorni
+[i]   [bVII/2]   [i]Anche se dentro una [bVI]lacrima
+[bIII]Come un sole e una [bVII]stella
+[i]   [bVII/2]   [i]Luce che cade dagli [bVI]occhi
+[bIII]Sui tramonti della mia [bVII]terra
+Su nuovi [i]giorni in una [bVI]lacrima
+[bIII]Come un sole e una [bVII]stella
+[i]   [bVII/2]   [i]Siamo luce che cade dagli [bVI]occhi
+[bIII]Sui tramonti della mia [bVII]terra
+Su nuovi [i]giorni
 
 ## Outro — Loop ipnotico & chiusura sospesa | mod:i
-[i]Ascoltami, [bVI]ascoltami, [bIII]ascoltami, [bVII]ascoltami...
-[i]Ascoltami, [bVI]ascoltami, [bIII]   [bVII]ascoltati... [bVII/2]   [i]`,
+[i]Ascoltami
+[bVI]Ascoltami
+[bIII]Ascoltami
+[bVII]Ascoltami
+[i]Ascoltami
+[bVI]Ascoltami
+[bIII]   [bVII]Ascoltati   [bVII/2]   [i]`,
         notes: [
           {
             title: 'Analisi Armonica: il contrasto fra luce Dorica e pathos Eolio',
@@ -12121,7 +12149,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (28 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (29 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -15301,6 +15329,55 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           "In questa città (fermati un attimo all'automatico...)"
         ],
         "gloss": "Le due voci si sovrappongono sfumando nella notte, come un'auto che continua a girare per i viali vuoti della provincia."
+      }
+    ]
+  },
+  "luce-elisa": {
+    "lang": "it",
+    "langLabel": "🇮🇹 Testo originale in Italiano",
+    "theme": "Vulnerabilità che libera, verità & rinascita attraverso il dolore (\"Ascoltami\" → \"Ascoltati\")",
+    "meaning": "Vincitrice del <strong>Festival di Sanremo 2001</strong> (scritta da <strong>Elisa</strong> e adattata in italiano insieme a <strong>Zucchero</strong> a partire dall'originale inglese <em>Come Speak to Me</em>), <strong>Luce (Tramonti a nord est)</strong> è una preghiera laica sulla <strong>verità emotiva</strong>. La protagonista depone ogni armatura — <em>\"Non ho difese ma ho scelto di essere libera\"</em> — e scopre che nel dolore sincero non c'è nulla di sbagliato: le lacrime diventano letteralmente <strong>luce</strong> che cade sui tramonti del suo Friuli (il Nord Est!) aprendo nuovi giorni. Il colpo di genio poetico arriva nell'ultimissima parola del brano: dopo sei invocazioni rivolte all'altro (<em>\"Ascoltami\"</em>), la voce si chiude su <strong><em>\"Ascoltati\"</em></strong> — perché nessuna risposta esterna basta se prima non impariamo ad ascoltare noi stessi.",
+    "keyImages": [
+      "<strong>\"Non ho difese ma ho scelto di essere libera / Adesso è la verità l'unica cosa che conta\":</strong> il coraggio di mostrarsi vulnerabili senza maschere — la vera libertà nasce quando smetti di fingere.",
+      "<strong>\"Siamo nella stessa lacrima, come un sole e una stella / Luce che cade dagli occhi sui tramonti della mia terra\":</strong> il dolore condiviso diventa paesaggio cosmico e geografico: dentro una sola lacrima convivono sole, stella e i tramonti del Friuli-Venezia Giulia.",
+      "<strong>\"Il sole mi parla di te / La luna mi parla di te\":</strong> nel Bridge le due voci in controcanto rispondono esattamente alle domande del primo Pre-ritornello (<em>\"Mi stai ascoltando?\"</em> → <em>\"Mi stai ascoltando, ora\"</em>; <em>\"Avrai cura...?\"</em> → <em>\"Avrò cura di tutto quello che mi hai dato\"</em>).",
+      "<strong>\"Ascoltami\" (×6) → \"Ascoltati\":</strong> uno dei finali più geniali della canzone d'autore italiana — un solo cambio di lettera trasforma la richiesta d'aiuto in un invito all'ascolto interiore."
+    ],
+    "harmonyLink": "Ogni cambio di stato d'animo corrisponde a una <strong>svolta modale esatta</strong>: le Strofe trasparenti e senza difese galleggiano nel <strong>Re Dorico su pedale (<code>Dm ↔ G/D</code>, 6ª maggiore <code>Si</code> naturale)</strong> come vento fra gli alberi; nel Pre-ritornello il <code>Si</code> precipita sul <strong><code>Sib</code> dell'Eolio (<code>Bb → F/A → Gm → Em7b5 → Asus4</code>)</strong> facendo entrare il peso delle lacrime e del dolore; infine il Ritornello esplode sul giro epico <strong><code>Dm – Bb – F – C</code></strong> con la firma sospesa <code>C/D → Dm</code> che trasforma il pianto in luce.",
+    "sections": [
+      {
+        "title": "Strofa 1 & Pre-ritornello 1 — Senza difese, nella verità",
+        "lines": [
+          "Parlami / Come il vento fra gli alberi / Parlami / Come il cielo con la sua terra",
+          "Non ho difese ma / Ho scelto di essere libera / Adesso è la verità / L'unica cosa che conta",
+          "Dimmi se farai qualcosa / Se mi stai sentendo / Avrai cura di tutto quello che ti ho dato, dimmi"
+        ],
+        "gloss": "La natura (vento, alberi, cielo, terra) è il modello di un dialogo puro e sincero; poi nel Pre-ritornello entra la domanda più vulnerabile: avrai cura di ciò che ti ho consegnato?"
+      },
+      {
+        "title": "Ritornello 1 & 2 — La lacrima che diventa luce",
+        "lines": [
+          "Siamo nella stessa lacrima / Come un sole e una stella",
+          "Luce che cade dagli occhi / Sui tramonti della mia terra / Su nuovi giorni"
+        ],
+        "gloss": "L'immagine centrale del brano: il pianto non è sconfitta ma luce che illumina i tramonti del Nord Est e apre la strada a nuovi giorni."
+      },
+      {
+        "title": "Strofa 2 & Pre-ritornello 2 — Imparare a piangere",
+        "lines": [
+          "Ascoltami / Ora so piangere / So che ho bisogno di te / Non ho mai saputo fingere",
+          "Ti sento vicino / Il respiro non mente / In tanto dolore niente di sbagliato, niente, niente"
+        ],
+        "gloss": "L'accettazione piena della propria fragilità: piangere e avere bisogno dell'altro non è un errore, ma segno di autenticità."
+      },
+      {
+        "title": "Bridge, Ritornello Finale & Outro — Da \"Ascoltami\" ad \"Ascoltati\"",
+        "lines": [
+          "Il sole mi parla di te (Mi stai ascoltando, ora) / La luna mi parla di te (Avrò cura di tutto quello che mi hai dato)",
+          "Anche se dentro una lacrima / Come un sole e una stella / Siamo luce che cade dagli occhi / Sui tramonti della mia terra / Su nuovi giorni",
+          "Ascoltami (×6) ... Ascoltati"
+        ],
+        "gloss": "Nel Bridge le domande iniziali trovano risposta nel controcanto; poi l'Outro ripete \"Ascoltami\" come un mantra finché l'ultima parola — \"Ascoltati\" — ribalta la prospettiva verso l'interno."
       }
     ]
   },
