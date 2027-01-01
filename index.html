@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.79</title>
+  <title>Canzoniere Armonico a Gradi · v1.80</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.79
+            v1.80
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.79';
+    const APP_VERSION = 'v1.80';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.80', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi add9 allineati su "Every Breath You Take" dei Police (Strofe 1–3, Pre-Ritornelli con II7, Bridge in prestito modale bVI–bVII→V, Interludio vocale, Doppio Tag e Outro ipnotico completo in dissolvenza), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (32/34 brani completi!).' },
       { ver: 'v1.79', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi CAGED allineati su "Under the Bridge" dei Red Hot Chili Peppers (Strofe 1–3 con E–B–C#m–G#m–A e chiusura Emaj7/E7, Ritornelli 1–2 su F#m–E–B–F#m e Outro corale modulato in A mod:IV con prestito modale A–C–G–F), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (31/34 brani completi!).' },
       { ver: 'v1.78', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi e rivolti allineati (A → E/G# → F#m → A/E → D/F# → E7sus4 → A + Bridge modulato mod:bIII in C → E7!) su "Tears in Heaven" di Eric Clapton (Strofe 1–3, Pre-ritornelli 1–3, Bridge "Time can bring you down..." e "Beyond the door..."), ora marcata come "✓ Testo completo" (verde) e arricchita con il tab "Traduzione & Significato" completo (30/34 brani completi!).' },
       { ver: 'v1.77', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi Dorici (mod:dorian: Dm ↔ G/D) ed Eoli (Bb → F/A → Gm → Em7b5 → Asus4 e giro Dm–Bb–F–C) allineati su "Luce (Tramonti a nord est)" di Elisa (Strofe 1–2, Pre-ritornelli, Ritornelli 1–2, Bridge con controcanto, Ritornello finale e Outro "Ascoltami → Ascoltati"), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Testo & Significato" (29 brani completi — tutti i brani di Analisi Armonica al 100%!) e collegata al videoclip ufficiale YouTube!' },
@@ -7292,7 +7293,7 @@ E|---5---5-----------|---3---3-----------|---1---1-----------|---3---3----------
         id: 'every-breath-you-take-police',
         category: 'progressions',
         addedOrder: 33,
-        lyricsComplete: false,
+        lyricsComplete: true,
         title: 'Every Breath You Take',
         artist: 'The Police (1983) · Voicing add9 Larghi di Andy Summers (Key of Ab / G)',
         youtubeUrl: 'https://youtu.be/OMOGaugKpzs',
@@ -7359,34 +7360,80 @@ FacileG:| Eb        | F         | Eb        | F         | D  → G!   |`
 [Iadd9]   [Iadd9]   [viadd9]   [viadd9]   [IVadd9]   [Vadd9]   [Iadd9]   [Iadd9]
 
 ## Strofa 1 — Giro I–vi–IV–V in versione add9 | mod:I | zone:mid
-[Iadd9](Spunto: "Every breath you take, every move you make...")
-[viadd9](Spunto: "Every bond you break, every step you take...")
-[IVadd9](Spunto: "I'll be watching...") [Vadd9]you   [Iadd9]
+[Iadd9]Every breath you take
+And every move you make
+[viadd9]Every bond you break
+Every step you take
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
 
 ## Strofa 2 — Seconda tornata ipnotica | mod:I | zone:mid
-[Iadd9](Spunto: "Every single day, every word you say...")
-[viadd9](Spunto: "Every game you play, every night you stay...")
-[IVadd9](Spunto: "I'll be watching...") [Vadd9]you   [Iadd9]
+[Iadd9]Every single day
+And every word you say
+[viadd9]Every game you play
+Every night you stay
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
 
-## Pre-Ritornello — Apertura con Dominante Secondaria II7 (V7/V) | mod:I | zone:open
-[IV](Spunto: "Oh, can't you see...")   [I](Spunto: "...you belong to me...")
-[II7](Spunto: "How my poor heart aches...")   [V](Spunto: "...with every step you take...")
+## Pre-Ritornello 1 — Apertura con Dominante Secondaria II7 (V7/V) | mod:I | zone:open
+[IV]Oh, can't you see [I]you belong to me?
+[II7]How my poor heart aches [V]with every step you take
 
 ## Strofa 3 | mod:I | zone:mid
-[Iadd9](Spunto: "Every move you make, every vow you break...")
-[viadd9](Spunto: "Every smile you fake, every claim you stake...")
-[IVadd9](Spunto: "I'll be watching...") [Vadd9]you   [Iadd9]
+[Iadd9]Every move you make
+And every vow you break
+[viadd9]Every smile you fake
+Every claim you stake
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
 
 ## Bridge — Prestito Modale (bVI – bVII → V) | mod:I | zone:mid
-[bVI](Spunto: "Since you've gone I been lost without a trace...")   [bVII]
-[bVI](Spunto: "I dream at night, I can only see your face...")   [bVII]
-[bVI](Spunto: "I look around, but it's you I can't replace...")   [bVII]
-[bVI](Spunto: "I feel so cold and I long for your embrace...")   [V]
+[bVI]Since you've gone, I've been lost without a trace
+[bVII]I dream at night, I can only see your face
+[bVI]I look around, but it's you I can't replace
+[bVII]I feel so cold, and I long for your embrace
+[bVI]I keep crying baby, baby, [V]please
 
-## Strofa Finale, Pre-Ritornello & Outro | mod:I | zone:mid
-[Iadd9](Spunto: "Every move you make...")   [viadd9]   [IVadd9]   [Vadd9]   [Iadd9]
-[IV](Spunto: "Oh, can't you see...")   [I]   [II7]   [V]
-[Iadd9](Outro sfumato in loop add9!)   [viadd9]   [IVadd9]   [Vadd9]   [Iadd9]`,
+## Interludio Vocale — Ritorno al loop add9 | mod:I | zone:mid
+[Iadd9]Mm, mm, mm, mm   [viadd9]
+[IVadd9]Mm, mm, [Vadd9]mm   [Iadd9]
+
+## Pre-Ritornello 2 | mod:I | zone:open
+[IV]Oh, can't you see [I]you belong to me?
+[II7]How my poor heart aches [V]with every step you take
+
+## Strofa Finale — Ripresa & Doppio Tag | mod:I | zone:mid
+[Iadd9]Every move you make
+And every vow you break
+[viadd9]Every smile you fake
+Every claim you stake
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
+[IVadd9]Every move you make
+[Vadd9]Every step you take
+I'll be [Iadd9]watching you
+I'll be [viadd9]watching you
+
+## Outro — Loop ipnotico add9 in dissolvenza | mod:I | zone:mid
+[Iadd9](Every breath you take)
+(Every move you make)
+[viadd9](Every bond you break)
+(Every step you take)
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
+
+[Iadd9](Every single day)
+(Every word you say)
+[viadd9](Every game you play)
+(Every night you stay)
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
+
+[Iadd9](Every move you make)
+(Every vow you break)
+[viadd9](Every smile you fake)
+(Every claim you stake)
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you
+
+[Iadd9](Every single day)
+(Every word you say)
+[viadd9](Every game you play)
+(Every night you stay)
+[IVadd9]I'll be [Vadd9]watching [Iadd9]you`,
         notes: [
           {
             title: 'Analisi Armonica: come 1 sola nota (la 9ª) trasforma un giro pop anni \'50',
@@ -12178,7 +12225,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (31 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (32 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -16004,6 +16051,123 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           [
             "Here I stay",
             "Qui io resto"
+          ]
+        ]
+      }
+    ]
+  },
+  "every-breath-you-take-police": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
+    "theme": "Gelosia ossessiva, possesso & l'equivoco della \"canzone d'amore\" perfetta",
+    "meaning": "Scritta da <strong>Sting</strong> nel <strong>1982–83</strong> durante la fine tormentata del suo primo matrimonio, <strong>Every Breath You Take</strong> è forse il più celebre «cavallo di Troia» della storia del pop: suonata a migliaia di matrimoni come ballata romantica, è in realtà il <strong>monologo sinistro e ossessivo di un amante geloso e possessivo</strong> che controlla ogni respiro, ogni passo, ogni sorriso finto dell'altra persona (<em>\"Oh, can't you see you belong to me?\"</em>). Solo nel Bridge la corazza di controllo si spezza lasciando intravedere il vuoto e il freddo della solitudine (<em>\"I feel so cold, and I long for your embrace\"</em>).",
+    "keyImages": [
+      "<strong>\"Every breath you take, every move you make... I'll be watching you\":</strong> un catalogo martellante e quasi poliziesco (respiro, mossa, legame, passo, parola, promessa, sorriso finto) chiuso dal ritornello inquietante <em>\"Ti terrò d'occhio\"</em>.",
+      "<strong>\"Oh, can't you see you belong to me?\":</strong> la frase più rivelatrice della canzone — l'amore trasformato in diritto di proprietà (<em>\"tu appartieni a me\"</em>).",
+      "<strong>\"Every smile you fake, every claim you stake\":</strong> <em>\"stake a claim\"</em> (piantare un paletto per rivendicare un territorio, come i cercatori d'oro) evoca il conflitto di potere dentro una separazione.",
+      "<strong>\"Since you've gone, I've been lost without a trace / I feel so cold\":</strong> nel Bridge cade la maschera fredda dello stalker e resta solo il bisogno disperato di un abbraccio."
+    ],
+    "harmonyLink": "Il genio di <strong>Andy Summers</strong> sta nell'aver tradotto in accordi l'ambiguità del testo: lo scheletro è il giro dolce anni '50 <strong><code>I – vi – IV – V</code></strong> (come <em>Stand by Me</em>), ma suonato con i <strong>voicing <code>add9</code> larghi e gelidi (<code>1 – 5 – 9 – 3</code>)</strong> in palm-mute metronomico — una tensione cristallina che non si rilassa mai, spezzata solo dal <code>II7</code> del Pre-Ritornello e dallo sfogo emotivo del Bridge sul prestito modale <strong><code>bVI – bVII → V</code></strong>!",
+    "sections": [
+      {
+        "title": "Strofe 1 & 2 — Il controllo ossessivo",
+        "lines": [
+          [
+            "Every breath you take / And every move you make",
+            "Ogni respiro che fai / E ogni mossa che compi"
+          ],
+          [
+            "Every bond you break / Every step you take",
+            "Ogni legame che spezzi / Ogni passo che fai"
+          ],
+          [
+            "I'll be watching you",
+            "Io ti starò guardando"
+          ],
+          [
+            "Every single day / And every word you say",
+            "Ogni singolo giorno / E ogni parola che dici"
+          ],
+          [
+            "Every game you play / Every night you stay",
+            "Ogni gioco a cui giochi / Ogni notte in cui resti"
+          ],
+          [
+            "I'll be watching you",
+            "Io ti starò guardando"
+          ]
+        ]
+      },
+      {
+        "title": "Pre-Ritornello 1 & 2 — Il possesso",
+        "lines": [
+          [
+            "Oh, can't you see you belong to me?",
+            "Oh, non riesci a vedere che appartieni a me?"
+          ],
+          [
+            "How my poor heart aches with every step you take",
+            "Quanto soffre il mio povero cuore a ogni passo che fai"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa 3 — Promesse e sorrisi finti",
+        "lines": [
+          [
+            "Every move you make / And every vow you break",
+            "Ogni mossa che fai / E ogni promessa che infrangi"
+          ],
+          [
+            "Every smile you fake / Every claim you stake",
+            "Ogni sorriso che fingi / Ogni pretesa che rivendichi"
+          ],
+          [
+            "I'll be watching you",
+            "Io ti starò guardando"
+          ]
+        ]
+      },
+      {
+        "title": "Bridge (Prestito Modale bVI – bVII → V) — La caduta della maschera",
+        "note": "Qui il palm-mute scompare e gli accordi bVI – bVII esplodono mostrando la disperazione sotto la gelosia.",
+        "lines": [
+          [
+            "Since you've gone, I've been lost without a trace",
+            "Da quando te ne sei andata, mi sono perso senza lasciare traccia"
+          ],
+          [
+            "I dream at night, I can only see your face",
+            "Sogno la notte, riesco a vedere soltanto il tuo volto"
+          ],
+          [
+            "I look around, but it's you I can't replace",
+            "Mi guardo intorno, ma sei tu quella che non posso sostituire"
+          ],
+          [
+            "I feel so cold, and I long for your embrace",
+            "Sento così freddo e desidero ardentemente il tuo abbraccio"
+          ],
+          [
+            "I keep crying baby, baby, please",
+            "Continuo a gridare: piccola, piccola, ti prego"
+          ]
+        ]
+      },
+      {
+        "title": "Strofa Finale & Outro Ipnotico",
+        "lines": [
+          [
+            "Every move you make / And every vow you break / Every smile you fake / Every claim you stake",
+            "Ogni mossa che fai / E ogni promessa che infrangi / Ogni sorriso che fingi / Ogni pretesa che rivendichi"
+          ],
+          [
+            "I'll be watching you / Every move you make / Every step you take / I'll be watching you",
+            "Io ti starò guardando / Ogni mossa che fai / Ogni passo che fai / Io ti starò guardando"
+          ],
+          [
+            "(Every breath you take... Every single day... Every move you make...) I'll be watching you",
+            "(Ogni respiro che fai... Ogni singolo giorno... Ogni mossa che fai...) Io ti starò guardando"
           ]
         ]
       }
