@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.84</title>
+  <title>Canzoniere Armonico a Gradi · v1.85</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.84
+            v1.85
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,18 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.84';
+    const APP_VERSION = 'v1.85';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.85',
+        date: '1 Gen 2027',
+        items: [
+          'Testo completo allineato ai gradi per «Too Much Love Will Kill You» (Queen · Made in Heaven): tutte e 4 le Strofe sul basso discendente, i 3 Ritornelli col cromatismo C#m7b5 (#ivø7), le 16 battute guidate dell\'Assolo di Brian May e la Coda in Cmadd9.',
+          'Scheda «Traduzione & Significato» aggiornata con traduzione completa verso per verso EN→IT in 5 sezioni.',
+          'Canzoniere di nuovo al 100% (35/35 brani completi di testo allineato, link YouTube, Analisi, TAB/Basso, Storia e Traduzione/Significato!).'
+        ]
+      },
       {
         version: 'v1.84',
         date: '1 Gen 2027',
@@ -7808,32 +7817,49 @@ E|-------------------|-3-----------------|-------------------|----------|-------
         artist: 'Queen (1995 · Made in Heaven) · Assolo di Brian May',
         category: 'analisi',
         addedOrder: 35,
-        lyricsComplete: false,
+        lyricsComplete: true,
         defaultKey: 'G',
         tags: ['Power Ballad', 'Pedale di Tonica', 'Basso Discendente', '#ivø7 (vii/V)', 'Prestito Modale iv', 'Assolo Brian May'],
         concepts: ['pedale-tonica', 'basso-discendente', 'dominanti-secondari', 'interscambio-modale', 'solo-note-guida'],
         body: `## Intro — Pedale di Tonica (Piano elettrico / Arpeggio)
 [Isus2] → [I]  [V/4]  [IV/5]  [I]  |  [IV/3]  [Vsus4]  [V]
 
-## Strofe 1 & 2 — Basso discendente diatonico (G → F# → E → D → C → B → A)
-[I]  (Spunto: "I'm just the pieces...")  [IV/5]  [I]
-[I]  [V/3]  [vi]  [iii/b3]  ("...bitter tears...")  [IV]  [IV/7]
-[ii]  [vi]  [ii]  [vi]  ("...far away from home...")  [Vsus4]  [V]  [IV/2]
+## Strofa 1 — Basso discendente diatonico (G → F# → E → D → C → B → A)
+[I]I'm just the pieces of the [IV/5]man I used to [I]be
+[I]Too many [V/3]bitter [vi]tears are [iii/b3]raining down on [IV]me [IV/7]
+[ii]I'm far away from [vi]home and I've been [ii]facing this a[vi]lone
+For much too [Vsus4]lo-[V]ng [IV/2]
+
+## Strofa 2
+Oh, [I]I feel like no one ever [IV/5]told the truth to [I]me
+[I]About [V/3]growing [vi]up and what a [iii/b3]struggle it would [IV]be [IV/7]
+[ii]In my tangled state of [vi]mind, I've been [ii]looking back to [vi]find
+Where I went [Vsus4]wro-[V]ng [IV/2]
 
 ## Ritornello 1 — Esplosione orchestrale & Cromatismo #ivø7
-[I]  ("Too much love will kill you...")  [IV]  [vi]  [V]
-[I]  ("Torn between...")  [IV]  [vi]  [V]
-[I/3]  ("Headed for disaster...")  [IV]  [I/5]  [#iv7b5|secdom]  (tensione sul C#!)
-[I/5]  ("...every time")  [IV/2]  [I]  |  [V/4]  [IV/5]  [I]  [IV/3]  [Vsus4]
+[I]Too much love will [IV]kill you if you [vi]can't make up your [V]mind
+[I]Torn between the [IV]lover and the [vi]love you leave be[V]hind
+You're [I/3]headed for di[IV]saster, 'cause you [I/5]never read the [#iv7b5|secdom]signs
+[I/5]Too much love will [IV/2]kill you every [I]time  [V/4]  [IV/5]  [I]  [IV/3]  [Vsus4]
 
-## Strofe 3 & 4 — Ingresso ritmica piena (stessa armonia di Strofe 1–2)
-[I]  ("I'm just the shadow...")  [IV/5]  [I]
-[I]  [V/3]  [vi]  [iii/b3]  [IV]  [IV/7]
-[ii]  [vi]  [ii]  [vi]  [Vsus4]  [V]  [IV/2]
+## Strofa 3 — Ingresso ritmica piena
+[I]I'm just the shadow of the [IV/5]man I used to [I]be
+[I]And it [V/3]seems like [vi]there's no [iii/b3]way out of this for [IV]me [IV/7]
+[ii]I used to bring you [vi]sunshine
+Now [ii]all I ever [vi]do is bring you [Vsus4]do-[V]wn [IV/2]
+
+## Strofa 4
+Ooh, [I]how would it be if you were [IV/5]standing in my [I]shoes?
+[I]Can't you [V/3]see that [vi]it's im[iii/b3]possible to [IV]choose? [IV/7]
+[ii]No, there's no making [vi]sense of it
+[ii]Every way I [vi]go I'm bound to [Vsus4]lo-[V]se [IV/2]
+Oh, [V]yes!
 
 ## Ritornello 2 — Seconda esplosione prima dell'Assolo
-[I]  [IV]  [vi]  [V]  |  [I]  [IV]  [vi]  [V]
-[I/3]  [IV]  [I/5]  [#iv7b5|secdom]  |  [I/5]  [IV/2]  [I]
+[I]Too much love will [IV]kill you, just as [vi]sure as none at [V]all
+[I]It'll drain the power that's [IV]in you, make you [vi]plead and scream and [V]crawl
+And the [I/3]pain will make you [IV]crazy, you're the [I/5]victim of your [#iv7b5|secdom]crime
+[I/5]Too much love will [IV/2]kill you every [I]time
 
 ## Assolo di Brian May — Red Special in Sol Maggiore (16 battute · Note Guida!)
 [I]  (Frase 1: slide 14s16 su B = 3ª di G!)  [IV/5]  [I]  (15b17r15 → 14~ su F#!)
@@ -7842,10 +7868,12 @@ E|-------------------|-3-----------------|-------------------|----------|-------
 [ii]  (Frase 4: rincorsa G:12-14-16)  [vi]  [Vsus4]  [V]  [IV/2]  (CLIMAX 22b24~ → Ritornello!)
 
 ## Ritornello Finale & Coda — Cadenza Plagale Minore (IV → ivadd9 → I)
-[I]  [IV]  [vi]  [V]  |  [I]  [IV]  [vi]  [V]
-[I/3]  [IV]  [I/5]  [#iv7b5|secdom]  (respiro drammatico!)
-[I/5]  ("Too much love will kill you...")  [IV]  [ivadd9]  (prestito Eolio Cmadd9: Eb–D–C–G!)
-[Isus2] → [I]  ("...in the end")  [V/4]  [IV/5]  [IV/2]  [I]`,
+[I]Yes, too much love will [IV]kill you, it'll [vi]make your life a [V]lie
+[I]Yes, too much love will [IV]kill you and you [vi]won't understand [V]why
+You'd [I/3]give your life, you'd [IV]sell your soul, but [I/5]here it comes a[#iv7b5|secdom]gain
+[I/5]Too much love will [IV]kill you  [ivadd9]
+[Isus2]In the [I]end  [V/4]  [IV/5]
+[IV/2]In the [I]end`,
         meta: {
           key: 'Sol Maggiore (G) — 1 diesis (F#) · Prestito Eolio sul finale (Cmadd9)',
           meter: '4/4 · ~73 BPM (Ballad orchestrale con crescendo dinamico)',
@@ -12604,7 +12632,7 @@ E|-----------------|-----------------|-----------------|-3---------------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (35 Songs: 34 Full Lyrics + 1 Thematic)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (35 Complete-Lyrics Songs)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -16795,58 +16823,163 @@ E|-----------------|-----------------|-----------------|-3---------------|
   },
   "too-much-love-will-kill-you-queen": {
     "lang": "en",
-    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano (Analisi Tematica)",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano",
     "theme": "Lacerazione interiore, paralisi di fronte a una scelta impossibile & peso travolgente dell'amore",
-    "meaning": "Scritta da <strong>Brian May</strong> (con Frank Musker ed Elizabeth Lamers) in un momento di profonda crisi sentimentale e poi resa immortale dalla voce di <strong>Freddie Mercury</strong> su <em>Made in Heaven</em> (1995), <strong>Too Much Love Will Kill You</strong> racconta il paradosso per cui un sentimento normalmente vitale — l'amore — può diventare distruttivo quando ci divide in due, ci blocca nell'indecisione o ci consuma fino a svuotarci. Il protagonista si sente ridotto ai <em>«frammenti dell'uomo che era un tempo»</em>, intrappolato in un bivio in cui qualunque strada scelga comporta una perdita inevitabile.",
+    "meaning": "Scritta da <strong>Brian May</strong> (con Frank Musker ed Elizabeth Lamers) in un momento di profonda crisi sentimentale e poi resa immortale dalla voce di <strong>Freddie Mercury</strong> su <em>Made in Heaven</em> (1995), <strong>Too Much Love Will Kill You</strong> racconta il paradosso per cui un sentimento normalmente vitale — l'amore — può diventare distruttivo quando ci divide in due, ci blocca nell'indecisione o ci consuma fino a svuotarci. Il protagonista si sente ridotto ai <em>«frammenti dell'uomo che era un tempo»</em> e poi alla sua stessa <em>«ombra»</em>, intrappolato in un bivio in cui qualunque strada scelga è destinato a perdere.",
     "keyImages": [
-      "<strong>«I'm just the pieces / shadow of the man I used to be»:</strong> l'identità spezzata in frammenti e poi ridotta a ombra — un crescendo di svuotamento emotivo tra Strofa 1 e Strofa 3.",
+      "<strong>«I'm just the pieces / shadow of the man I used to be»:</strong> l'identità spezzata in frammenti (Strofa 1) e poi svuotata fino a diventare ombra (Strofa 3).",
       "<strong>«Torn between the lover and the love you leave behind»:</strong> il cuore autobiografico scritto da Brian May, diviso tra un nuovo amore e la famiglia che si lascia alle spalle.",
-      "<strong>«Headed for disaster, 'cos you never read the signs»:</strong> il momento in cui la razionalità crolla — sottolineato musicalmente proprio dall'ingresso del cromatico <code>C#m7b5 (#ivø7)</code>!",
-      "<strong>«Too much love will kill you... in the end»:</strong> la resa finale, dove il <code>C</code> maggiore si spegne nel minore <code>Cmadd9</code> lasciando una malinconia dolce ma definitiva."
+      "<strong>«Headed for disaster, 'cause you never read the signs»:</strong> il punto di non ritorno, sottolineato musicalmente proprio dalla fitta cromatica del <code>C#m7b5 (#ivø7)</code>!",
+      "<strong>«Too much love will kill you... in the end»:</strong> la resa finale, dove il <code>C</code> maggiore si spegne nel minore <code>Cmadd9</code> lasciando un'eco malinconica e indimenticabile."
     ],
-    "harmonyLink": "Ogni svolta psicologica del testo coincide con una scelta armonica precisa: il <strong>basso discendente diatonico</strong> della strofa (<code>G → F# → E → D → C → B → A</code>) dipinge fisicamente le lacrime e la discesa interiore; l'oscillazione <code>Am – Em</code> del pre-ritornello evoca lo smarrimento; il <strong><code>C#m7b5</code></strong> nel ritornello crea una fitta cromatica sul «disastro»; l'<strong>assolo di Brian May</strong> prende letteralmente il posto del pianto vocale (col bending di mezzo tono <code>B → C</code> sul <code>C</code>); infine il <strong><code>Cmadd9</code></strong> chiude il brano con un'ombra Eolia impossibile da dimenticare.",
+    "harmonyLink": "Ogni svolta psicologica del testo coincide con una scelta armonica precisa: il <strong>basso discendente diatonico</strong> della strofa (<code>G → F# → E → D → C → B → A</code>) dipinge fisicamente le lacrime e la discesa interiore; l'oscillazione <code>Am – Em</code> del pre-ritornello evoca lo smarrimento; il <strong><code>C#m7b5</code></strong> nel ritornello stringe la gola sul «disastro» e sul «crimine»; l'<strong>assolo di Brian May</strong> prende il posto del pianto vocale (col bending di mezzo tono <code>B → C</code> su <code>C</code>); infine il <strong><code>Cmadd9</code></strong> chiude il brano con un'ombra Eolia struggente.",
     "sections": [
       {
-        "title": "Strofe 1 & 2 — Frammenti & Smarrimento (Sintesi tematica)",
+        "title": "Strofa 1 & Strofa 2 — Frammenti & Smarrimento",
         "lines": [
           [
             "I'm just the pieces of the man I used to be",
-            "Sono solo i frammenti dell'uomo che ero un tempo (inizio intimo sul pedale di G e basso discendente)"
+            "Sono solo i frammenti dell'uomo che ero un tempo"
           ],
           [
-            "I'm far away from home, facing this alone",
-            "Lontano da casa, ad affrontare tutto questo da solo (tensione minore Am – Em → C/D)"
-          ]
-        ]
-      },
-      {
-        "title": "Ritornelli — Il Paradosso dell'Amore che Consuma",
-        "lines": [
-          [
-            "Too much love will kill you, if you can't make up your mind",
-            "Troppo amore ti ucciderà, se non riesci a deciderti (esplosione orchestrale G – C – Em – D)"
+            "Too many bitter tears are raining down on me",
+            "Troppe lacrime amare mi piovono addosso"
           ],
           [
-            "You're headed for disaster, 'cos you never read the signs",
-            "Stai andando verso il disastro, perché non hai mai letto i segnali (picco cromatico su C#m7b5!)"
+            "I'm far away from home and I've been facing this alone",
+            "Sono lontano da casa e sto affrontando tutto questo da solo"
+          ],
+          [
+            "For much too long",
+            "Da fin troppo tempo"
+          ],
+          [
+            "Oh, I feel like no one ever told the truth to me",
+            "Oh, mi sembra che nessuno mi abbia mai detto la verità"
+          ],
+          [
+            "About growing up and what a struggle it would be",
+            "Sul crescere e su che dura lotta sarebbe stata"
+          ],
+          [
+            "In my tangled state of mind, I've been looking back to find",
+            "Nel mio stato d'animo aggrovigliato, mi sono guardato indietro per capire"
+          ],
+          [
+            "Where I went wrong",
+            "Dove ho sbagliato"
           ]
         ]
       },
       {
-        "title": "Assolo di Brian May — La Voce della Red Special",
+        "title": "Ritornello 1 — Diviso in Due",
         "lines": [
           [
-            "[16 battute strumentali in Sol Maggiore]",
-            "La chitarra traduce in melodia il conflitto del testo: dolce sulle prime frasi, straziante sul bending di ½ tono B→C (tasto 19→20), poi urlata fino al 22º tasto prima del ritornello finale"
+            "Too much love will kill you if you can't make up your mind",
+            "Troppo amore ti ucciderà se non riesci a deciderti"
+          ],
+          [
+            "Torn between the lover and the love you leave behind",
+            "Lacerato tra chi ami ora e l'amore che ti lasci alle spalle"
+          ],
+          [
+            "You're headed for disaster, 'cause you never read the signs",
+            "Stai andando verso il disastro, perché non hai mai letto i segnali"
+          ],
+          [
+            "Too much love will kill you every time",
+            "Troppo amore ti ucciderà ogni volta"
           ]
         ]
       },
       {
-        "title": "Finale & Coda — La Resa in Cmadd9",
+        "title": "Strofa 3 & Strofa 4 — L’Ombra & La Scelta Impossibile",
         "lines": [
           [
-            "Too much love will kill you... in the end",
-            "Troppo amore ti ucciderà... alla fine (passaggio C → Cmadd9 → G: prestito modale Eolio di struggente addio)"
+            "I'm just the shadow of the man I used to be",
+            "Sono solo l'ombra dell'uomo che ero un tempo"
+          ],
+          [
+            "And it seems like there's no way out of this for me",
+            "E sembra non esserci via d'uscita da tutto questo per me"
+          ],
+          [
+            "I used to bring you sunshine",
+            "Un tempo ti portavo il sole"
+          ],
+          [
+            "Now all I ever do is bring you down",
+            "Ora tutto ciò che faccio è buttarti giù"
+          ],
+          [
+            "Ooh, how would it be if you were standing in my shoes?",
+            "Ooh, come sarebbe se fossi al posto mio?"
+          ],
+          [
+            "Can't you see that it's impossible to choose?",
+            "Non vedi che è impossibile scegliere?"
+          ],
+          [
+            "No, there's no making sense of it",
+            "No, non c'è alcun senso in tutto questo"
+          ],
+          [
+            "Every way I go I'm bound to lose",
+            "Qualunque strada prenda sono destinato a perdere"
+          ],
+          [
+            "Oh, yes!",
+            "Oh, sì!"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornello 2 — Il Peso che Consuma",
+        "lines": [
+          [
+            "Too much love will kill you, just as sure as none at all",
+            "Troppo amore ti ucciderà, tanto sicuramente quanto non averne affatto"
+          ],
+          [
+            "It'll drain the power that's in you, make you plead and scream and crawl",
+            "Prosciugherà la forza che hai dentro, ti farà supplicare, urlare e strisciare"
+          ],
+          [
+            "And the pain will make you crazy, you're the victim of your crime",
+            "E il dolore ti farà impazzire, sei la vittima del tuo stesso crimine"
+          ],
+          [
+            "Too much love will kill you every time",
+            "Troppo amore ti ucciderà ogni volta"
+          ]
+        ]
+      },
+      {
+        "title": "Assolo di Brian May, Ritornello Finale & Coda (Cmadd9)",
+        "lines": [
+          [
+            "[Assolo di Brian May — 16 battute in Sol Maggiore]",
+            "[La Red Special canta il conflitto del testo fino al climax sul 22º tasto]"
+          ],
+          [
+            "Yes, too much love will kill you, it'll make your life a lie",
+            "Sì, troppo amore ti ucciderà, trasformerà la tua vita in una bugia"
+          ],
+          [
+            "Yes, too much love will kill you and you won't understand why",
+            "Sì, troppo amore ti ucciderà e non capirai perché"
+          ],
+          [
+            "You'd give your life, you'd sell your soul, but here it comes again",
+            "Daresti la vita, venderesti l'anima, ma eccolo che ritorna ancora"
+          ],
+          [
+            "Too much love will kill you",
+            "Troppo amore ti ucciderà"
+          ],
+          [
+            "In the end / In the end",
+            "Alla fine / Alla fine"
           ]
         ]
       }
