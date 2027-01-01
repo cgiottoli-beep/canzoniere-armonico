@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.74</title>
+  <title>Canzoniere Armonico a Gradi · v1.75</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.74
+            v1.75
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,10 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.74';
+    const APP_VERSION = 'v1.75';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      { ver: 'v1.75', date: '1 Gen 2027', note: 'GRANDE ESPANSIONE "Voicing & Manico" (+5 capolavori leggendari, ora 34 brani totali!): aggiunte "Under the Bridge" (RHCP · triadi CAGED & double-stops stile Hendrix in E → mod:IV in A), "Tears in Heaven" (Eric Clapton · rivolti e bassi congiunti E/G#–A/E–D/F# in A → Bridge mod:bIII in C), "Stairway to Heaven" (Led Zeppelin · Line Cliché di 5 semitoni sulla 4ª corda ai tasti 5–8 in Am), "Every Breath You Take" (The Police · voicing add9 larghi di Andy Summers in Ab / G+Capo 1) e "Nothing Else Matters" (Metallica · pedale corde aperte dal 1º al 12º tasto in 6/8 Em)! Tutte e 5 complete di TAB fingerstyle a 6 corde, TAB di basso 4 corde, scheda Storia & Gusto (34/34), link YouTube ufficiale nel Mini-Player, +13 nuovi voicing in VOICING_DB e 2 nuove schede nel Quaderno di Teoria (#28 Voicing add9 Larghi & #29 Triadi CAGED Hendrix/Frusciante)!' },
       { ver: 'v1.74', date: '1 Gen 2027', note: 'Rimossa "Free Fallin\'" (Tom Petty) dal Canzoniere (inclusa pulizia automatica dal salvataggio locale del browser, tab di basso, scheda Storia & Gusto e collegamenti Teoria). Ora il Canzoniere conta 29 brani (27/29 con testo integrale completo!).' },
       { ver: 'v1.73', date: '1 Gen 2027', note: 'Testo integrale completo verso per verso con gradi I–vi–IV–V allineati sulle 3 zone di Progressions Vol. 1 (aperta → metà manico → registro acuto) su "Stand by Me" di Ben E. King (Strofe 1–2, Ritornelli 1–3, Solo d\'archi e Coda completa "Whenever you\'re in trouble..."), ora marcata come "✓ Testo completo" (verde), arricchita con il tab "Traduzione & Significato" (27 brani completi!) e collegata all\'audio ufficiale Ben E. King (1961) nel Mini-Player YouTube!' },
       { ver: 'v1.72', date: '1 Gen 2027', note: 'Nuova scheda "🎸 Arrangiamento Fingerstyle & TAB (6 corde)" stile Brian May live in D (Wembley \'86 / Rock in Rio) su "Love of My Life" dei Queen: TAB completa per Intro d\'arpa con lancio E7, Strofa modulata in A con perno a 1 dito A→A7→D, Ritornello con basso cantabile G→D/F#→Bm→Em7→A7→D, Bridge con F#7 e discesa di basso F#m→F#m/E→B7/D#→Em, e Outro con prestito modale Gm→D + variante pedale senza barrè Gm/D→D! Collegato anche il video ufficiale live acustico dei Queen al Mini-Player YouTube ("▶ Ascolta originale")!' },
@@ -1978,6 +1979,56 @@
       'Gsus4': [
         { label: 'Base aperta (zero barrè!)', zone: 'open', frets: [3,-1,0,0,1,3], formula: '1 - 5 - 1 - 4 - 1', tip: 'Appoggi l\'indice al 1º tasto della 2ª corda (C) su G: sospensione perfetta verso C in Am!' },
         { label: 'Metà Manico (barrè 3º tasto)', zone: 'mid', frets: [3,5,5,5,3,3], formula: '1 - 5 - 1 - 4 - 5 - 1', tip: 'Forma mobile di Esus4 al 3º tasto, potente in strumming pop-rock.' }
+      ],
+      'Abadd9': [
+        { label: 'Andy Summers (tasti 4–8 · Police!)', zone: 'mid', frets: [4,6,8,5,-1,-1], formula: '1 - 5 - 9 - 3', tip: 'Il celebre voicing largo di Every Breath You Take: indice E:4, medio G:5, anulare A:6, mignolo D:8 (con palm-mute leggero)!' },
+        { label: 'Compatta 4 corde (tasti 4–6)', zone: 'open', frets: [-1,-1,6,5,4,6], formula: '1 - 3 - 5 - 9', tip: 'Alternativa comodissima senza estensione larga, perfetta anche su acustica!' }
+      ],
+      'Fmadd9': [
+        { label: 'Andy Summers (tasti 1–5 · Police!)', zone: 'mid', frets: [1,3,5,1,-1,-1], formula: '1 - 5 - 9 - b3', tip: 'Stessa architettura larga del vi grado in Ab: indice barrè su E:1–G:1, medio A:3, mignolo D:5!' },
+        { label: 'Compatta 4 corde (tasti 1–3)', zone: 'open', frets: [-1,-1,3,1,1,3], formula: '1 - b3 - 5 - 9', tip: 'Mini-barrè indice al 1º tasto + anulare/mignolo al 3º: zero fatica.' }
+      ],
+      'Dbadd9': [
+        { label: 'Andy Summers (tasti 4–8 · Police!)', zone: 'mid', frets: [-1,4,6,8,6,-1], formula: '1 - 5 - 9 - 3', tip: 'Voicing largo sulla 5ª corda (IVadd9 in Ab): indice A:4, medio D:6, mignolo G:8, anulare B:6!' },
+        { label: 'Compatta (tasti 1–4)', zone: 'open', frets: [-1,4,3,1,4,-1], formula: '1 - 3 - 5 - 9', tip: 'Forma C traslata al 4º tasto con la 9ª Eb sulla 2ª corda.' }
+      ],
+      'Ebadd9': [
+        { label: 'Andy Summers (tasti 6–10 · Police!)', zone: 'mid', frets: [-1,6,8,10,8,-1], formula: '1 - 5 - 9 - 3', tip: 'Identica forma di Dbadd9 spostata 2 tasti sopra (Vadd9 in Ab)!' },
+        { label: 'Compatta (tasti 3–6)', zone: 'open', frets: [-1,6,5,3,6,-1], formula: '1 - 3 - 5 - 9', tip: 'Comoda e brillante su 4 corde centrali.' }
+      ],
+      'Gadd9': [
+        { label: 'Andy Summers (tasti 3–7 · Police in G!)', zone: 'mid', frets: [3,5,7,4,-1,-1], formula: '1 - 5 - 9 - 3', tip: 'Every Breath You Take in G (1 semitono sotto, o con Capo 1 = disco!): E:3, A:5, D:7, G:4!' },
+        { label: 'Aperta acustica (zero barrè)', zone: 'open', frets: [3,2,0,2,0,3], formula: '1 - 3 - 5 - 9 - 3 - 1', tip: 'Aggiungi il 2º tasto sulla 3ª corda (La = 9ª) al normale G aperto!' }
+      ],
+      'Emadd9': [
+        { label: 'Andy Summers aperta (0-2-4-0-0-0!)', zone: 'open', frets: [0,2,4,0,0,0], formula: '1 - 5 - 9 - b3 - 5 - 1', tip: 'Zero barrè! Solo 2 dita (A:2 e D:4 = F# = 9ª) con tutte le altre corde a vuoto: suono enorme e ipnotico!' },
+        { label: 'Metà Manico (tasti 7–11)', zone: 'mid', frets: [-1,7,9,11,8,-1], formula: '1 - 5 - 9 - b3', tip: 'Forma mobile Andy Summers al 7º tasto per arpeggi puliti su elettrica.' }
+      ],
+      'Dadd9': [
+        { label: 'Progressions aperta (x-0-4-2-3-0)', zone: 'open', frets: [-1,0,4,2,3,0], formula: '5 - 3 - 5 - 1 - 9', tip: 'Corde 5ª e 1ª a vuoto: cristallina in A e G senza alcun barrè!' },
+        { label: 'Andy Summers (tasti 5–9 · Police in G!)', zone: 'mid', frets: [-1,5,7,9,7,-1], formula: '1 - 5 - 9 - 3', tip: 'Vadd9 in G stile Andy Summers: sposti la forma di Cadd9 due tasti avanti!' }
+      ],
+      'E/G#': [
+        { label: 'Clapton fingerstyle (4-x-2-4-5-x)', zone: 'open', frets: [4,-1,2,4,5,-1], formula: '3 - 1 - 5 - 1', tip: 'Il celebre passaggio di basso di Tears in Heaven (A → E/G# → F#m): basso G# (E:4) pulitissimo!' },
+        { label: 'Aperta 1ª pos. (4-2-2-1-0-0)', zone: 'open', frets: [4,2,2,1,0,0], formula: '3 - 5 - 1 - 3 - 5 - 1', tip: 'Mignolo su E:4 sopra il normale E maggiore per strumming o arpeggio pieno.' }
+      ],
+      'E7sus4': [
+        { label: 'Base aperta Clapton (0-2-0-2-0-0)', zone: 'open', frets: [0,2,0,2,0,0], formula: '1 - 5 - b7 - 4 - 5 - 1', tip: 'Solo 2 dita! La 4ª A (G:2) risolve con un dito solo su G# (G:1) di E7!' },
+        { label: 'Piena (0-0-2-2-3-0)', zone: 'open', frets: [0,0,2,2,3,0], formula: '1 - 4 - 1 - 4 - b7 - 1', tip: 'Variante calda con la 7ª D sulla 2ª corda.' }
+      ],
+      'B7/D#': [
+        { label: 'Compatta 4 corde (x-x-1-2-0-2)', zone: 'open', frets: [-1,-1,1,2,0,2], formula: '3 - b7 - 1 - 5', tip: '3 sole dita comodissime (Brian May & Eric Clapton): il basso D# (D:1) spinge di un semitono su E (Em)!' }
+      ],
+      'F#7/A#': [
+        { label: 'Clapton/jazz 4 corde (6-x-4-6-5-x)', zone: 'mid', frets: [6,-1,4,6,5,-1], formula: '3 - 1 - 5 - b7', tip: '1º rivolto raffinato di F#7: il basso A# (E:6) risolve un semitono su B (Bm)!' },
+        { label: 'Compatta 1ª pos. (x-1-2-3-2-2)', zone: 'open', frets: [-1,1,2,3,2,2], formula: '3 - b7 - 3 - 5 - 1', tip: 'Basso A# sulla 5ª corda al 1º tasto: passaggio cromatico immediato verso Bm (A:2).' }
+      ],
+      'Emaj7': [
+        { label: 'Aperta 1ª pos. (0-2-1-1-0-0)', zone: 'open', frets: [0,2,1,1,0,0], formula: '1 - 5 - 7 - 3 - 5 - 1', tip: 'Sognante e calda: D:1 (D#) crea la 7ª maggiore cristallina.' },
+        { label: 'Frusciante Metà Manico (x-7-9-8-9-7)', zone: 'mid', frets: [-1,7,9,8,9,7], formula: '1 - 5 - 7 - 3 - 5', tip: 'Il celebre colore finale della Strofa di Under the Bridge (forma A al 7º tasto)!' }
+      ],
+      'B/D#': [
+        { label: 'Compatta 4 corde (x-6-4-4-4-x)', zone: 'mid', frets: [-1,6,4,4,4,-1], formula: '3 - 5 - 1 - 3', tip: '1º rivolto pulitissimo: il basso D# (A:6) scivola di 1 tasto su E (A:7)!' }
       ]
     };
 
@@ -6667,6 +6718,830 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
             '<strong>Percorso di studio rapido in 3 step:</strong> (1) pratica lo scivolamento del barrè <code>sus2</code> <code>x-3-5-5-3-3 → x-5-7-7-5-5 → 0-7-9-9-7-7</code> (usando il lato osseo dell\'indice perché 2ª e 1ª corda suonino cristalline!); (2) allena la discesa dal 7º tasto al Ritornello aperto con <code>D/F#</code> col pollice; (3) aggiungi il medio su <code>B:8</code> su <code>Em</code> e l\'assolo acustico!'
           ]
         }
+      },
+      {
+        id: 'under-the-bridge-rhcp',
+        category: 'progressions',
+        addedOrder: 30,
+        lyricsComplete: false,
+        title: 'Under the Bridge',
+        artist: 'Red Hot Chili Peppers (1991) · Triadi CAGED & Stile Hendrix (Key of E)',
+        youtubeUrl: 'https://youtu.be/GLvohMXgcBo',
+        originalKey: 'E',
+        easyKey: 'E',
+        meter: '4/4',
+        bpm: 84,
+        concepts: ['Triadi CAGED + Double-Stops stile Hendrix/Frusciante (tasti 2–12)', 'Intro cromatica D ↔ F# (bVII ↔ II) → ingresso in E', 'Strofa I – V – vi – iii – IV + colore Emaj7', 'Ritornello ii – I – V – ii (F#m7 – E – B – F#m7)', 'Coda modulata in A (mod:IV) con Prestito Modale I – bIII – bVII – bVI!'],
+        meta: {
+          keyDesc: 'E maggiore (Intro in D/F# = bVII/II · Strofe e Ritornelli in E · Outro modulata alla Sottodominante mod:IV in A maggiore con prestiti A – C – G – F)!',
+          meterDesc: '4/4 rock-ballad funk/soul (~84 BPM, arpeggio libero nell\'Intro → groove morbido con abbellimenti Hendrix nelle Strofe → chiusura corale in crescendo)',
+          structure: 'Intro (D ↔ F# · forma C/E) – Strofa 1 (E–B–C#m–G#m–A) – Strofa 2 – Ritornello 1 (F#m7–E–B–F#m7) – Strofa 3 – Ritornello 2 – Outro Corale (mod:IV in A: A–C–G–F / Amaj7–C–G–Fmaj7)',
+          conceptsText: 'Il manuale chitarristico definitivo dello stile Jimi Hendrix / John Frusciante: forme CAGED ridotte sulle corde interne (forma C di D al 2º–5º tasto, forma E col pollice al basso su B/G#m/A, forma A su E al 7º tasto e C#m al 4º) arricchite da hammer-on/pull-off su 3ª e 4ª corda, colore Emaj7 in chiusura di strofa e modulazione finale in A (mod:IV) con triadi prese in prestito dalla parallela minore (C, G, F)!'
+        },
+        readingTip: 'Attiva <strong>Doppia riga modulazioni</strong> per goderti il viaggio completo sul manico: l\'Intro usa la <strong>forma C di <code>D</code> (tasti 2–5)</strong> e <code>F#</code> al 2º tasto; poi la Strofa si sposta a <strong>Metà Manico (tasti 4–9, <code>zone:mid</code>)</strong> con gli abbellimenti double-stop di Frusciante su <code>E – B – C#m – G#m – A</code>; infine l\'Outro modula in <strong><code>mod:IV</code> (A maggiore)</strong> alternando triadi maggiori prese in prestito dal minore (<code>A – C – G – F</code>)!',
+        summaryGrid: [
+          {
+            title: 'Intro — Arpeggio CAGED in D ↔ F# (bVII ↔ II)',
+            badge: 'Forma C di D (tasti 2–5) ↔ Forma E di F# (tasto 2)',
+            variant: 'modal',
+            cue: 'Intro chitarra sola prima della voce',
+            grid: `Gradi (E):| bVII (D · forma C)      | II (F# · forma E)       | ×4 → ingresso in E!
+Tab:      x-5-4-2-3-x (+ pull-off!)  2-4-4-3-2-x (+ h-on!)`
+          },
+          {
+            title: 'Strofe 1, 2 & 3 — Metà Manico CAGED & Double-Stops (Zona 2 · tasti 4–9)',
+            badge: 'I – V – vi – iii – IV  |  Chiusura I → Imaj7!',
+            variant: 'home',
+            cue: '"Sometimes I feel like I don\'t have a partner..."',
+            grid: `Gradi:  | I    V    | vi   iii  | IV        | (×2) → | I    V    | vi   IV   | I  Imaj7 |
+In E:   | E    B    | C#m  G#m  | A         |        | E    B    | C#m  A    | E  Emaj7 |
+Pos. E: tasto 7 (A)  tasto 7 (E) tasto 4 (Am) tasto 4 (Em) tasto 5 (E · pollice!)`
+          },
+          {
+            title: 'Ritornello & Outro Corale (mod:IV in A — Prestito Modale I – bIII – bVII – bVI!)',
+            badge: 'Rit.: ii – I – V – ii  ·  Outro mod:IV (A): I – bIII – bVII – bVI',
+            variant: 'mod',
+            cue: '"I don\'t ever wanna feel..." → "Under the bridge downtown..."',
+            grid: `Rit.(E): | ii7 (F#m7) | I (E)     | V (B)     | ii7 (F#m7) | (×2)
+Outro A: | I (A)      | bIII (C!) | bVII (G!) | bVI (F!)   | (in casa E: IV – bVI – bIII – bII!)`
+          }
+        ],
+        transpositionTable: {
+          keys: [
+            { root: 'E', label: 'In E (Orig. · 1991)' },
+            { root: 'D', label: 'In D (1 tono sotto)' },
+            { root: 'G', label: 'In G (Più acuta)' },
+            { root: 'C', label: 'In C (Voce grave)' }
+          ],
+          rows: [
+            { degree: 'bVII ↔ II',          role: 'Intro CAGED arpeggiata',          chords: ['D ↔ F#', 'C ↔ E', 'F ↔ A', 'Bb ↔ D'] },
+            { degree: 'I–V–vi–iii–IV',      role: 'Strofa Hendrix/Frusciante',       chords: ['E – B – C#m – G#m – A', 'D – A – Bm – F#m – G', 'G – D – Em – Bm – C', 'C – G – Am – Em – F'] },
+            { degree: 'I → Imaj7',          role: 'Sospensione fine Strofa',         chords: ['E → Emaj7', 'D → Dmaj7', 'G → Gmaj7', 'C → Cmaj7'] },
+            { degree: 'ii7 – I – V – ii7',  role: 'Ritornello',                      chords: ['F#m7 – E – B – F#m7', 'Em7 – D – A – Em7', 'Am7 – G – D – Am7', 'Dm7 – C – G – Dm7'] },
+            { degree: 'mod:IV (I–bIII–bVII–bVI)', role: 'Outro corale + prestiti',  chords: ['A – C – G – F', 'G – Bb – F – Eb', 'C – Eb – Bb – Ab', 'F – Ab – Eb – Db'] }
+          ]
+        },
+        transpositionTip: 'Suonala in <strong>E originale</strong> (o metti il <strong>Capo al 2º tasto in D</strong> se preferisci evitare i tasti alti): in <strong>E</strong> le forme CAGED di Frusciante cadono perfettamente tra il <strong>4º e il 9º tasto</strong> con il pollice sinistro sopra il manico per i bassi di <code>B (E:7)</code>, <code>G#m (E:4)</code> e <code>A (E:5)</code>!',
+        body: `## Intro — Arpeggio CAGED in D ↔ F# (forma C + forma E) | mod:I | zone:open
+[bVII]   [II]   [bVII]   [II]
+[bVII]   [II]   [bVII]   [II]
+
+## Strofa 1 — Triadi CAGED & Double-Stops (Metà Manico · tasti 4–9) | mod:I | zone:mid
+[I](Spunto: "Sometimes I feel...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "Sometimes I feel...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "It's hard to believe...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "Lonely as I am...") [V]   [vi]   [IV]   [I]   [Imaj7]
+
+## Strofa 2 — Groove & Abbellimenti Hendrix | mod:I | zone:mid
+[I](Spunto: "I drive on her streets...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "She sees my good deeds...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "I never worry...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "Give it away now...") [V]   [vi]   [IV]   [I]   [I7]
+
+## Ritornello 1 — Apertura drammatica (ii7 – I – V – ii7) | mod:I | zone:open
+[ii](Spunto: "I don't ever wanna feel...") [I]   [V]   [ii]
+[ii](Spunto: "Take me to the place I love...") [I]   [V]   [ii]
+[I]   [V]   [vi]   [iii]   [IV]
+
+## Strofa 3 & Ritornello 2 | mod:I | zone:mid
+[I](Spunto: "It's hard to believe...") [V]   [vi]   [iii]   [IV]
+[I](Spunto: "At least I have her love...") [V]   [vi]   [IV]   [I]   [I7]
+[ii](Spunto: "I don't ever wanna feel...") [I]   [V]   [ii]
+[ii](Spunto: "Take me to the place I love...") [I]   [V]   [ii]
+
+## Outro Corale — Modulazione alla Sottodominante (mod:IV = A!) + Prestito Modale | mod:IV | zone:high
+[I](Spunto: "Under the bridge downtown...") [bIII]   [bVII]   [bVI]
+[I](Spunto: "...is where I drew some blood...") [bIII]   [bVII]   [bVI]
+[I](Spunto: "I could not get enough...") [bIII]   [bVII]   [bVI]
+[I](Coda strumentale: Amaj7 → C → G → Fmaj7) [bIII]   [bVII]   [bVImaj7]   [I]`,
+        notes: [
+          {
+            title: 'Analisi Armonica: 3 mondi tonali in un solo brano (D/F# → E → A)',
+            items: [
+              '<strong>1) L\'Intro "enigma" (<code>D ↔ F#</code>):</strong> oscilla tra due accordi maggiori a distanza di 3ª maggiore (rapporto cromatico mediantico!) che non appartengono insieme a nessuna scala standard — creando un\'attesa malinconica finché non si schiude improvvisamente <strong><code>E maggiore</code></strong>!',
+              '<strong>2) La Strofa (<code>I – V – vi – iii – IV</code>) & il lampo <code>Emaj7</code>:</strong> è la stessa impalcatura classica del Canone di Pachelbel, ma Frusciante la fa suonare soul/funk spezzandola in triadi mobili con hammer-on sulla 9ª e sulla 4ª, chiudendo la frase con <code>E → Emaj7 (x-7-9-8-9-7)</code> e lanciando il ritornello con <code>E7</code>!',
+              '<strong>3) Il colpo di scena dell\'Outro (<code>mod:IV</code> in A con <code>A – C – G – F</code>):</strong> la canzone cambia tonalità salendo di una 4ª (da <code>E</code> ad <code>A</code>), ma usa tre accordi maggiori presi in prestito da <strong>A minore (<code>bIII = C</code>, <code>bVII = G</code>, <code>bVI = F</code>)</strong> — un contrasto epico tra la luce di <code>A</code> e il peso malinconico del coro gospel finale!'
+            ]
+          },
+          {
+            title: 'Voicing CAGED & Tecnica del Pollice Stile Jimi Hendrix / John Frusciante',
+            items: [
+              '<strong>Forma C mobile nell\'Intro:</strong> su <code>D (x-5-4-2-3-x)</code> metti mignolo su <code>A:5</code>, anulare su <code>D:4</code>, indice su <code>G:2</code> e medio su <code>B:3</code> — è letteralmente un accordo di <code>C</code> spostato avanti di 2 tasti!',
+              '<strong>Pollice sinistro sui bassi nella Strofa:</strong> invece dei barrè rigidi, aggancia <code>B (7-x-9-8-7-x)</code>, <code>G#m (4-x-6-4-4-x)</code> e <code>A (5-x-7-6-5-x)</code> col <strong>pollice sulla 6ª corda</strong>: in questo modo mignolo e anulare restano completamente liberi per gli abbellimenti melodici sulle corde centrali!',
+              '<strong>Scale per fraseggiare:</strong> <strong>E maggiore pentatonica / C# minore pentatonica</strong> al 9º tasto sulle Strofe; sull\'Outro in A passa alla <strong>A minore pentatonica / A Dorica</strong> al 5º tasto (che si sposa a meraviglia su <code>A – C – G – F</code>)!'
+            ]
+          }
+        ],
+        fingerstyleGuide: {
+          badge: 'Tecnica Hendrix/Frusciante · Forma C (Intro) + Double-Stops CAGED (tasti 4–9) + Outro in A',
+          intro: 'Una delle migliori palestre mai scritte per liberare la mano sinistra dal barrè scolastico: impari a suonare <strong>triadi compatte con abbellimenti (hammer-on/pull-off) su tutte le posizioni CAGED</strong> — sia su elettrica pulita (stile Stratocaster) che su acustica!',
+          sections: [
+            {
+              title: '1) Intro Arpeggiato — Forma C di D (tasti 2–5) ↔ Forma E di F# (tasto 2)',
+              badge: 'D (x-5-4-2-3-x) ↔ F# (2-4-4-3-2-x) · Arpeggio + legato',
+              tab: `   D (Forma C mobile ai tasti 2–5!)               F# (Forma E al 2º tasto!)
+e|----------------------------------------------|----------------------------------------------|
+B|---------3------------------------------------|---------2------------------------------------|
+G|-----2-------2-------2h4p2--------------------|-----3-------3--------------------------------|
+D|---4---4---4-------4-------4---2--------------|---4---4---4-------4---2----------------------|
+A|-5---------------5---------------4h5p4p2------|-4---------------4-------4---2----------------|
+E|------------------------------------------2---|-2--------------------------------------------|`,
+              tip: 'Tieni fermo il castello della <strong>forma C di <code>D</code></strong> (<code>A:5, D:4, G:2, B:3</code>): è una delle 5 forme fondamentali del sistema CAGED e ti sblocca all\'istante dozzine di intro rock e pop!'
+            },
+            {
+              title: '2) Strofa — Triadi CAGED & Abbellimenti Stile Hendrix (tasti 4–9)',
+              badge: 'E (tasto 7) → B (tasto 7) → C#m (tasto 4) → G#m (tasto 4) → A (tasto 5)',
+              tab: `   E (Forma A, tasto 7!)   B (Pollice E:7!)      C#m (tasto 4!)        G#m (tasto 4)   A (Pollice E:5!)
+e|-----------------------|---------------------|---------------------|---------------|---------------------|
+B|-----9---9h10p9--------|-----7---7-----------|-----5---5h7p5-------|-----4---------|-----5---5h7p5-------|
+G|-----9---9-------------|-----8---8h9p8-------|-----6---6-----------|-----4---------|-----6---6-----------|
+D|-----9---9h11p9--------|-----9---9-----------|-----6---6-----------|-----6---------|-----7---7-----------|
+A|-7---------------------|---------------------|-4-------------------|---------------|---------------------|
+E|-----------------------|-7-------------------|---------------------|-4-------------|-5-------------------|`,
+              tip: 'Osserva il segreto di Hendrix e Frusciante: <strong>su ogni triade aggiungi la 4ª o la 9ª con un breve hammer-on/pull-off</strong> (es. su <code>E</code> al 7º tasto <code>B:9h10p9</code> + <code>D:9h11p9</code>; su <code>A</code> al 5º tasto <code>B:5h7p5</code>)! Suona vivo come due chitarre insieme!'
+            },
+            {
+              title: '3) Finale Strofa (Emaj7) & Outro Modulato in A (A – C – G – F)',
+              badge: 'Emaj7 (x-7-9-8-9-7)  ·  Outro mod:IV: A – C – G – F',
+              tab: `   E → Emaj7 (chiusura Strofa!)        OUTRO IN A (mod:IV): A      C (bIII!)   G (bVII!)   Fmaj7 (bVI!)
+e|-----7-----------7-----------------|----------------------5-----|-----8-----|-----3-----|-----0-------|
+B|-----9-----------9-----------------|----------------------5-----|-----8-----|-----3-----|-----1-------|
+G|-----9-----------8-----------------|----------------------6-----|-----9-----|-----4-----|-----2-------|
+D|-----9-----------9-----------------|----------------------7-----|----10-----|-----5-----|-----3-------|
+A|-7-----------7---------------------|----------------------7-----|----10-----|-----5-----|-------------|
+E|-----------------------------------|----------------------5-----|-----8-----|-----3-----|-----1-------|`,
+              tip: 'Sulla coda strumentale finale rallenta l\'arpeggio su <strong><code>Amaj7 (x-0-2-1-2-0) → C (x-3-2-0-1-0) → G (3-2-0-0-0-3) → Fmaj7 (1-x-3-2-1-0)</code></strong> lasciando cantare tutte le corde aperte!'
+            }
+          ],
+          tips: [
+            '<strong>Mano destra rilassata:</strong> alterna plettro morbido e pizzicato ibrido (plettro + medio/anulare) per far risaltare le corde centrali nei double-stops senza colpire le corde esterne.',
+            '<strong>Studio CAGED:</strong> una volta imparata la Strofa in <code>E</code>, prova a trasportare gli stessi abbellimenti 2 tasti indietro (in <code>D</code>): ti accorgerai di aver imparato un vocabolario universale valido in tutte le 12 tonalità!'
+          ]
+        }
+      },
+      {
+        id: 'tears-in-heaven-clapton',
+        category: 'progressions',
+        addedOrder: 31,
+        lyricsComplete: false,
+        title: 'Tears in Heaven',
+        artist: 'Eric Clapton (1992) · Rivolti, Bassi Congiunti & Fingerstyle (Key of A)',
+        youtubeUrl: 'https://youtu.be/JxPj3GAYYZ0',
+        originalKey: 'A',
+        easyKey: 'A',
+        meter: '4/4',
+        bpm: 80,
+        concepts: ['Basso discendente per gradi congiunti (I → V/3 → vi → I/5 → IV/3 → V7sus4)', 'Rivolti essenziali in fingerstyle (E/G#, A/E, D/F#, G/B)', 'Pre-Ritornello con catena di Dominanti Secondarie (III7 → VI7 → ii)', 'Bridge modulato in bIII (mod:bIII: A → C maggiore!) con ritorno V7', 'Chitarra classica/acustica fingerstyle (Unplugged 1992)'],
+        meta: {
+          keyDesc: 'A maggiore (La maggiore · Strofe e Ritornelli in A con bassi congiunti E/G#, A/E, D/F# · Bridge modulato alla mediante cromatica mod:bIII in C maggiore con rientro su E7)!',
+          meterDesc: '4/4 ballata acustica fingerstyle lenta e intima (~80 BPM, tocco morbido pollice + dita stile chitarra classica/acustica)',
+          structure: 'Intro (A–E/G#–F#m–A/E–D/F#–E7sus4–A) – Strofa 1 – Pre-Rit. 1 – Strofa 2 – Pre-Rit. 2 – Bridge (mod:bIII in C → E7) – Assolo acustico – Strofa 3 – Pre-Rit. 3 – Outro',
+          conceptsText: 'Uno dei più grandi capolavori di voice leading acustico del pop-rock: l\'intera Strofa poggia su una linea di basso cantabile (A → G# → F# → E → F# → E → A) ottenuta con rivolti compatti lungo il manico; il Pre-Ritornello accende la tensione con due dominanti secondarie (C#7 e F#7 → Bm → E7sus4); il Bridge apre un cielo completamente nuovo modulando una 3ª minore sopra (mod:bIII: C – G/B – Am – D/F# – G) prima di rientrare dolcemente su E7 → A!'
+        },
+        readingTip: 'Attiva <strong>Doppia riga modulazioni</strong> e segui il pollice della mano destra: nelle Strofe i rivolti <strong><code>E/G# (V/3)</code></strong>, <strong><code>A/E (I/5)</code></strong> e <strong><code>D/F# (IV/3)</code></strong> collegano gli accordi tasto per tasto (<code>A → G# → F# → E → F# → E</code>); poi sul Bridge (<em>"Time can bring you down..."</em>) la canzone si apre di colpo in <strong><code>mod:bIII</code> (C maggiore)</strong> con un\'altra discesa di basso magistrale (<code>C → G/B → Am → D/F# → G</code>)!',
+        summaryGrid: [
+          {
+            title: 'Intro & Strofe — Basso Congiunto con Rivolti (Zona 1 · Tasti 0–5)',
+            badge: 'I – V/3 – vi – I/5 – IV/3 – V7sus4 – V – I',
+            variant: 'home',
+            cue: '"Would you know my name, if I saw you in heaven?"',
+            grid: `Gradi:  | I    V/3  | vi   I/5  | IV/3      | V7sus4 V  | I         |
+In A:   | A    E/G# | F#m  A/E  | D/F#      | E7sus4 E  | A         |
+Basso:  A (A:0) → G# (E:4) → F# (E:2) → E (E:0) → F# (E:2) → E (E:0) → A!`
+          },
+          {
+            title: 'Pre-Ritornello ("I must be strong...") — Catena Cromatica & Dominanti Secondarie',
+            badge: 'vi – III7 – v – VI7 – ii – V7sus4 – V7 – I',
+            variant: 'modal',
+            cue: '"I must be strong, and carry on, \'cause I know I don\'t belong..."',
+            grid: `Gradi:  | vi        | III7      | v         | VI7       | ii        | V7sus4 V7 | I         |
+In A:   | F#m       | C#7       | Em        | F#7       | Bm        | E7sus4 E7 | A         |`
+          },
+          {
+            title: 'Bridge — Modulazione Cromatica in bIII (mod:bIII = C maggiore!) + Rientro V7',
+            badge: 'mod:bIII (C): I – V/3 – vi – II/3 – V  →  home:V7 (E7) → home:I (A)',
+            variant: 'mod',
+            cue: '"Time can bring you down, time can bend your knees..."',
+            grid: `In bIII:| I    V/3  | vi   II/3 | V    II/3 | iii  II/3 | V    → home:V7 |
+In casa:| (bIII bVII/3) (i  IV/3) (bVII)    | (v)       | (bVII → V7!)   |
+Accordi:| C    G/B  | Am   D/F# | G    D/F# | Em   D/F# | G    → E7 → A  |`
+          }
+        ],
+        transpositionTable: {
+          keys: [
+            { root: 'A', label: 'In A (Orig. Clapton!)' },
+            { root: 'G', label: 'In G (Tutto aperto)' },
+            { root: 'C', label: 'In C (Piano / Voce alta)' },
+            { root: 'D', label: 'In D (12 corde / Acuta)' }
+          ],
+          rows: [
+            { degree: 'I – V/3 – vi – I/5',  role: 'Discesa di basso Strofa',     chords: ['A – E/G# – F#m – A/E', 'G – D/F# – Em – G/D', 'C – G/B – Am – C/G', 'D – A/C# – Bm – D/A'] },
+            { degree: 'IV/3 – V7sus4 – V',   role: 'Cadenza sospesa Strofa',      chords: ['D/F# – E7sus4 – E', 'C/E – D7sus4 – D', 'F/A – G7sus4 – G', 'G/B – A7sus4 – A'] },
+            { degree: 'vi – III7 – v – VI7', role: 'Pre-Ritornello drammatico',   chords: ['F#m – C#7 – Em – F#7', 'Em – B7 – Dm – E7', 'Am – E7 – Gm – A7', 'Bm – F#7 – Am – B7'] },
+            { degree: 'mod:bIII (I–V/3–vi–II/3–V)', role: 'Bridge modulato in bIII', chords: ['C – G/B – Am – D/F# – G', 'Bb – F/A – Gm – C/E – F', 'Eb – Bb/D – Cm – F/A – Bb', 'F – C/E – Dm – G/B – C'] }
+          ]
+        },
+        transpositionTip: 'In <strong>A originale</strong> le dita di Eric Clapton sfruttano in modo geniale le corde a vuoto <code>A</code> ed <code>E</code> e i rivolti compatti <code>E/G# (4-x-2-4-5-x)</code> e <code>D/F# (2-x-0-2-3-2)</code>: zero barrè faticosi su quasi tutta la canzone! Se vuoi una versione ancora più bassa per la voce, prova <strong>G</strong> (con <code>G → D/F# → Em → G/D → C/E → D7sus4</code>).',
+        body: `## Intro — Riff fingerstyle con bassi congiunti (Zona 1) | mod:I | zone:open
+[I]   [V/3]   [vi]   [I/5]   [IV/3]   [V7sus4]   [V]   [I]
+
+## Strofa 1 — Discesa di basso con rivolti | mod:I | zone:open
+[I](Spunto: "Would you know my name...") [V/3]   [vi]   [I/5]
+[IV/3](Spunto: "...if I saw you in heaven?") [V7sus4]   [V]   [I]
+[I](Spunto: "Would it be the same...") [V/3]   [vi]   [I/5]
+[IV/3](Spunto: "...if I saw you in heaven?") [V7sus4]   [V]   [I]
+
+## Pre-Ritornello 1 — Catena cromatica & Dominanti Secondarie | mod:I | zone:mid
+[vi](Spunto: "I must be strong...") [III7]   [v]   [VI7]
+[ii](Spunto: "...'cause I know I don't belong...") [V7sus4]   [V7]   [I]
+
+## Strofa 2 & Pre-Ritornello 2 | mod:I | zone:open
+[I](Spunto: "Would you hold my hand...") [V/3]   [vi]   [I/5]
+[IV/3](Spunto: "...if I saw you in heaven?") [V7sus4]   [V]   [I]
+[I](Spunto: "Would you help me stand...") [V/3]   [vi]   [I/5]
+[IV/3](Spunto: "...if I saw you in heaven?") [V7sus4]   [V]   [I]
+[vi](Spunto: "I'll find my way...") [III7]   [v]   [VI7]
+[ii](Spunto: "...'cause I know I just can't stay...") [V7sus4]   [V7]   [I]
+
+## Bridge — Modulazione in bIII (C maggiore!) + Rientro V7 | mod:bIII | zone:open
+[I](Spunto: "Time can bring you down...") [V/3]   [vi]   [II/3]   [V]   [II/3]   [iii]   [II/3]   [V]
+[I](Spunto: "Time can break your heart...") [V/3]   [vi]   [II/3]   [V]   [home:V7]
+
+## Assolo Acustico & Strofa Finale + Outro | mod:I | zone:open
+[I]   [V/3]   [vi]   [I/5]   [IV/3]   [V7sus4]   [V]   [I]
+[vi](Spunto: "Beyond the door, there's peace I'm sure...") [III7]   [v]   [VI7]
+[ii](Spunto: "...no more tears in heaven...") [V7sus4]   [V7]   [I]
+[I]   [V/3]   [vi]   [I/5]   [IV/3]   [V7sus4]   [V]   [I]`,
+        notes: [
+          {
+            title: 'Analisi Armonica: perché questa ballata commuove al primo ascolto',
+            items: [
+              '<strong>1) La carezza dei rivolti (<code>A → E/G# → F#m → A/E → D/F#</code>):</strong> nessun salto brusco del basso! Il pollice cammina scalino per scalino sulla scala di La maggiore (<code>A – G# – F# – E</code>) e poi risale con grazia (<code>F# – E – A</code>), trasformando 4 accordi semplicissimi in musica da camera.',
+              '<strong>2) Il nodo emotivo del Pre-Ritornello (<code>F#m → C#7 → Em → F#7 → Bm</code>):</strong> prima <code>C#7 (III7)</code> accende la tensione, poi la discesa improvvisa sul <strong><code>v</code> minore (<code>Em</code>)</strong> — un prestito modale dal Misolidio/minore! — fa da trampolino cromatico a <strong><code>F#7 (VI7 = V7/ii)</code></strong> che risolve su <code>Bm → E7sus4 → E7 → A</code>!',
+              '<strong>3) La schiarita celestiale del Bridge (<code>mod:bIII</code>: A → C maggiore):</strong> modulare una 3ª minore sopra (<code>A → C</code>, la relativa maggiore della parallela minore Am!) apre di colpo lo spazio emotivo, ma Clapton usa subito <code>D/F# (II/3)</code> per condurre su <code>G</code>, per poi scivolare senza attrito sul <code>E7</code> di ritorno a casa!'
+            ]
+          },
+          {
+            title: 'Voicing Base vs Clapton Fingerstyle & Scale CAGED in A',
+            items: [
+              '<strong>Versione Base vs Clapton:</strong> per iniziare suona <code>E/G#</code> come <code>4-2-2-1-0-0</code> e <code>D/F#</code> col pollice su <code>2-x-0-2-3-2</code>; poi passa al vero voicing compatto di Clapton su <code>E/G# (4-x-2-4-5-x)</code> e <code>F#m (2-x-2-2-2-x)</code> — la mano scivola morbidissima come sul nylon del live <em>Unplugged</em>!',
+              '<strong>Risoluzione a 1 dito su <code>E7sus4 → E7</code>:</strong> tieni <code>E7sus4 (0-2-0-2-0-0)</code> e scendi di un solo tasto sulla 3ª corda (<code>G:2 → G:1</code>) per ottenere <code>E7 (0-2-0-1-0-0)</code>!',
+              '<strong>Scale per l\'Assolo:</strong> <strong>A maggiore pentatonica</strong> al 2º/5º tasto (con il fraseggio cantabile di Clapton che tocca la 9ª <code>B</code> e la 3ª maggiore <code>C#</code>), e <strong>C maggiore / G maggiore</strong> sul Bridge.'
+            ]
+          }
+        ],
+        fingerstyleGuide: {
+          badge: 'Versione MTV Unplugged (1992) · Fingerstyle con Pollice Alternato & Rivolti in A (0 Capo)',
+          intro: 'Una delle TAB fingerstyle più gratificanti della storia della chitarra acustica: <strong>tutta in 4 corde interne con il pollice che disegna una linea di basso cantabile</strong> su <code>A → E/G# → F#m → A/E → D/F# → E7sus4 → A</code>!',
+          sections: [
+            {
+              title: '1) Intro & Strofa — Il Celebre Riff Fingerstyle con Bassi Congiunti (in A)',
+              badge: 'A → E/G# (4-x-2-4-5-x) → F#m → A/E → D/F# → E7sus4 → A',
+              tab: `   A (h-on B:2!)      E/G# (basso G#!)   F#m (basso F#!)    A/E (basso E!)
+e|------------------|------------------|------------------|------------------|
+B|-----2-----2------|-----5-----5------|-----2-----2------|-----2-----2------|
+G|-----2-----2------|-----4-----4------|-----2-----2------|-----2-----2------|
+D|------------------|------------------|------------------|------------------|
+A|-0h2---0----------|------------------|------------------|------------------|
+E|------------------|-4-----4----------|-2-----2----------|-0-----0----------|
+
+   D/F# (pollice E:2!)  E7sus4 → E7 (G:2→1!)   A (chiusura riff!)
+e|-----2-----2--------|-----0-----0----------|-----------------------|
+B|-----3-----3--------|-----0-----0----------|-----2-----2-----------|
+G|-----2-----2--------|-----2-----1----------|-----2-----2-----------|
+D|--------------------|----------------------|-----------------------|
+A|--------------------|----------------------|-0-----0h2---0---------|
+E|-2-----2------------|-0-----0--------------|-----------------------|`,
+              tip: 'Su <code>E/G#</code> (2ª battuta) usa l\'anulare su <code>B:5</code>, medio su <code>G:4</code> e indice (o pollice) su <code>E:4</code>: vedrai come la mano ricade da sola su <code>F#m (2-x-x-2-2-x)</code> al 2º tasto!'
+            },
+            {
+              title: '2) Pre-Ritornello ("I must be strong...") & Bridge in C (mod:bIII)',
+              badge: 'F#m → C#7/E# → Em6 → F#7 → Bm → E7sus4  ·  Bridge: C → G/B → Am → D/F# → G',
+              tab: `PRE-RITORNELLO — Discesa cromatica del basso F# → F(E#) → E → F# → B → E!
+   F#m          C#7/E# (E:1!)   Em6 (E:0!)     F#7 (E:2!)     Bm7            E7sus4 → E7
+e|------------|---------------|--------------|--------------|--------------|--------------|
+B|---2---2----|---2---2-------|---2---2------|---2---2------|---3---3------|---0---0------|
+G|---2---2----|---4---4-------|---0---0------|---3---3------|---2---2------|---2---1------|
+D|---2---2----|---3---3-------|---2---2------|---2---2------|---4---4------|---0---0------|
+A|------------|---------------|--------------|--------------|-2------------|--------------|
+E|-2----------|-1-------------|-0------------|-2------------|--------------|-0------------|
+
+BRIDGE IN C (mod:bIII — "Time can bring you down...")
+   C            G/B (A:2!)      Am             D/F# (E:2!)    G              E7 (rientro!)
+e|------------|---------------|--------------|--------------|--------------|---0----------|
+B|---1---1----|---3---3-------|---1---1------|---3---3------|---0---0------|---0----------|
+G|---0---0----|---0---0-------|---2---2------|---2---2------|---0---0------|---1----------|
+D|---2---2----|---0---0-------|---2---2------|---0---0------|---0---0------|---0----------|
+A|-3----------|-2-------------|-0------------|--------------|--------------|---2----------|
+E|------------|---------------|--------------|-2------------|-3------------|-0------------|`,
+              tip: 'Guarda la 6ª corda nel Pre-Ritornello: <strong><code>E:2 (F#) → E:1 (E#) → E:0 (E) → E:2 (F#)</code></strong>! È uno dei passaggi cromatici più eleganti della chitarra acustica moderna.'
+            }
+          ],
+          tips: [
+            '<strong>Mano destra stile Clapton:</strong> pizzica insieme <code>i+m</code> (o <code>i+m+a</code>) sulle corde centrali in risposta al pollice <code>p</code>, smorzando leggermente con il palmo tra un colpo e l\'altro per dare quel respiro intimo e percussivo dell\'<em>Unplugged</em>.',
+            '<strong>Suona col video ufficiale:</strong> premi <strong>▶ Ascolta originale</strong> in alto — sei già in <strong>A maggiore</strong>, identica alla chitarra classica di Eric Clapton!'
+          ]
+        }
+      },
+      {
+        id: 'stairway-to-heaven-led-zeppelin',
+        category: 'progressions',
+        isMinorKey: true,
+        addedOrder: 32,
+        lyricsComplete: false,
+        title: 'Stairway to Heaven',
+        artist: 'Led Zeppelin (1971) · Line Cliché & Voicing Tasti 5–10 (Key of Am)',
+        youtubeUrl: 'https://youtu.be/QkF3oxziUI4',
+        originalKey: 'A',
+        easyKey: 'A',
+        meter: '4/4',
+        bpm: 82,
+        concepts: ['Line Cliché cromatico sulla 4ª corda (7 → 6 → 5 → 4 → 3!)', 'Voicing mobili a 4 corde ai tasti 5–8 (Am → Am/G# → C/G → D/F# → Fmaj7)', 'Contrasto Dorico (IV = D) vs Eolio (bVI = Fmaj7)', 'Arpeggio 12 corde & Sospensioni Dsus4 – D – Dsus2', 'Cadenza Eolia / Andalusa epica nel Finale (Am – G – F – G)'],
+        meta: {
+          keyDesc: 'A minore (La minore — 0 alterazioni in chiave · Zero capotasto! Un viaggio di 8 minuti dal Line Cliché acustico ai tasti 5–8 fino all\'esplosione Eolia i – bVII – bVI – bVII).',
+          meterDesc: '4/4 ballata folk-prog acustica (~72–82 BPM nelle prime sezioni → accelerando graduale fino al rock epico ~100 BPM nel finale)',
+          structure: 'Intro (Line Cliché tasti 5–8) – Strofe 1 & 2 (Am–Am/G#–C/G–D/F#–Fmaj7) – Sezione B Flauti/12 corde (C–G–Am–D–Fmaj7) – Sezione C Ritmica (Am7–Dsus4/F#–Fmaj7–G) – Fanfara & Assolo (Am–G–F–G) – Finale',
+          conceptsText: 'L\'architettura chitarristica più celebre del rock: il Line Cliché discendente di 5 semitoni sulla 4ª corda (D:7 A → D:6 G# → D:5 G → D:4 F# → D:3 F) collega 5 voicing raffinati tra il 5º e il 1º tasto; la sezione centrale mescola 6ª maggiore Dorica (D) e 6ª minore Eolia (Fmaj7) con sospensioni Dsus4/Dsus2; il climax scatenato poggia sul loop ipnotico Am – G – F – G (i – bVII – bVI – bVII)!'
+        },
+        readingTip: 'Osserva la magia della <strong>4ª corda (Re)</strong> nell\'Intro e nelle Strofe (<code>zone:mid</code>): scende di un tasto alla volta per 5 accordi di fila (<strong><code>D:7 → D:6 → D:5 → D:4 → D:3</code></strong> = <code>A → G# → G → F# → F</code>) mentre la tua mano sinistra viaggia elegantemente dal 5º al 1º tasto senza mai fare un barrè completo su 6 corde!',
+        summaryGrid: [
+          {
+            title: 'Intro & Strofe 1–2 — Il Line Cliché di 5 Semitoni (Zona 2 · Tasti 5–8 → 1–3)',
+            badge: 'i → i/7 → bIII/5 → IV/3 (Dorico!) → bVImaj7 → bVII → i',
+            variant: 'modal',
+            cue: '"There\'s a lady who\'s sure all that glitters is gold..."',
+            grid: `4ª corda:| D:7 (A)  | D:6 (G#) | D:5 (G)  | D:4 (F#) | D:3 (F)  | G    Am  |
+Gradi:   | i        | i/7      | bIII/5   | IV/3|dor | bVImaj7  | bVII i   |
+In Am:   | Am       | Am/G#    | C/G      | D/F#     | Fmaj7    | G    Am  |
+Tab:     x-x-7-5-5-5 x-x-6-5-5-5 x-x-5-5-5-8 x-x-4-2-3-2 x-x-3-2-1-0`
+          },
+          {
+            title: 'Sezione B & C (Flauti & 12 Corde) — Contrasto Dorico IV (D) vs Eolio bVI (Fmaj7)',
+            badge: 'bIII – bVII – i  |  bIII – IV (Dsus4–D–Dsus2) – bVImaj7 – i',
+            variant: 'home',
+            cue: '"Ooh, it makes me wonder..." / "There\'s a feeling I get..."',
+            grid: `Gradi:  | bIII  bVII | i         | bIII  IV|dorian | bVImaj7  i |
+In Am:  | C     G    | Am        | C     D (sus4)  | Fmaj7    Am|`
+          },
+          {
+            title: 'Fanfara, Assolo & Climax Finale — Cadenza Eolia Rock (Zona 3 · Tasti 5–10)',
+            badge: 'i – bVII – bVI – bVII (Am – G – F – G)',
+            variant: 'mod',
+            cue: 'Assolo di Jimmy Page → "And as we wind on down the road..."',
+            grid: `Gradi:  | i         | bVII      | bVI       | bVII      | (loop epico!)
+In Am:  | Am        | G         | F         | G         | (→ coda: Am – G – Fmaj7 – Am)`
+          }
+        ],
+        transpositionTable: {
+          keys: [
+            { root: 'A', label: 'In Am (Orig. 1971!)' },
+            { root: 'E', label: 'In Em (Più grave)' },
+            { root: 'D', label: 'In Dm (Voce alta)' },
+            { root: 'B', label: 'In Bm (+1 tono)' }
+          ],
+          rows: [
+            { degree: 'i → i/7 → bIII/5',  role: 'Primi 3 passi Line Cliché',   chords: ['Am → Am/G# → C/G', 'Em → Em/D# → G/D', 'Dm → Dm/C# → F/C', 'Bm → Bm/A# → D/A'] },
+            { degree: 'IV/3 → bVImaj7',    role: 'Passaggio Dorico → Eolio!',   chords: ['D/F# → Fmaj7', 'A/C# → Cmaj7', 'G/B → Bbmaj7', 'E/G# → Gmaj7'] },
+            { degree: 'bIII – bVII – i',   role: 'Ritorno Sezione B ("wonder")',chords: ['C – G – Am', 'G – D – Em', 'F – C – Dm', 'D – A – Bm'] },
+            { degree: 'i – bVII – bVI – bVII', role: 'Assolo & Finale Epico',   chords: ['Am – G – F – G', 'Em – D – C – D', 'Dm – C – Bb – C', 'Bm – A – G – A'] }
+          ]
+        },
+        transpositionTip: 'In <strong>Am originale</strong> (zero capotasto) il mini-barrè al 5º tasto (<code>x-x-7-5-5-5 → x-x-6-5-5-5 → x-x-5-5-5-8</code>) cade nel punto più comodo e risonante della chitarra acustica, permettendoti di scendere fino a <code>Fmaj7 (x-x-3-2-1-0)</code> con le corde acute a vuoto!',
+        body: `## Intro & Strofa 1 — Line Cliché ai tasti 5–8 (Zona 2) | mod:I | zone:mid
+[i]   [i/7]   [bIII/5]   [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
+[i](Spunto: "There's a lady who's sure...") [i/7]   [bIII/5]   [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
+[bIII](Spunto: "And she's buying a stairway to heaven...") [bVII]   [IV/3|dorian]   [bVImaj7]   [i]   [bVII]   [i]
+
+## Strofa 2 — Seconda discesa cromatica | mod:I | zone:mid
+[i](Spunto: "When she gets there she knows...") [i/7]   [bIII/5]   [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
+[bIII](Spunto: "With a word she can get...") [bVII]   [IV/3|dorian]   [bVImaj7]   [i]   [bVII]   [i]
+
+## Sezione B — Flauti & Arpeggi 12 Corde ("Ooh, it makes me wonder...") | mod:I | zone:open
+[bIII](Spunto: "Ooh, it makes me wonder...") [bVII]   [i]
+[bIII]   [IV|dorian]   [bVImaj7]   [i]
+[bIII](Spunto: "There's a sign on the wall...") [bVII]   [i]
+[bIII]   [IV|dorian]   [bVImaj7]   [i]
+
+## Sezione C — Ritmica Acustica & Sospensioni (Dsus4 – D – Dsus2) | mod:I | zone:open
+[i7](Spunto: "There's a feeling I get...") [IV/3|dorian]   [bVImaj7]   [bVII]
+[bIII](Spunto: "And my spirit is crying for leaving...") [IV|dorian]   [bVImaj7]   [i]
+[i7](Spunto: "If there's a bustle in your hedgerow...") [IV/3|dorian]   [bVImaj7]   [bVII]   [i]
+
+## Fanfara, Assolo & Climax Finale — Cadenza Eolia Epica (Zona 3) | mod:I | zone:high
+[i](Assolo Jimmy Page · 16 battute!)   [bVII]   [bVI]   [bVII]
+[i](Spunto: "And as we wind on down the road...") [bVII]   [bVI]   [bVII]
+[i](Spunto: "There walks a lady we all know...") [bVII]   [bVI]   [bVII]
+[i](Finale sussurrato: "And she's buying...") [bVII]   [bVImaj7]   [i]`,
+        notes: [
+          {
+            title: 'Analisi Armonica: 3 scale minori unite da un solo filo cromatico',
+            items: [
+              '<strong>1) Il Line Cliché dei 5 semitoni (<code>A → G# → G → F# → F</code>):</strong> in appena 4 battute Jimmy Page fonde <strong>minore armonica</strong> (<code>G#</code> su <code>Am/G#</code>), <strong>minore naturale/Eolia</strong> (<code>G</code> su <code>C/G</code> e <code>F</code> su <code>Fmaj7</code>) e <strong>modo Dorico</strong> (<code>F#</code> su <code>D/F#</code>) dentro un unico flusso ipnotico!',
+              '<strong>2) Perché <code>D/F# → Fmaj7</code> toglie il fiato:</strong> proprio come in <em>Hotel California</em>, il passaggio immediato dalla <strong>6ª maggiore dorica (<code>F#</code>)</strong> alla <strong>6ª minore eolia (<code>F</code>)</strong> fa passare l\'atmosfera dalla luce medievale alla malinconia più pura in un solo semitono.',
+              '<strong>3) La semplicità geniale del Climax (<code>Am – G – F – G</code>):</strong> dopo 5 minuti di contrappunto raffinato, il brano esplode su 3 accordi naturali Eoli (<code>i – bVII – bVI – bVII</code>), lasciando spazio assoluto alla celebre pentatonica minore di Jimmy Page al 5º–17º tasto!'
+            ]
+          },
+          {
+            title: 'Voicing Tasti 5–8, Sospensioni Dsus4/Dsus2 & Scale CAGED in Am',
+            items: [
+              '<strong>Il mini-barrè al 5º tasto (zero fatica!):</strong> tieni fermo l\'indice appiattito sulle corde <code>G–B–e</code> al <strong>5º tasto</strong> per i primi 3 accordi: cambi solo il dito sulla 4ª corda (<code>D:7</code> anulare → <code>D:6</code> medio → <code>D:5</code> indice che sale, + mignolo su <code>e:8</code> per <code>C/G</code>)!',
+              '<strong>Sospensioni nella Sezione C:</strong> su <code>D</code> alterna <code>Dsus4 (x-x-0-2-3-3) → D (x-x-0-2-3-2) → Dsus2 (x-x-0-2-3-0)</code> per ricreare lo scintillio della 12 corde di Jimmy Page.',
+              '<strong>Assolo & Improvvisazione:</strong> <strong>A minore pentatonica (box al 5º tasto)</strong> + <strong>A Eolio</strong> sul finale <code>Am – G – F – G</code> (toccando <code>F</code> su <code>F</code> e <code>B</code> su <code>G</code> per un fraseggio identico al disco!).'
+            ]
+          }
+        ],
+        fingerstyleGuide: {
+          badge: 'Arpeggio Originale Jimmy Page (0 Capo) · Line Cliché 4ª Corda (7→6→5→4→3) + Sezione 12 Corde',
+          intro: 'L\'arpeggio che ogni chitarrista sogna di padroneggiare: <strong>fingerstyle puro senza plettro</strong> (pollice <code>p</code> sulla 4ª corda + <code>i–m–a</code> sulle 3 corde acute) che ti fa navigare con grazia dall\'8º al 1º tasto!',
+          sections: [
+            {
+              title: '1) Intro & Strofe — Il Line Cliché Originale ai Tasti 5–8 (4ª corda: 7 → 6 → 5 → 4 → 3!)',
+              badge: 'Am (x-x-7-5-5-5) → Am/G# (x-x-6-5-5-5) → C/G (x-x-5-5-5-8) → D/F# (x-x-4-2-3-2) → Fmaj7',
+              tab: `   Am (D:7 = A)        Am/G# (D:6 = G#!)   C/G (D:5 = G!)      D/F# (D:4 = F#!)
+e|-------5---7-------|-------7---8-------|-------8---2-------|-------2---0-------|
+B|-----5-------5-----|-----5-------5-----|-----5-------3-----|-----3-------1-----|
+G|---5-----------5---|---5-----------5---|---5-----------2---|---2-----------2---|
+D|-7-----------------|-6-----------------|-5-----------------|-4-----------------|
+A|-------------------|-------------------|-------------------|-------------------|
+E|-------------------|-------------------|-------------------|-------------------|
+
+   Fmaj7 (D:3 = F!)    G (bVII)     Am (i!)
+e|-------0-----------|------------|--------------|
+B|-----1---1---1-----|---0---0----|---1---1------|
+G|---2-------2-------|---0---0----|---2---2------|
+D|-3-----------------|---0---0----|---2---2------|
+A|-------------------|-2----------|-0------------|
+E|-------------------|------------|--------------|`,
+              tip: 'Il segreto della fluidità: <strong>non staccare mai il mini-barrè dell\'indice al 5º tasto</strong> tra <code>Am</code>, <code>Am/G#</code> e <code>C/G</code>! Solo quando arriva <code>D/F# (x-x-4-2-3-2)</code> scivoli giù al 2º tasto e poi atterri morbidamente su <code>Fmaj7 (x-x-3-2-1-0)</code>.'
+            },
+            {
+              title: '2) Sezione 12 Corde (Dsus4–D–Dsus2) & Finale Epico (Am – G – F – G)',
+              badge: 'C → Dsus4/D/Dsus2 → Fmaj7 → Am  ·  Climax: Am – G – F – G',
+              tab: `SEZIONE B/C (Scintillio acustico con sospensioni Dsus4 → D → Dsus2!)
+   C                   Dsus4 → D → Dsus2     Fmaj7               Am7
+e|-------0-----------|---3---2---0---2-----|-------0-----------|-------0-----------|
+B|-----1---1---------|---3---3---3---3-----|-----1---1---------|-----1---1---------|
+G|---0-------0-------|---2---2---2---2-----|---2-------2-------|---0-------0-------|
+D|---2---------2-----|-0-------------------|-3-----------3-----|---2---------2-----|
+A|-3-----------------|---------------------|-------------------|-0-----------------|
+E|-------------------|---------------------|-------------------|-------------------|
+
+FINALE EPICO (Zona 3 · Tasti 5–8 per spinta rock!)
+   Am (tasto 5)        G (tasto 3)         F (tasto 1 o 8)     G (tasto 3)
+e|---5---5-----------|---3---3-----------|---1---1-----------|---3---3-----------|
+B|---5---5-----------|---3---3-----------|---1---1-----------|---3---3-----------|
+G|---5---5-----------|---4---4-----------|---2---2-----------|---4---4-----------|
+D|---7---7-----------|---5---5-----------|---3---3-----------|---5---5-----------|
+A|---7---7-----------|---5---5-----------|---3---3-----------|---5---5-----------|
+E|---5---5-----------|---3---3-----------|---1---1-----------|---3---3-----------|`,
+              tip: 'Nel finale puoi suonare i power-chords o i barrè pieni al 5º–3º–1º tasto, oppure provare le <strong>triadi acute ai tasti 5–10</strong> (<code>Am: x-x-7-5-5-5 → G: x-x-5-4-3-3 → F: x-x-3-2-1-1</code>) per un suono tagliente da elettrica!'
+            }
+          ],
+          tips: [
+            '<strong>Diteggiatura mano destra dell\'Intro:</strong> pizzica 4ª e 1ª corda <em>insieme</em> su <code>Am/G#</code> (<code>D:6 + e:7</code>), <code>C/G</code> (<code>D:5 + e:8</code>) e <code>D/F#</code> (<code>D:4 + e:2</code>): è il contrappunto a due voci che rende l\'intro immediatamente riconoscibile!',
+            '<strong>Controllo del tempo:</strong> Jimmy Page inizia molto calmo (~72 BPM) e accelera progressivamente sezione dopo sezione fino al rock finale (~100 BPM) — lascia respirare ogni arpeggio senza fretta!'
+          ]
+        }
+      },
+      {
+        id: 'every-breath-you-take-police',
+        category: 'progressions',
+        addedOrder: 33,
+        lyricsComplete: false,
+        title: 'Every Breath You Take',
+        artist: 'The Police (1983) · Voicing add9 Larghi di Andy Summers (Key of Ab / G)',
+        youtubeUrl: 'https://youtu.be/OMOGaugKpzs',
+        originalKey: 'Ab',
+        easyKey: 'G',
+        meter: '4/4',
+        bpm: 117,
+        concepts: ['Voicing add9 "larghi" stile Andy Summers (1 – 5 – 9 – 3)', 'Giro I – vi – IV – V reinventato con le 9e aggiunte!', 'Dominante Secondaria II7 (V7/V) nel Pre-Ritornello ("Oh can\'t you see")', 'Bridge con Prestito Modale epico (bVI – bVII → V → I)', 'Pitch disco Ab (o G + Capo 1º tasto per 0 fatica!)'],
+        meta: {
+          keyDesc: 'Ab maggiore (pitch reale del disco Synchronicity, 1983) · Clicca "G · Facile" per allenare i voicing add9 un semitono sotto con corde a vuoto (Emadd9 = 0-2-4-0-0-0!), oppure metti il Capo al 1º tasto su G per suonare esattamente sul disco!',
+          meterDesc: '4/4 rock-pop ipnotico in ottavi con palm-mute (~117 BPM, arpeggio metronomico in palm-mute)',
+          structure: 'Intro (Iadd9–viadd9–IVadd9–Vadd9) – Strofa 1 – Strofa 2 – Pre-Ritornello (IV–I–II7–V) – Strofa 3 – Bridge (bVI–bVII–V) – Strofa 4 – Pre-Ritornello – Outro',
+          conceptsText: 'La dimostrazione definitiva di come la scelta dei voicing trasformi un giro banalissimo (I – vi – IV – V, identico a Stand by Me!) in un capolavoro moderno e inquietante: Andy Summers sostituisce le triadi chiuse con voicing add9 larghissimi (1–5–9–3 su 4 corde gravi con palm-mute), aggiunge la dominante secondaria II7 (Bb7 / A7) su "Oh can\'t you see" e spezza l\'ipnosi nel Bridge con il doppio prestito modale bVI – bVII → V!'
+        },
+        readingTip: 'Stesso giro <strong><code>I – vi – IV – V</code></strong> di <em>Stand by Me</em>, ma un pianeta sonoro completamente diverso! Clicca su ogni accordo <strong><code>add9</code></strong> nello spartito per vedere il <strong>voicing largo di Andy Summers</strong> (<code>1 – 5 – 9 – 3</code>). Vuoi scaldare la mano senza stretch estremi? Clicca <strong>G (Facile)</strong> (e metti il <strong>Capo al 1º tasto</strong> per suonare sopra il video ufficiale in <code>Ab</code>!).',
+        summaryGrid: [
+          {
+            title: 'Intro & Strofe — I Leggendari Voicing add9 di Andy Summers (Zona 2 · Tasti 1–10)',
+            badge: 'Iadd9 (2 batt.) – viadd9 (2 batt.) – IVadd9 (1) – Vadd9 (1) – Iadd9 (2)',
+            variant: 'home',
+            cue: '"Every breath you take, every move you make..."',
+            grid: `Gradi:  | Iadd9     | Iadd9     | viadd9    | viadd9    | IVadd9    | Vadd9     | Iadd9     | Iadd9     |
+DiscoAb:| Abadd9    | Abadd9    | Fmadd9    | Fmadd9    | Dbadd9    | Ebadd9    | Abadd9    | Abadd9    |
+Tab Ab: 4-6-8-5-x-x               1-3-5-1-x-x             x-4-6-8-6-x x-6-8-10-8-x
+FacileG:| Gadd9     | Gadd9     | Emadd9!   | Emadd9!   | Cadd9     | Dadd9     | Gadd9     | Gadd9     |
+Tab G*: 3-5-7-4-x-x               0-2-4-0-0-0 (2 dita!)   x-3-5-7-5-x x-5-7-9-7-x`
+          },
+          {
+            title: 'Pre-Ritornello ("Oh, can\'t you see...") — Dominante Secondaria II7 (V7/V)',
+            badge: 'IV – I – II7 (V7/V!) – V',
+            variant: 'modal',
+            cue: '"Oh, can\'t you see, you belong to me..."',
+            grid: `Gradi:  | IV        | I         | II7 (V7/V!) | V         |
+DiscoAb:| Db        | Ab        | Bb7!        | Eb        |
+FacileG:| C         | G         | A7!         | D         |`
+          },
+          {
+            title: 'Bridge ("Since you\'ve gone...") — Prestito Modale Epico (bVI – bVII → V)',
+            badge: 'bVI – bVII – bVI – bVII – V (tensione!) → Iadd9',
+            variant: 'mod',
+            cue: '"Since you\'ve gone I been lost without a trace..."',
+            grid: `Gradi:  | bVI       | bVII      | bVI       | bVII      | V         |
+DiscoAb:| E (Fb)    | Gb (F#)   | E (Fb)    | Gb (F#)   | Eb → Ab!  |
+FacileG:| Eb        | F         | Eb        | F         | D  → G!   |`
+          }
+        ],
+        transpositionTable: {
+          keys: [
+            { root: 'Ab', label: 'In Ab (Orig. 1983)' },
+            { root: 'G',  label: 'In G (Capo 1 = Disco!)' },
+            { root: 'A',  label: 'In A (Voce acuta)' },
+            { root: 'C',  label: 'In C (Tasti comodi)' }
+          ],
+          rows: [
+            { degree: 'Iadd9',  role: 'Tonica larga (2 batt.)',      chords: ['Abadd9 (4-6-8-5-x-x)', 'Gadd9 (3-5-7-4-x-x)', 'Aadd9 (5-7-9-6-x-x)', 'Cadd9 (x-3-5-7-5-x)'] },
+            { degree: 'viadd9', role: 'Relativa min. add9 (2 batt.)',chords: ['Fmadd9 (1-3-5-1-x-x)', 'Emadd9 (0-2-4-0-0-0)', 'F#madd9 (2-4-6-2-x-x)', 'Amadd9 (x-0-2-4-1-0)'] },
+            { degree: 'IVadd9 – Vadd9', role: 'Salita centrale',     chords: ['Dbadd9 – Ebadd9', 'Cadd9 – Dadd9', 'Dadd9 – Eadd9', 'Fadd9 – Gadd9'] },
+            { degree: 'II7 → V', role: 'Spinta Pre-Ritornello',      chords: ['Bb7 → Eb', 'A7 → D', 'B7 → E', 'D7 → G'] },
+            { degree: 'bVI – bVII → V', role: 'Bridge prestito modale', chords: ['E – Gb → Eb', 'Eb – F → D', 'F – G → E', 'Ab – Bb → G'] }
+          ]
+        },
+        transpositionTip: '<strong>Trucco da palco:</strong> in <strong>G (Facile)</strong> con il <strong>Capo al 1º tasto</strong> ottieni l\'esatto pitch del disco (<code>Ab</code>), ma il difficilissimo <code>Fmadd9 (1-3-5-1-x-x)</code> si trasforma nel comodissimo <strong><code>Emadd9 (0-2-4-0-0-0)</code></strong> a 2 sole dita! Quando la mano sinistra si sarà sciolta, togli il capotasto e affronta la versione originale di Andy Summers in <strong>Ab</strong>.',
+        body: `## Intro — Arpeggio ipnotico in palm-mute (Zona 2 · Voicing add9 larghi) | mod:I | zone:mid
+[Iadd9]   [Iadd9]   [viadd9]   [viadd9]   [IVadd9]   [Vadd9]   [Iadd9]   [Iadd9]
+
+## Strofa 1 — Giro I–vi–IV–V in versione add9 | mod:I | zone:mid
+[Iadd9](Spunto: "Every breath you take, every move you make...")
+[viadd9](Spunto: "Every bond you break, every step you take...")
+[IVadd9](Spunto: "I'll be watching...") [Vadd9]you   [Iadd9]
+
+## Strofa 2 — Seconda tornata ipnotica | mod:I | zone:mid
+[Iadd9](Spunto: "Every single day, every word you say...")
+[viadd9](Spunto: "Every game you play, every night you stay...")
+[IVadd9](Spunto: "I'll be watching...") [Vadd9]you   [Iadd9]
+
+## Pre-Ritornello — Apertura con Dominante Secondaria II7 (V7/V) | mod:I | zone:open
+[IV](Spunto: "Oh, can't you see...")   [I](Spunto: "...you belong to me...")
+[II7](Spunto: "How my poor heart aches...")   [V](Spunto: "...with every step you take...")
+
+## Strofa 3 | mod:I | zone:mid
+[Iadd9](Spunto: "Every move you make, every vow you break...")
+[viadd9](Spunto: "Every smile you fake, every claim you stake...")
+[IVadd9](Spunto: "I'll be watching...") [Vadd9]you   [Iadd9]
+
+## Bridge — Prestito Modale (bVI – bVII → V) | mod:I | zone:mid
+[bVI](Spunto: "Since you've gone I been lost without a trace...")   [bVII]
+[bVI](Spunto: "I dream at night, I can only see your face...")   [bVII]
+[bVI](Spunto: "I look around, but it's you I can't replace...")   [bVII]
+[bVI](Spunto: "I feel so cold and I long for your embrace...")   [V]
+
+## Strofa Finale, Pre-Ritornello & Outro | mod:I | zone:mid
+[Iadd9](Spunto: "Every move you make...")   [viadd9]   [IVadd9]   [Vadd9]   [Iadd9]
+[IV](Spunto: "Oh, can't you see...")   [I]   [II7]   [V]
+[Iadd9](Outro sfumato in loop add9!)   [viadd9]   [IVadd9]   [Vadd9]   [Iadd9]`,
+        notes: [
+          {
+            title: 'Analisi Armonica: come 1 sola nota (la 9ª) trasforma un giro pop anni \'50',
+            items: [
+              '<strong>1) La magia della 9ª aggiunta (<code>add9 = 1 – 3 – 5 – 9</code>):</strong> invece di raddoppiare la tonica all\'ottava come negli accordi da spiaggia, Andy Summers inserisce la <strong>9ª maggiore</strong> (un tono sopra l\'ottava!) tra la 5ª e la 3ª (ordine <code>1 – 5 – 9 – 3</code>). Quella piccola frizione di 2ª maggiore tra la 9ª e la 3ª genera l\'atmosfera tesa, lucida e ossessiva perfetta per il testo di Sting!',
+              '<strong>2) Il respiro del Pre-Ritornello (<code>IV – I – II7 – V</code>):</strong> su <em>"How my poor heart aches"</em> entra <strong><code>II7</code> (<code>Bb7</code> in Ab / <code>A7</code> in G)</strong> — dominante secondaria <code>V7/V</code> che alza la tensione prima di posarsi su <code>V</code>.',
+              '<strong>3) L\'esplosione del Bridge (<code>bVI – bVII → V</code>):</strong> due accordi maggiori presi in prestito dalla parallela minore (in G: <code>Eb – F → D</code>; in Ab: <code>E – Gb → Eb</code>) rompono il loop ossessivo con un muro sonoro cinematografico!'
+            ]
+          },
+          {
+            title: 'Tecnica della Mano Sinistra (Stretch) & Palm-Mute Stile Andy Summers',
+            items: [
+              '<strong>Regola d\'oro per lo stretch senza dolore:</strong> abbassa il <strong>pollice sinistro al centro del retro del manico</strong> (mai sopra il bordo!) e tieni il polso rilassato e dritto: indice su <code>E:4</code>, medio su <code>G:5</code>, anulare su <code>A:6</code>, mignolo su <code>D:8</code>. Esercitati prima al 7º tasto (dove i tasti sono più stretti!) e poi scendi gradualmente fino al 3º–4º tasto.',
+              '<strong>Palm-Mute della mano destra:</strong> appoggia leggermente il taglio del palmo destro sul ponticello per stoppare le corde quel tanto che basta da far suonare ogni ottavo asciutto, percussivo e preciso come un orologio svizzero!',
+              '<strong>Scale di riferimento:</strong> <strong>Ab maggiore</strong> (o <strong>G maggiore</strong> con Capo 1) sulle Strofe; sul Bridge <code>bVI – bVII</code> passa per 4 battute alla <strong>scala minore naturale parallela</strong> (<code>Ab</code> minore / <code>G</code> minore)!'
+            ]
+          }
+        ],
+        fingerstyleGuide: {
+          badge: 'Arpeggio Originale Andy Summers (Palm-Mute 8vi) · Doppia Mappa: Originale Ab & Comoda G (+Capo 1)',
+          intro: 'L\'esercizio più celebre del mondo per <strong>allungare la mano sinistra e padroneggiare gli accordi <code>add9</code> lungo il manico</strong>! Trovi prima la diteggiatura in <strong>G (tasti 3–9, comodissima con <code>Emadd9</code> aperto — metti il Capo al 1º tasto per il disco!)</strong> e subito sotto l\'originale in <strong>Ab</strong>.',
+          sections: [
+            {
+              title: '1) Riff Originale in G (metti Capo al 1º tasto = Ab del disco! · Emadd9 a 2 dita!)',
+              badge: 'Gadd9 (3-5-7-4) → Emadd9 (0-2-4-0) → Cadd9 (x-3-5-7-5) → Dadd9 (x-5-7-9-7)',
+              tab: `   Gadd9 (×2 batt. · Palm-Mute!)       Emadd9 (×2 batt. · 2 sole dita!)
+e|-----------------------------------|-----------------------------------|
+B|-----------------------------------|-----------------------------------|
+G|---------4---------------4---------|---------0---------------0---------|
+D|-----7-------7-------7-------7-----|-----4-------4-------4-------4-----|
+A|---5---5---5---5---5---5---5---5---|---2---2---2---2---2---2---2---2---|
+E|-3---------------3-----------------|-0---------------0-----------------|
+
+   Cadd9 (1 batt. · tasti 3–7!)        Dadd9 (1 batt. · tasti 5–9!)
+e|-----------------------------------|-----------------------------------|
+B|---------5---------------5---------|---------7---------------7---------|
+G|-----7-------7-------7-------7-----|-----9-------9-------9-------9-----|
+D|---5---5---5---5---5---5---5---5---|---7---7---7---7---7---7---7---7---|
+A|-3---------------3-----------------|-5---------------5-----------------|
+E|-----------------------------------|-----------------------------------|`,
+              tip: 'Suona tutto con <strong>pennata alternata morbida e palm-mute leggero</strong> sul ponticello! Su <code>Cadd9 → Dadd9</code> mantieni esattamente la stessa impronta della mano sinistra e falla scivolare su di 2 tasti (<code>3–5–7–5 → 5–7–9–7</code>)!'
+            },
+            {
+              title: '2) Originale Andy Summers in Ab (0 Capo · Tasti 1–10) + Pre-Ritornello & Bridge',
+              badge: 'Abadd9 (4-6-8-5) → Fmadd9 (1-3-5-1) → Dbadd9 → Ebadd9',
+              tab: `ORIGINALE IN Ab (zero capo · stesso schema +1 tasto!):
+   Abadd9 (4-6-8-5)    Fmadd9 (1-3-5-1!)   Dbadd9 (x-4-6-8-6)  Ebadd9 (x-6-8-10-8)
+e|-------------------|-------------------|-------------------|-------------------|
+B|-------------------|-------------------|---------6---------|---------8---------|
+G|---------5---------|---------1---------|-----8-------8-----|----10------10-----|
+D|-----8-------8-----|-----5-------5-----|---6---6---6---6---|---8---8---8---8---|
+A|---6---6---6---6---|---3---3---3---3---|-4-----------------|-6-----------------|
+E|-4-----------------|-1-----------------|-------------------|-------------------|
+
+BRIDGE IN G (bVI – bVII → V · potenza piena in ottavi senza palm-mute!):
+   Eb (tasto 6)        F (tasto 8)         D (tasto 5 → rientro su Gadd9!)
+e|-------------------|-------------------|-------------------|
+B|---8---8---8---8---|--10--10--10--10---|---7---7---7---7---|
+G|---8---8---8---8---|--10--10--10--10---|---7---7---7---7---|
+D|---8---8---8---8---|--10--10--10--10---|---7---7---7---7---|
+A|---6---6---6---6---|---8---8---8---8---|---5---5---5---5---|
+E|-------------------|-------------------|-------------------|`,
+              tip: 'Se all\'inizio <code>Fmadd9 (1-3-5-1-x-x)</code> tira troppo la mano al 1º tasto, usa il trucco del <strong>Capo al 1º tasto in G</strong> finché le dita non si sciolgono: il suono è identico al 100%!'
+            }
+          ],
+          tips: [
+            '<strong>Perché funziona anche su chitarra acustica:</strong> arpeggia con il pollice su 6ª/5ª corda e <code>i–m–a</code> sulle corde interne con un lieve smorzamento del palmo: otterrai un suono cristallino e moderno anche senza chorus né amplificatore!',
+            '<strong>Esercizio di trasferimento:</strong> prova a suonare <em>Stand by Me</em> (in A) usando questa stessa famiglia di voicing <code>add9</code> (<code>Aadd9: 5-7-9-6-x-x → F#madd9: 2-4-6-2-x-x → Dadd9: x-5-7-9-7-x → Eadd9: x-7-9-11-9-x</code>): vedrai con le tue orecchie come il voicing cambia l\'anima di una canzone!'
+          ]
+        }
+      },
+      {
+        id: 'nothing-else-matters-metallica',
+        category: 'progressions',
+        isMinorKey: true,
+        addedOrder: 34,
+        lyricsComplete: false,
+        title: 'Nothing Else Matters',
+        artist: 'Metallica (1991) · Pedale Corde Aperte dal 1º al 12º Tasto (Key of Em)',
+        youtubeUrl: 'https://youtu.be/tAGnKpE4NCI',
+        originalKey: 'E',
+        easyKey: 'E',
+        meter: '6/8',
+        bpm: 46,
+        concepts: ['Pedale delle 3 corde acute a vuoto (G–B–e) dal 1º al 12º tasto!', 'Arpeggio fingerstyle in 6/8 (1-2-3, 4-5-6)', 'Discesa Eolia i – bVII – bVI (Em – D – C) + Contrasto B7 armonico (V7|harm!)', 'Ritornello bVI – bIII – bVII (C – G – D → C – B7 – Em)', 'Armoniche naturali al 12º tasto & Voicing acuti tasti 7–12'],
+        meta: {
+          keyDesc: 'E minore (Mi minore — 1 solo diesis F# · Zero capotasto! La tonalità regina della chitarra, che ti permette di far suonare le 4 corde a vuoto E–G–B–e mentre la mano sinistra viaggia fino al 12º tasto!).',
+          meterDesc: '6/8 rock ballad solenne in arpeggio (~46 BPM sulla semiminima puntata · 6 ottavi per battuta: 1-2-3, 4-5-6)',
+          structure: 'Intro (4 corde a vuoto + viaggio tasti 7–12) – Strofa 1 (Em–D–C ×3 → G–B7–Em) – Strofa 2 – Ritornello 1 (C–G–D ×3 → C–B7–Em) – Strofa 3 – Ritornello 2 – Bridge & Interludio – Assolo – Strofa Finale & Outro',
+          conceptsText: 'Nata letteralmente mentre James Hetfield arpeggiava le 4 corde a vuoto (E–G–B–e) tenendo il telefono con la mano sinistra! Sposa la semplicità ipnotica del 6/8 in Mi minore (Em – D – C – G) con la tensione drammatica della dominante armonica B7 (V7|harm con sensibile D#) e un viaggio spettacolare di voicing e bicordi dal 1º al 12º tasto appoggiati sulle corde aperte!'
+        },
+        readingTip: 'Osserva il contrasto tra la <strong>discesa Eolia scura</strong> delle Strofe (<strong><code>Em – D – C</code></strong> = <code>i – bVII – bVI</code>) e la chiusura teatrale sulla <strong>dominante armonica <code>B7 (V7|harm)</code></strong> (con la sensibile <code>D#</code>!). Nell\'Intro e nei passaggi strumentali sfrutta le <strong>corde a vuoto <code>E, G, B, e</code></strong> come un\'arpa mentre la mano sinistra sale fino ai tasti <strong>7, 8 e 12</strong>!',
+        summaryGrid: [
+          {
+            title: 'Intro — Pedale 4 Corde Aperte & Salita ai Tasti 7–12 (Zona 3)',
+            badge: 'Em (0-x-x-0-0-0) → Voicing tasti 7–8–12 → D – C – Em – B7 – Em',
+            variant: 'modal',
+            cue: 'Arpeggio iconico in 6/8 chitarra sola (0:00–0:50)',
+            grid: `6/8:    | i (Em · 0-0-0-0) | i (tasto 7→8→7) | i (tasto 7→5→3) | bVII (D)  | bVI (C)   | V7 (B7!)  |
+In Em:  | Em               | Em9 (e:7-8-7)   | D/E → C/E       | D         | C         | B7 → Em   |`
+          },
+          {
+            title: 'Strofe 1, 2 & 3 — Discesa Eolia + Cadenza Minore Armonica (Zona 1 · 0 barrè!)',
+            badge: 'i – bVII – bVI (×3)  →  bIII – V7|harm – i',
+            variant: 'home',
+            cue: '"So close, no matter how far..."',
+            grid: `Gradi:  | i (Em)    | bVII (D)   bVI (C) | (×3)  →  | bIII (G)  V7(B7!) | i (Em)    |
+Accordi:| Em        | D          C       |          | G         B7      | Em        |`
+          },
+          {
+            title: 'Ritornello & Bridge — Apertura sul Relativo Maggiore G (bIII) & Ritorno B7 → Em',
+            badge: 'bVI – bIII – bVII (×3)  →  bVI – V7|harm – i',
+            variant: 'mod',
+            cue: '"Never cared for what they do, never cared for what they know..."',
+            grid: `Gradi:  | bVI (C)   | bIII (G)   bVII (D) | (×3) → | bVI (C)   V7(B7!) | i (Em)    |
+Accordi:| C         | G          D        |        | C         B7      | Em        |`
+          }
+        ],
+        transpositionTable: {
+          keys: [
+            { root: 'E', label: 'In Em (Orig. · 0 barrè!)' },
+            { root: 'A', label: 'In Am (Voce acuta)' },
+            { root: 'D', label: 'In Dm (Più grave)' },
+            { root: 'B', label: 'In Bm (Stile Hotel Cal.)' }
+          ],
+          rows: [
+            { degree: 'i – bVII – bVI',    role: 'Discesa Strofa (×3)',          chords: ['Em – D – C', 'Am – G – F', 'Dm – C – Bb', 'Bm – A – G'] },
+            { degree: 'bIII – V7|harm – i',role: 'Chiusura Strofa (sensibile!)', chords: ['G – B7 – Em', 'C – E7 – Am', 'F – A7 – Dm', 'D – F#7 – Bm'] },
+            { degree: 'bVI – bIII – bVII', role: 'Ritornello aperto (×3)',       chords: ['C – G – D', 'F – C – G', 'Bb – F – C', 'G – D – A'] },
+            { degree: 'bVI – V7|harm – i', role: 'Ritorno drammatico a casa',    chords: ['C – B7 – Em', 'F – E7 – Am', 'Bb – A7 – Dm', 'G – F#7 – Bm'] }
+          ]
+        },
+        transpositionTip: '<strong>Resta in Em originale!</strong> È stata composta proprio sfruttando le corde a vuoto della chitarra in accordatura standard (<code>E, G, B, e</code>): zero barrè nelle strofe e nei ritornelli, e la possibilità di salire fino al 12º tasto mantenendo i bassi e le risonanze a vuoto!',
+        body: `## Intro — Arpeggio 4 corde aperte & Voicing ai tasti 7–12 (6/8) | mod:I | zone:high
+[i]   [i]   [i]   [i]
+[i]   [bVII]   [bVI]   [i]   [bVII]   [bVI]   [bIII]   [V7|harm]   [i]
+
+## Strofa 1 — Discesa Eolia + B7 Armonico (Zona 1 · zero barrè!) | mod:I | zone:open
+[i](Spunto: "So close, no matter how far...")   [bVII]   [bVI]
+[i](Spunto: "Couldn't be much more from the heart...")   [bVII]   [bVI]
+[i](Spunto: "Forever trusting who we are...")   [bVII]   [bVI]
+[bIII](Spunto: "...and nothing else...") [V7|harm]matters   [i]
+
+## Strofa 2 — Seconda tornata arpeggiata | mod:I | zone:open
+[i](Spunto: "Never opened myself this way...")   [bVII]   [bVI]
+[i](Spunto: "Life is ours, we live it our way...")   [bVII]   [bVI]
+[i](Spunto: "All these words I don't just say...")   [bVII]   [bVI]
+[bIII](Spunto: "...and nothing else...") [V7|harm]matters   [i]
+
+## Ritornello 1 — Apertura solare bVI – bIII – bVII → B7 | mod:I | zone:open
+[bVI](Spunto: "Never cared for what they do...")   [bIII]   [bVII]
+[bVI](Spunto: "Never cared for what they know...")   [bIII]   [bVII]
+[bVI](Spunto: "But I know...")   [bIII]   [bVII]
+[bVI]   [V7|harm]   [i]
+
+## Strofa 3 & Ritornello 2 — Ingresso batteria & dinamica | mod:I | zone:mid
+[i](Spunto: "Trust I seek and I find in you...")   [bVII]   [bVI]
+[i](Spunto: "Every day for us something new...")   [bVII]   [bVI]
+[i](Spunto: "Open mind for a different view...")   [bVII]   [bVI]
+[bIII](Spunto: "...and nothing else...") [V7|harm]matters   [i]
+[bVI](Spunto: "Never cared for what they say...")   [bIII]   [bVII]
+[bVI](Spunto: "Never cared for games they play...")   [bIII]   [bVII]
+[bVI](Spunto: "Never cared for what they do...")   [bIII]   [bVII]
+[bVI]   [V7|harm]   [i]
+
+## Assolo di James Hetfield, Strofa Finale & Outro | mod:I | zone:high
+[i](Assolo in 6/8 · Em pentatonica + Eolio!)   [bVII]   [bVI]   [bIII]   [V7|harm]   [i]
+[i](Spunto: "So close, no matter how far...")   [bVII]   [bVI]   [bIII]   [V7|harm]   [i]
+[i](Outro: ritorno alle 4 corde a vuoto E–G–B–e + armonici 12º tasto!)`,
+        notes: [
+          {
+            title: 'Analisi Armonica: 6/8 classico, Eolio scuro & la scossa di B7',
+            items: [
+              '<strong>1) Il respiro del 6/8 (1-2-3, 4-5-6):</strong> l\'arpeggio di 6 ottavi per battuta crea quel dondolio solenne da ballata classica (come <em>Hallelujah</em>!) che trasforma 4 accordi semplicissimi in un inno monumentale.',
+              '<strong>2) Perché il Ritornello sembra "illuminarsi" all\'improvviso:</strong> nelle Strofe la melodia scende verso il basso (<code>Em → D → C</code>), mentre nel Ritornello (<code>C – G – D</code>) sposta il baricentro sulla <strong>relativa maggiore <code>G (bIII)</code></strong> — esattamente come nella doppia risoluzione di <em>These Days</em> — prima di essere riacciuffata da <strong><code>B7 (V7|harm)</code></strong> che riporta a casa in <code>Em</code>!',
+              '<strong>3) La nota "spina dorsale" <code>D#</code> su <code>B7</code>:</strong> per tutto il brano regna il <code>D</code> naturale (<code>D</code> maggiore, <code>Em7</code>), ma proprio su <em>"and nothing else matters"</em> entra <code>B7 (x-2-1-2-0-2)</code> col <strong><code>D# (D:1)</code></strong> della minore armonica, chiudendo ogni strofa con un sigillo perfetto!'
+            ]
+          },
+          {
+            title: 'Viaggio dal 1º al 12º Tasto con Corde Aperte & Scale CAGED in Em',
+            items: [
+              '<strong>La magia delle corde aperte come pedale:</strong> nell\'Intro suoni la melodia sulle corde alte ai tasti <strong>7 → 8 → 7 → 5 → 3 → 2 → 0</strong> lasciando risuonare sotto il <code>Mi</code> grave (<code>E:0</code>) e le corde centrali a vuoto (<code>G:0, B:0</code>) — un trucco fondamentale che puoi applicare a qualsiasi ballata in Em!',
+              '<strong>Voicing a Metà Manico (tasti 5–9) per la 2ª Strofa / Crescendo:</strong> prova <code>Em (0-7-9-9-8-0)</code> → <code>Dadd9 (x-5-7-7-7-0 o x-5-4-0-3-0)</code> → <code>Cmaj7 (x-3-5-5-5-0 o x-3-2-0-0-0)</code> → <code>B7 (x-2-1-2-0-2)</code> per far salire di registro l\'arrangiamento!',
+              '<strong>Assolo di James Hetfield (in Em):</strong> box di <strong>E minore pentatonica al 12º tasto</strong> (6ª corda = E) + <strong>E Eolio</strong> (toccando il <code>F#</code> e il <code>C</code> per la cantabilità melodica), con il celebre bending sul <code>B:15 → 17</code>!'
+            ]
+          }
+        ],
+        fingerstyleGuide: {
+          badge: 'Intro & Strofa Originale James Hetfield (6/8 · 0 Capo · 100% Fingerstyle p-i-m-a!)',
+          intro: 'Una delle prime grandi prove di <strong>fingerstyle su tutto il manico (dal 1º al 12º tasto)</strong>: tutta la mano destra lavora con lo schema classico <code>p – i – m – a – m – i</code> in <strong>6/8</strong> mentre le corde a vuoto fanno da tappeto d\'arpa!',
+          sections: [
+            {
+              title: '1) Intro Leggendario — 4 Corde a Vuoto & Salita ai Tasti 7–8–12 (in 6/8!)',
+              badge: 'E:0 – G:0 – B:0 – e:0  →  Melodia e:7–8–7–5–3–2–0 + Armonici 12º!',
+              tab: `   Em (×4 battute · 4 corde a vuoto!)   Em (tasto 7!)         Em (h-on 7h8p7!)      D/E (tasto 5 → 3!)
+e|---------0---------|---------0-------|-------7-------------|---7h8p7---7---------|---5-------3---------|
+B|-------0---0-------|-------0---0-----|-----0---0-----------|---------0---0-------|-----0-------0-------|
+G|-----0-------0-----|-----0-------0---|---0-------0---------|---------------0-----|-------0-------0-----|
+D|-------------------|-----------------|---------------------|---------------------|---------------------|
+A|-------------------|-----------------|---------------------|---------------------|---------------------|
+E|-0-----------------|-0---------------|-0-------------------|-0-------------------|-0-------------------|
+   p   i m a m i       p   i m a m i     p i m a m i           p       m a m i       p     m i     m i
+
+   C (bVI · tasto 3!)  Am7 / B7 (tasto 2!)  Em (armonici naturali 12º tasto!)
+e|-------3---2---0---|-------2-----------|----<12>-------------|
+B|-----1-------------|-----0---0---------|---<12>--------------|
+G|---0---------------|---2-------2-------|--<12>---------------|
+D|-------------------|-1-----------------|---------------------|
+A|-3-----------------|-2-----------------|---------------------|
+E|-------------------|-------------------|-0-------------------|`,
+              tip: 'Per gli <strong>armonici naturali al 12º tasto</strong> (<code>&lt;12&gt;</code>) sfiora delicatamente le corde <code>G–B–e</code> esattamente <em>sopra la barretta metallica</em> del 12º tasto senza premere sul legno e pizzica deciso con la mano destra!'
+            },
+            {
+              title: '2) Strofa ("So close...") & Ritornello ("Never cared...") in 6/8 — Zero Barrè!',
+              badge: 'Strofa: Em – D – C (×3) → G – B7 – Em  ·  Rit.: C – G – D → C – B7 – Em',
+              tab: `STROFA IN 6/8 (p-i-m-a-m-i fluido!)
+   Em                  D                   C                   G          B7 (D#!)    Em
+e|---------0---------|---------2---------|---------0---------|-------3--|-------2---|---------0---------|
+B|-------0---0-------|-------3---3-------|-------1---1-------|-----0----|-----0-----|-------0---0-------|
+G|-----0-------0-----|-----2-------2-----|-----0-------0-----|---0------|---2-------|-----0-------0-----|
+D|-------------------|-0-----------------|-------------------|----------|---1-------|-------------------|
+A|-------------------|-------------------|-3-----------------|----------|-2---------|-------------------|
+E|-0-----------------|-------------------|-------------------|-3--------|-----------|-0-----------------|
+
+RITORNELLO IN 6/8 (C – G – D ×3 → C – B7 – Em!)
+   C                   G                   D                   C          B7 (V7!)    Em
+e|---------0---------|---------3---------|---------2---------|-------0--|-------2---|---------0---------|
+B|-------1---1-------|-------0---0-------|-------3---3-------|-----1----|-----0-----|-------0---0-------|
+G|-----0-------0-----|-----0-------0-----|-----2-------2-----|---0------|---2-------|-----0-------0-----|
+D|-------------------|-------------------|-0-----------------|----------|---1-------|-------------------|
+A|-3-----------------|-------------------|-------------------|-3--------|-2---------|-------------------|
+E|-------------------|-3-----------------|-------------------|----------|-----------|-0-----------------|`,
+              tip: 'Quando vuoi fare il salto di qualità nella <strong>2ª Strofa</strong>, prova a spostare <code>Em – D – C</code> a <strong>Metà Manico con corde acute aperte</strong>: <code>Em (0-7-9-9-0-0) → Dadd9 (x-5-7-7-0-0) → Cmaj7 (x-3-5-5-0-0)</code> — stesso trucco di <em>These Days</em> ma in 6/8!'
+            }
+          ],
+          tips: [
+            '<strong>Tempo 6/8 senza correre:</strong> conta lentamente <strong>1-2-3, 4-5-6</strong> dando un lieve accento sull\'<strong>1</strong> (pollice sul basso) e sul <strong>4</strong> (corda acuta <code>a</code>): è quel respiro binario-ternario a rendere maestoso l\'arpeggio!',
+            '<strong>Passaggio pulito su <code>B7 (x-2-1-2-0-2)</code>:</strong> tieni fermo il dito medio su <code>A:2</code> quando passi da <code>Em (0-2-2-0-0-0)</code> o <code>G (3-2-0-0-0-3)</code> a <code>B7</code> — il medio fa da perno fisso!'
+          ]
+        }
       }
     ];
 
@@ -7264,6 +8139,48 @@ E|-------------------|-------------------|-0~~~~~~~~~~~----------|`,
           ]
         },
         songIds: ['these-days-bon-jovi', 'con-un-deca-883', 'luce-elisa']
+      },
+      {
+        id: 'voicing-add9-larghi-andy-summers',
+        category: 'voicing',
+        level: 'Intermedio',
+        title: 'Voicing add9 "Larghi" (1 – 5 – 9 – 3): lo Stile Andy Summers (The Police)',
+        formula: 'add9 = 1 – 3 – 5 – 9 (senza 7ª!)   |   Sulla chitarra: 1 (E) – 5 (A) – 9 (D) – 3 (G) = es. Gadd9 3-5-7-4-x-x',
+        what: 'Un accordo <strong><code>add9</code></strong> è una normale triade maggiore o minore a cui aggiungi la <strong>9ª maggiore</strong> (la 2ª nota della scala all\'ottava superiore, <em>senza</em> la 7ª). Il colpo di genio di <strong>Andy Summers</strong> nei Police (<em>Every Breath You Take</em>) è disporre le note in ordine larghissimo sulle 4 corde gravi: <strong><code>1 – 5 – 9 – 3</code></strong> (due quinte sovrapposte + la 3ª in cima!). In questo modo la 9ª e la 3ª si trovano a distanza ravvicinata (un solo tono!) creando una brillantezza cristallina e ipnotica che trasforma perfino un semplice giro <code>I – vi – IV – V</code> in un capolavoro moderno!',
+        feel: 'Aperto, lucido, sospeso, elegante e leggermente "elettrico": toglie l\'effetto banale da strumming da spiaggia e dà subito un suono da studio anni \'80/pop-rock d\'autore.',
+        guitarTry: '<strong>In G (Every Breath You Take · con Capo 1 = disco Ab!):</strong> abbassa il pollice al centro del retro del manico e prova il ciclo <strong><code>Gadd9 (3-5-7-4-x-x) → Emadd9 (0-2-4-0-0-0, solo 2 dita!) → Cadd9 (x-3-5-7-5-x) → Dadd9 (x-5-7-9-7-x)</code></strong> arpeggiando in ottavi con leggero palm-mute! Ascolta il salto di colore rispetto ai normali <code>G – Em – C – D</code>!',
+        audioDemo: {
+          label: 'Andy Summers add9 in G: Gadd9 → Emadd9 → Cadd9 → Dadd9 → Gadd9',
+          steps: [
+            { label: 'Iadd9 (Gadd9)',   frets: [3,5,7,4,-1,-1],  ms: 1050 },
+            { label: 'viadd9 (Emadd9)', frets: [0,2,4,0,0,0],    ms: 1050 },
+            { label: 'IVadd9 (Cadd9)',  frets: [-1,3,5,7,5,-1],  ms: 1000 },
+            { label: 'Vadd9 (Dadd9)',   frets: [-1,5,7,9,7,-1],  ms: 1000 },
+            { label: 'Iadd9 (Gadd9)',   frets: [3,5,7,4,-1,-1],  ms: 1450 }
+          ]
+        },
+        songIds: ['every-breath-you-take-police', 'stand-by-me-ben-e-king', 'these-days-bon-jovi']
+      },
+      {
+        id: 'triadi-caged-double-stops-hendrix',
+        category: 'manico',
+        level: 'Intermedio',
+        title: 'Triadi CAGED, Pollice al Basso & Double-Stops (Stile Hendrix / Frusciante)',
+        formula: 'Forma E (pollice 6ª corda) + Forma A (tasto 5–9) + Forma C mobile  |  Abbellimenti su 4ª e 9ª!',
+        what: 'Il segreto della chitarra di <strong>Jimi Hendrix</strong>, <strong>John Frusciante</strong> (<em>Under the Bridge</em>) e <strong>John Mayer</strong> è smettere di suonare barrè rigidi su 6 corde e usare <strong>triadi compatte CAGED sulle corde interne</strong>! Quando suoni un accordo in forma <code>E</code> (es. <code>A: 5-x-7-6-5-x</code>) agganciando il basso col <strong>pollice sinistro sulla 6ª corda</strong>, oppure una forma <code>A</code> ridotta (es. <code>E: x-7-9-9-9-x</code>), il mignolo e l\'anulare restano liberi per aggiungere <strong>double-stops</strong> (bicordi melodici) e hammer-on sulla <strong>4ª sospesa (sus4)</strong> e sulla <strong>9ª (add9)</strong> mentre l\'accordo continua a suonare!',
+        feel: 'Caldo, soul, espressivo e tridimensionale: una sola chitarra suona contemporaneamente come ritmica e come voce solista!',
+        guitarTry: '<strong>In E (Under the Bridge · tasti 4–9):</strong> suona <code>E (x-7-9-9-9-x)</code> al 7º tasto e aggiungi un hammer-on di mignolo/anulare su <code>B:9→10</code> e <code>D:9→11</code>; poi scendi su <code>A (5-x-7-6-5-x)</code> col pollice su <code>E:5</code> e fai cantare il mignolo su <code>B:5h7p5</code>! Prova anche la <strong>forma C mobile di D (<code>x-5-4-2-3-x</code>)</strong> dell\'Intro!',
+        audioDemo: {
+          label: 'Stile Frusciante/Hendrix in E: E (tasto 7) → B (tasto 7) → C#m (tasto 4) → A (tasto 5) → Emaj7',
+          steps: [
+            { label: 'I (E · tasto 7)',      frets: [-1,7,9,9,9,7], ms: 950 },
+            { label: 'V (B · tasto 7)',      frets: [7,-1,9,8,7,-1],ms: 950 },
+            { label: 'vi (C#m · tasto 4)',   frets: [-1,4,6,6,5,4], ms: 950 },
+            { label: 'IV (A · tasto 5)',     frets: [5,-1,7,6,5,-1],ms: 950 },
+            { label: 'Imaj7 (Emaj7 · 7º!)',  frets: [-1,7,9,8,9,7], ms: 1500 }
+          ]
+        },
+        songIds: ['under-the-bridge-rhcp', 'tears-in-heaven-clapton', 'stairway-to-heaven-led-zeppelin', 'nothing-else-matters-metallica']
       }
     ];
 
@@ -8750,6 +9667,111 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
             '<strong>Liv. 1 (5 note comode in Em):</strong> tutta la canzone sta fra i tasti 0 e 5 sulle corde gravi: <code>E (E:0)</code>, <code>G (E:3)</code>, <code>A (A:0)</code>, <code>C (A:3)</code> e <code>D (A:5)</code>. Nell\'Intro lascia entrare solo note lunghe in battere per non sporcare l\'arpeggio di Sambora!',
             '<strong>Liv. 2 (I due rivolti chiave del Ritornello):</strong> su <strong><code>D/F#</code></strong> scendi su <strong><code>F# (E:2)</code></strong>: vedrai com\'è naturale risolvere un tono giù su <code>Em (E:0)</code> nella 1ª frase e un semitono su <code>G (E:3)</code> nella 2ª frase! Poi su <em>"love don\'t last"</em> colpisci <strong><code>G/B (A:2)</code></strong> per spingere dritto sul <code>C (A:3)</code>!',
             '<strong>Liv. 3 (Groove da stadio stile Hugh McDonald):</strong> spingi in ottavi costanti con plettro o dita decise nei Ritornelli, nel Bridge (dove l\'alternanza <code>C A:3 ↔ A A:0</code> crea un crescendo continuo fino alle 2 battute di <code>D A:5</code>) e sotto l\'Assolo di chitarra!'
+          ]
+        },
+        'under-the-bridge-rhcp': {
+          style: 'Basso melodico stile Flea in E → Outro mod:IV in A (4/4 · 84 BPM)',
+          tab: `1) STROFA IN E (E – B – C#m – G#m – A · attacchi morbidi + fill melodici!):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|---------6-------|-----------------|-----------------|
+A|-7-------2-------|-4---------------|-----------------|-----------------|
+E|-----------------|---------4-------|-5---------------|-----------------|
+   I (E)   V (B)     vi(C#m) iii(G#m)  IV (A)
+
+2) RITORNELLO (F#m7 – E – B – F#m7) & OUTRO CORALE IN A (A – C – G – F):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|---------7---2---|-----------------|---------3-------|-----------------|
+E|-2---------------|-2---------------|-5---------------|-3-------1-------|
+   ii(F#m) I   V     ii(F#m)           Outro: I(A) bIII(C) bVII(G) bVI(F)`,
+          levels: [
+            '<strong>Liv. 1 (Ingresso drammatico):</strong> Flea resta in silenzio per tutta l\'Intro e la 1ª Strofa ed entra morbido alla 2ª Strofa sulle fondamentali <code>E (A:7) → B (A:2) → C# (A:4) → G# (E:4) → A (E:5)</code>.',
+            '<strong>Liv. 2 (Ritornello & Outro):</strong> sul Ritornello lega <code>F# (E:2) → E (E:0) → B (A:2) → F# (E:2)</code>; sull\'Outro in A fai cantare il salto di prestito modale <code>A (E:5) → C (A:3) → G (E:3) → F (E:1)</code>!',
+            '<strong>Liv. 3 (Fill pentatonici stile Flea):</strong> tra <code>A (E:5)</code> ed <code>E (A:7)</code> inserisci lo slide melodico <code>A:5/7 → D:6 → G:4</code> (pentatonica maggiore di E)!'
+          ]
+        },
+        'tears-in-heaven-clapton': {
+          style: 'Basso acustico/fretless stile Nathan East in A (4/4 · 80 BPM · bassi congiunti!)',
+          tab: `1) STROFA — LINEA CONGIUNTA CON RIVOLTI (A – E/G# – F#m – A/E – D/F# – E7sus4 – A):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-0---------------|-----------------|-----------------|---------0-------|
+E|---------4-------|-2-------0-------|-2-------0-------|-----------------|
+   I (A)   V/3(G#)   vi(F#)  I/5(E)    IV/3(F#) V7sus4   I (A)
+
+2) PRE-RITORNELLO CROMATICO & BRIDGE IN C (C – G/B – Am – D/F# – G → E7):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-----------------|---------2-------|-3-------2-------|-0---------------|
+E|-2---1---0---2---|-------------0---|-----------------|---------2---3---|
+   F#  E#  E   F#    Bm      E7sus4    C       G/B       Am      D/F# G`,
+          levels: [
+            '<strong>Liv. 1 (Discesa da manuale):</strong> nella Strofa segui la scala di La maggiore al contrario: <code>A (A:0) → G# (E:4) → F# (E:2) → E (E:0) → F# (E:2) → E (E:0) → A (A:0)</code>!',
+            '<strong>Liv. 2 (Cromatismo Pre-Ritornello):</strong> su <em>"I must be strong"</em> fai scendere la 4ª corda di un semitono alla volta: <code>F# (E:2) → E#/F (E:1) → E (E:0) → F# (E:2) → B (A:2) → E (E:0)</code>!',
+            '<strong>Liv. 3 (Bridge in C):</strong> suona <code>C (A:3) → B (A:2) → A (A:0) → F# (E:2) → G (E:3)</code> lasciando vibrare ogni nota con tocco rotondo sul manico!'
+          ]
+        },
+        'stairway-to-heaven-led-zeppelin': {
+          style: 'Contrappunto barocco → Rock epico stile John Paul Jones in Am (4/4 · 82→100 BPM)',
+          tab: `1) LINE CLICHÉ DELLE STROFE (Am – Am/G# – C/G – D/F# – Fmaj7 – G – Am):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-0---------------|-----------------|-----------------|---------0-------|
+E|---------4-------|-3-------2-------|-1-------3-------|-----------------|
+   i (A)   i/7(G#!)  bIII/5(G) IV/3(F#) bVI(F) bVII(G)   i (A)
+
+2) ASSOLO & FINALE EPICO (Am – G – F – G · ottavi potenti stile JPJ!):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-0-0-0-0-0-0-0-0-|-----------------|-----------------|-----------------|
+E|-----------------|-3-3-3-3-3-3-3-3-|-1-1-1-1-1-1-1-1-|-3-3-3-3-3-3-3-3-|
+   i (Am)            bVII (G)          bVI (F)           bVII (G)`,
+          levels: [
+            '<strong>Liv. 1 (I 5 semitoni cromatici):</strong> sulla 4ª corda disegna l\'intero Line Cliché: <code>A (E:5 o A:0) → G# (E:4) → G (E:3) → F# (E:2) → F (E:1)</code>!',
+            '<strong>Liv. 2 (Sezione C / 12 corde):</strong> entra con groove deciso in semiminime/ottavi su <code>A (A:0) → F# (E:2) → F (E:1) → G (E:3)</code> e <code>C (A:3) → D (A:5) → F (E:1) → A (A:0)</code>.',
+            '<strong>Liv. 3 (Esplosione Assolo & Finale):</strong> spingi in ottavi e sedicesimi serrati su <code>Am (A:0 o E:5) → G (E:3) → F (E:1) → G (E:3)</code> raddoppiando le ottave <code>A:5→D:7</code>!'
+          ]
+        },
+        'every-breath-you-take-police': {
+          style: 'Ottavi in palm-mute & precisione metronomica stile Sting (Ab orig. / -1 tasto per G!)',
+          tab: `1) STROFE IN Ab (Ab – Fm – Db – Eb – Ab · ottavi asciutti stile Sting!):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-----------------|-----------------|-4-4-4-4-6-6-6-6-|-----------------|
+E|-4-4-4-4-4-4-4-4-|-1-1-1-1-1-1-1-1-|-----------------|-4-4-4-4-4-4-4-4-|
+   I (Ab · ×2)       vi (Fm · ×2)      IV(Db)  V(Eb)     I (Ab · ×2)
+
+2) VERSIONE IN G (-1 tasto · 0 fatica!) & BRIDGE (Eb – F → D):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-----------------|-----------------|-3-3-3-3-5-5-5-5-|-6-6-6-6-8-8-8-8-|
+E|-3-3-3-3-3-3-3-3-|-0-0-0-0-0-0-0-0-|-----------------|-----------------|
+   I (G · ×2)        vi (Em · ×2)      IV (C)  V (D)     Bridge: bVI(Eb) bVII(F)`,
+          levels: [
+            '<strong>Liv. 1 (Tocco asciutto con pollice/plettro):</strong> Sting suona ottavi regolari con un leggero palm-mute sulle fondamentali: in Ab <code>Ab (E:4) → F (E:1) → Db (A:4) → Eb (A:6)</code>; in G <code>G (E:3) → E (E:0) → C (A:3) → D (A:5)</code>.',
+            '<strong>Liv. 2 (Pre-Ritornello con II7):</strong> su <em>"Oh can\'t you see"</em> spingi su <code>Db (A:4) → Ab (E:4) → Bb (A:1) → Eb (A:6)</code> (in G: <code>C → G → A → D</code>)!',
+            '<strong>Liv. 3 (Bridge potente):</strong> togli il palm-mute e lascia vibrare a pieno volume <code>E (E:0) → F# (E:2) → Eb (A:6)</code> in Ab (o <code>Eb A:6 → F A:8 → D A:5</code> in G)!'
+          ]
+        },
+        'nothing-else-matters-metallica': {
+          style: 'Ballad solenne in 6/8 stile Jason Newsted in Em (6/8 · 46 BPM puntata)',
+          tab: `1) STROFA IN 6/8 (Em – D – C ×3 → G – B7 – Em):
+G|-----------|-----------|-----------|-----------|-----------|-----------|
+D|-----------|-----------|-----------|-----------|-----------|-----------|
+A|-----------|-5---------|-3---------|-----------|-2---------|-----------|
+E|-0---------|-----------|-----------|-3---------|-----------|-0---------|
+   i (Em)      bVII (D)    bVI (C)     bIII (G)    V7 (B7!)    i (Em)
+
+2) RITORNELLO IN 6/8 (C – G – D ×3 → C – B7 – Em · con 5ª/ottava!):
+G|-----------|-----------|-----------|-----------|-----------|-----------|
+D|-----5-----|-----5-----|-----7-----|-----5-----|-----4-----|-----2-----|
+A|-3---------|-5---------|-5---------|-3---------|-2---------|-----------|
+E|-----------|---3-------|-----------|-----------|-----------|-0---------|
+   bVI (C)     bIII (G)    bVII (D)    bVI (C)     V7 (B7!)    i (Em)`,
+          levels: [
+            '<strong>Liv. 1 (Note lunghe in 6/8):</strong> lascia risuonare ogni fondamentale per tutti e 6 gli ottavi: <code>E (E:0) → D (A:5) → C (A:3)</code> e sulla chiusura <code>G (E:3) → B (A:2) → E (E:0)</code>!',
+            '<strong>Liv. 2 (Accento sul 1 e sul 4):</strong> aggiungi una seconda pennata morbida sul 4º ottavo (o sulla 5ª: es. <code>C A:3 → G D:5</code>) per sottolineare il respiro del 6/8.',
+            '<strong>Liv. 3 (Crescendo & Assolo):</strong> suona in ottavi pieni sul Ritornello 2 e sotto l\'assolo di Hetfield, marcando il salto cromatico <code>D# (A:6) → E (A:7)</code> su <code>B7 → Em</code>!'
           ]
         }
       };
@@ -10905,6 +11927,66 @@ E|---------3-3-3-3-|-----------------|---------0-0-0-0-|-----------------|
           '<strong>Dal vivo con Richie alla voce:</strong> nei tour degli anni \'90 e 2000 <em>These Days</em> era uno dei vertici emotivi in scaletta, spesso riarrangiata con una lunga coda acustica o cantata in alcuni concerti direttamente da <strong>Richie Sambora</strong> (che l\'ha suonata spessissimo anche nei propri show solisti)!'
         ],
         relatedIds: ['con-un-deca-883', 'dont-stop-believin-journey', 'with-or-without-you-u2', 'wish-you-were-here-pink-floyd']
+      },
+      'under-the-bridge-rhcp': {
+        era: '1991 · Blood Sugar Sex Magik · Alternative Rock / Funk-Soul',
+        mood: 'Solitudine urbana & redenzione · Triadi Hendrix/Frusciante in E → A',
+        genesis: 'Nata da una poesia privatissima scritta da <strong>Anthony Kiedis</strong> sul proprio taccuino (convinto che fosse troppo malinconica per i Chili Peppers!) e scoperta quasi per caso dal produttore <strong>Rick Rubin</strong>, che insistette perché la facesse leggere a <strong>John Frusciante</strong>. Il chitarrista inventò in poche ore quel giro luminoso e struggente di triadi CAGED stile Jimi Hendrix, trasformando la confessione di solitudine a Los Angeles nel più grande inno della band.',
+        taste: 'È il manifesto della <strong>chitarra ritmico-melodica moderna</strong>: parte spiazzante sull\'oscillazione <code>D ↔ F#</code> (forma C + forma E), si apre nella Strofa in <code>E</code> con double-stops e abbellimenti col pollice sinistro sopra il manico, accende il lampo <code>Emaj7</code> e chiude in una <strong>modulazione corale in A (<code>mod:IV</code>)</strong> sorretta dai prestiti modali <code>A – C – G – F</code>!',
+        curiosities: [
+          '<strong>Il coro gospel del finale:</strong> sul celebre <em>"Under the bridge downtown..."</em> cantarono la madre di John Frusciante (Gail) insieme alle sue amiche del coro della chiesa!',
+          '<strong>La Stratocaster "66" di Frusciante:</strong> il suono cristallino dell\'Intro nasce dal pick-up al manico di una Fender Stratocaster (o Jaguar) con pochissimo riverbero, dove ogni nota della forma C di <code>D</code> risuona come una campana.',
+          '<strong>Un ponte diretto verso Jimi Hendrix:</strong> studiando gli hammer-on sulle triadi di <em>Under the Bridge</em> impari esattamente la stessa tecnica di <em>Little Wing</em> e <em>The Wind Cries Mary</em>!'
+        ],
+        relatedIds: ['wish-you-were-here-pink-floyd', 'these-days-bon-jovi', 'stand-by-me-ben-e-king']
+      },
+      'tears-in-heaven-clapton': {
+        era: '1992 · Rush / MTV Unplugged · Acoustic Rock Ballad (3 Grammy Awards)',
+        mood: 'Dolore trasformato in grazia · Bassi congiunti & fingerstyle puro',
+        genesis: 'Scritta da <strong>Eric Clapton</strong> insieme a <strong>Will Jennings</strong> dopo la tragica scomparsa del figlio Conor di soli 4 anni nel marzo 1991. Incisa prima per la colonna sonora del film <em>Rush</em> e poi consacrata nel leggendario concerto <strong>MTV Unplugged del 1992</strong> (su chitarra classica a corde di nylon), divenne una delle ballate più intense e amate della storia della musica, premiata con 3 Grammy Awards.',
+        taste: 'È una lezione di <strong>eleganza armonica pura</strong>: la Strofa scivola su una linea di basso cantabile creata dai rivolti <code>A → E/G# → F#m → A/E → D/F# → E7sus4 → A</code>; il Pre-Ritornello tesse una discesa cromatica struggente (<code>F#m → C#7/E# → Em6 → F#7 → Bm</code>); e il Bridge apre un raggio di luce modulando in <strong>C maggiore (<code>mod:bIII</code>)</strong> prima di tornare dolcemente a casa!',
+        curiosities: [
+          '<strong>Chitarra classica in mano a un re del blues:</strong> sul palco di <em>MTV Unplugged</em> Clapton scelse una chitarra a corde di nylon proprio per la dolcezza intima dei rivolti arpeggiati in fingerstyle.',
+          '<strong>Il basso che "canta" da solo:</strong> prova a suonare solo le note del pollice della Strofa (<code>A – G# – F# – E – F# – E – A</code>): è già una melodia completa!',
+          '<strong>La modulazione del Bridge:</strong> il passaggio <code>A → C</code> (una 3ª minore sopra) è lo stesso "colpo di luce" usato spesso da Beatles e Queen per cambiare orizzonte emotivo.'
+        ],
+        relatedIds: ['love-of-my-life-queen', 'blackbird-beatles', 'hallelujah-cohen-buckley']
+      },
+      'stairway-to-heaven-led-zeppelin': {
+        era: '1971 · Led Zeppelin IV · Folk-Rock Progressivo / Hard Rock Epico',
+        mood: 'Mistiero medievale → crescendo travolgente · Line Cliché in Am',
+        genesis: 'Composta da <strong>Jimmy Page</strong> e <strong>Robert Plant</strong> tra il cottage gallese di Bron-Yr-Aur (senza elettricità!) e la storica residenza di Headley Grange nel <strong>1970–71</strong>, <em>Stairway to Heaven</em> fu costruita come un\'unica grande curva emotiva di 8 minuti: parte con chitarra acustica e flauti dolci rinascimentali, attraversa arpeggi a 12 corde elettriche e culmina in uno degli assoli di chitarra più celebri di tutti i tempi.',
+        taste: 'È l\'enciclopedia della <strong>chitarra acustica ed elettrica in La minore</strong>: apre col <strong>Line Cliché di 5 semitoni sulla 4ª corda</strong> (<code>Am → Am/G# → C/G → D/F# → Fmaj7</code> ai tasti 5–8), contrappone il chiarore <strong>Dorico</strong> di <code>D</code> alla malinconia <strong>Eolia</strong> di <code>Fmaj7</code> e si scatena nel finale sulla cadenza epica <code>Am – G – F – G</code>!',
+        curiosities: [
+          '<strong>La doppia manico Gibson EDS-1275:</strong> Jimmy Page fece costruire la sua leggendaria chitarra a due manici (12 corde sopra, 6 corde sotto) proprio per poter suonare dal vivo tutti gli strati di <em>Stairway to Heaven</em> senza cambiare strumento!',
+          '<strong>L\'assolo inciso con una Telecaster:</strong> contrariamente a quanto molti pensano, il celebre assolo finale non fu registrato con la Les Paul ma con la <strong>Fender Telecaster del 1959</strong> regalatagli da Jeff Beck!',
+          '<strong>Il "mito" dei negozi di chitarra:</strong> l\'arpeggio iniziale è diventato così iconico da ispirare la celebre gag del film <em>Wayne\'s World</em> ("No Stairway!").'
+        ],
+        relatedIds: ['hotel-california-eagles', 'nothing-else-matters-metallica', 'wish-you-were-here-pink-floyd']
+      },
+      'every-breath-you-take-police': {
+        era: '1983 · Synchronicity · New Wave / Pop-Rock (Canzone più trasmessa della storia radiofonica USA)',
+        mood: 'Ipnotico, lucido & inquietante · Voicing add9 larghi di Andy Summers',
+        genesis: 'Scritta da <strong>Sting</strong> nel <strong>1982</strong> in Giamaica (alla stessa scrivania di Ian Fleming, autore di James Bond!) nel pieno della fine del suo primo matrimonio. Quando Sting portò la demo all\'organo Hammond in studio, mancava ancora la firma sonora: fu <strong>Andy Summers</strong> a inventare in una sola take quel riff arpeggiato di accordi <strong><code>add9</code></strong> in palm-mute, creando uno dei riff di chitarra più riconoscibili della musica moderna.',
+        taste: 'Stesso giro <strong><code>I – vi – IV – V</code></strong> di <em>Stand by Me</em>, ma completamente trasfigurato dai <strong>voicing <code>add9</code> larghi (<code>1 – 5 – 9 – 3</code>)</strong> in palm-mute! La 9ª aggiunta crea una tensione gelida e cristallina che svela la doppia faccia del testo — spesso scambiato per canzone d\'amore, in realtà un ritratto ossessivo di gelosia e controllo — spezzata dal <code>II7</code> del Pre-Ritornello e dal Bridge in prestito modale <code>bVI – bVII → V</code>.',
+        curiosities: [
+          '<strong>Una sola take in studio:</strong> Andy Summers registrò la celebre parte di chitarra al primo colpo su una Fender Stratocaster (con chorus leggero e delay corto), lasciando Sting e Stewart Copeland a bocca aperta!',
+          '<strong>Il record assoluto delle radio:</strong> secondo BMI, <em>Every Breath You Take</em> è la canzone più trasmessa nella storia della radio americana (oltre 15 milioni di passaggi!).',
+          '<strong>La palestra di stretch più famosa al mondo:</strong> padroneggiare <code>4-6-8-5-x-x</code> ti apre l\'estensione della mano sinistra per tutta la vita chitarristica!'
+        ],
+        relatedIds: ['stand-by-me-ben-e-king', 'with-or-without-you-u2', 'dont-stop-believin-journey']
+      },
+      'nothing-else-matters-metallica': {
+        era: '1991 · Metallica ("The Black Album") · Power Ballad / Acoustic-Metal',
+        mood: 'Intimo & solenne · 6/8 su corde aperte dal 1º al 12º tasto',
+        genesis: 'Nata nel <strong>1990</strong> in una stanza d\'albergo durante il tour: <strong>James Hetfield</strong> stava parlando al telefono con la sua ragazza tenendo la cornetta con la mano sinistra, e con la destra iniziò ad arpeggiare le <strong>4 corde a vuoto della chitarra (<code>E – G – B – e</code>)</strong>! All\'inizio Hetfield la considerava troppo personale per i Metallica, finché Lars Ulrich la sentì su una cassetta e lo convinse a farne il cuore orchestrale del <em>Black Album</em> (con arrangiamento d\'archi di Michael Kamen).',
+        taste: 'È il ponte perfetto tra chitarra classica e rock: il tempo in <strong>6/8</strong>, le <strong>corde aperte usate come pedale d\'arpa</strong> dal 1º al 12º tasto, la discesa scura Eolia delle Strofe (<code>Em – D – C</code>), la schiarita sul relativo maggiore del Ritornello (<code>C – G – D</code>) e l\'immancabile chiusura sulla <strong>dominante armonica <code>B7 (V7|harm)</code></strong> creano un equilibrio perfetto tra vulnerabilità e potenza.',
+        curiosities: [
+          '<strong>4 note a mano sinistra vuota:</strong> le prime 4 battute del brano sono letteralmente le corde 6ª, 3ª, 2ª e 1ª a vuoto — probabilmente l\'intro più celebre mai scritto senza premere un solo tasto!',
+          '<strong>L\'assolo è di James Hetfield (non Kirk Hammett):</strong> uno dei rari brani dei Metallica in cui il leggendario assolo finale melodico in 6/8 è suonato dal cantante/chitarrista ritmico James Hetfield.',
+          '<strong>Perfetta su acustica o classica:</strong> proprio perché nasce dal fingerstyle puro <code>p–i–m–a</code> in Mi minore, suona magnetica anche su una sola chitarra acustica senza amplificatore!'
+        ],
+        relatedIds: ['stairway-to-heaven-led-zeppelin', 'hotel-california-eagles', 'these-days-bon-jovi']
       }
     };
 
