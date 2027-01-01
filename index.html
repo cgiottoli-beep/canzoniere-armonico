@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.88
+            v1.89
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1255,9 +1255,16 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.88';
+    const APP_VERSION = 'v1.89';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.89',
+        date: '1 Gen 2027',
+        items: [
+          'Fix completo della scheda «Analisi Armonica & Manico» di «Too Much Love Will Kill You» (Queen): sistemati tutti i campi Scheda tecnica, Griglia armonica a battute e Tabella trasposizione interattiva (eliminati tutti gli «undefined»).'
+        ]
+      },
       {
         version: 'v1.88',
         date: '1 Gen 2027',
@@ -6555,9 +6562,9 @@ In Am*: | F         | G         | Am        | G         |`
           'Bridge pop-rock nostalgico (vi – IV – I – V)'
         ],
         meta: {
-          keyText: 'C maggiore (Do maggiore — 0 alterazioni · 100% diatonica!)',
-          meterText: '4/4 (~80 BPM feel ballad · 160 double-time)',
-          structureText: 'Strofa 1 – Strofa 2 (con Pre-Ritornello discendente) – Ritornello – Interludio – Strofa 3 – Bridge – Doppio Ritornello – Strumentale – Outro & Coda',
+          keyDesc: 'C maggiore (Do maggiore — 0 alterazioni · 100% diatonica!)',
+          meterDesc: '4/4 (~80 BPM feel ballad · 160 double-time)',
+          structure: 'Strofa 1 – Strofa 2 (con Pre-Ritornello discendente) – Ritornello – Interludio – Strofa 3 – Bridge – Doppio Ritornello – Strumentale – Outro & Coda',
           conceptsText: 'Respiro sus4→I (Csus4→C) e retrograda V→IV; discesa del basso Am–G–F–C/E–Dm7–G7sus4; salita dell\'Interludio Dm–C/E–G–Am; dominante sospesa pianistica V7sus4 (Dm7/G = F/G) e Bridge vi–IV–I–V'
         },
         readingTip: '<strong>100% accordi di Do maggiore (nessun accordo fuori tonalità!)</strong>, ma resa emozionante come una colonna sonora da <strong>3 trucchi d\'arrangiamento</strong>: <strong>1)</strong> le micro-sospensioni <strong><code>Csus4 → C</code></strong> e <strong><code>Gsus4 → G</code></strong> (1 solo dito che si appoggia e si alza!); <strong>2)</strong> la splendida discesa del basso prima del Ritornello <strong><code>Am → G → F → C/E → Dm7 → G7sus4</code></strong>; <strong>3)</strong> il colore aperto di <strong><code>Fsus2 (x-x-3-0-1-1)</code></strong> al posto del barrè di Fa! Vuoi zero barrè assoluto? Clicca <strong>Zero barrè = G</strong> (oppure metti il Capo al 5º tasto usando le forme di G = pitch originale <code>C</code>!).',
@@ -6599,7 +6606,12 @@ In G*:  | Em   C   | G   D   | (×3)  →  | Am7  | C    D7sus4  |`
           }
         ],
         transpositionTable: {
-          keys: ['C (Orig.)', 'G (Zero barrè)', 'D', 'A'],
+          keys: [
+            { root: 'C', label: 'In C (Orig.)' },
+            { root: 'G', label: 'In G (Zero barrè)' },
+            { root: 'D', label: 'In D' },
+            { root: 'A', label: 'In A' }
+          ],
           rows: [
             { degree: 'Isus4 → I',    role: 'Respiro sospeso (Strofa & Ritorn.)', chords: ['Csus4 → C', 'Gsus4 → G', 'Dsus4 → D', 'Asus4 → A'] },
             { degree: 'V → IV',       role: 'Cadenza retrograda pop-rock',        chords: ['G → F', 'D → C', 'A → G', 'E → D'] },
@@ -8038,26 +8050,68 @@ You'd [I/3]give your life, you'd [IV]sell your soul, but [I/5]here it comes a[#i
 [Isus2]In the [I]end  [V/4]  [IV/5]
 [IV/2]In the [I]end`,
         meta: {
-          key: 'Sol Maggiore (G) — 1 diesis (F#) · Prestito Eolio sul finale (Cmadd9)',
-          meter: '4/4 · ~73 BPM (Ballad orchestrale con crescendo dinamico)',
+          keyDesc: 'Sol Maggiore (G) — 1 diesis (F#) · Prestito Eolio sul finale (Cmadd9)',
+          meterDesc: '4/4 · ~73 BPM (Ballad orchestrale con crescendo dinamico)',
           structure: 'Intro (Pedale) – Strofa 1 & 2 – Rit. 1 – Strofa 3 & 4 – Rit. 2 – Assolo Brian May – Rit. Finale & Coda',
-          concepts: 'Pedale di tonica (D/G, C/G), Basso discendente diatonico (G→F#→E→D→C→B→A), #ivø7 / vii°7/V (C#m7b5), Cadenza plagale minore (C → Cmadd9), Assolo cantabile su note guida (Sol Ionico)'
+          conceptsText: 'Pedale di tonica (D/G, C/G), Basso discendente diatonico (G→F#→E→D→C→B→A), #ivø7 / vii°7/V (C#m7b5), Cadenza plagale minore (C → Cmadd9), Assolo cantabile su note guida (Sol Ionico)'
         },
         readingTip: 'Osserva il movimento chirurgico del basso: fermo sul <strong>pedale di <code>G</code></strong> nell\'Intro, in <strong>discesa diatonica</strong> per 7 note nella Strofa (<code>G → F# → E → D → C → B → A</code>), e in <strong>salita cromatica</strong> nel Ritornello (<code>B → C → D → C# → D</code>) prima del colpo di teatro <code>C → Cmadd9</code> sulla coda. Apri il tab <strong>TAB / Fingerstyle & Assolo</strong> per il percorso guidato in 5 step dell\'assolo di Brian May!',
         summaryGrid: [
-          { section: 'Intro (Pedale)', bars: '| I(sus2) – I | V/4 – IV/5 | I – IV/3 | Vsus4 – V |', note: 'In G: Gsus2–G | D/G–C/G | G–C/E | Dsus4–D (basso ancorato sul G)' },
-          { section: 'Strofa (Discesa)', bars: '| I – IV/5 | I | I – V/3 | vi – iii/b3 | IV – IV/7 |', note: 'In G: G–C/G | G | G–D/F# | Em–Bm/D | C–C/B (basso G→F#→E→D→C→B!)' },
-          { section: 'Pre-ritornello', bars: '| ii – vi | ii – vi | Vsus4 – V | IV/2 |', note: 'In G: Am–Em | Am–Em | Dsus4–D | C/D (= D9sus4, massima attesa!)' },
-          { section: 'Ritornello', bars: '| I – IV | vi – V | (×2) || I/3 – IV | I/5 – #ivø7 | I/5 – IV/2 | I |', note: 'In G: G–C–Em–D (×2) poi G/B–C–G/D–C#m7b5! Salita cromatica da manuale' },
-          { section: 'Assolo Brian May', bars: '| I – IV/5 | I – V/3 | vi – V | IV – ii | vi – ii – vi | Vsus4 – V – IV/2 |', note: 'Sol Maggiore (Box 12–15 → 19 → 22): centra 3ª di G, F# su D/F#, bend ½ tono B→C su C, climax 22b24!' },
-          { section: 'Coda (Prestito)', bars: '| I/5 | IV – ivadd9 | Isus2 → I – V/4 – IV/5 | I |', note: 'In G: G/D | C → Cmadd9 (Eb–D–C–G, prestito dal Sol minore parallelo) → G' }
+          {
+            title: 'Intro — Pedale di Tonica (Piano elettrico / Arpeggio)',
+            badge: 'Isus2 → I – V/4 – IV/5 – I  |  IV/3 – Vsus4 – V',
+            variant: 'home',
+            cue: 'Basso ancorato sul G (6ª corda, 3º tasto) mentre gli accordi respirano sopra',
+            grid: `Gradi:  | Isus2 → I | V/4  IV/5 | I    IV/3 | Vsus4  V |
+In G:   | Gsus2 → G | D/G  C/G  | G    C/E  | Dsus4  D |`
+          },
+          {
+            title: 'Strofa — Basso Discendente Diatonico (G → F# → E → D → C → B → A)',
+            badge: 'I – IV/5 – I | I – V/3 – vi – iii/b3 – IV – IV/7 | ii – vi (×2) | Vsus4 – V – IV/2',
+            variant: 'home',
+            cue: '"I\'m just the pieces of the man I used to be..."',
+            grid: `Gradi:  | I    IV/5 | I      | I    V/3 | vi  iii/b3 | IV  IV/7 | ii – vi (×2) | Vsus4 – V  IV/2 |
+In G:   | G    C/G  | G      | G    D/F#| Em  Bm/D   | C   C/B  | Am – Em (×2) | Dsus4 – D  C/D  |`
+          },
+          {
+            title: 'Ritornello — Esplosione Orchestrale & Salita Cromatica #ivø7',
+            badge: 'I – IV – vi – V (×2)  ||  I/3 – IV – I/5 – #ivø7  |  I/5 – IV/2 – I',
+            variant: 'mod',
+            cue: '"Too much love will kill you if you can\'t make up your mind..."',
+            grid: `Gradi:  | I   IV  | vi  V   | (×2) || I/3  IV  | I/5   #ivø7  | I/5  IV/2 | I |
+In G:   | G   C   | Em  D   | (×2) || G/B  C   | G/D   C#m7b5 | G/D  C/D  | G |`
+          },
+          {
+            title: 'Assolo di Brian May — Red Special in Sol Maggiore (16 battute · Note Guida!)',
+            badge: 'Box 12–15 → 19 → 22 · 19b20 (½ tono!) · Climax 22b24~',
+            variant: 'home',
+            cue: 'Centra la 3ª di G (B), F# su D/F#, E su Em, bend ½ tono B→C su C e climax 22b24!',
+            grid: `Gradi:  | I – IV/5 | I – V/3 | vi – V | IV – ii | vi – ii – vi | Vsus4 – V – IV/2 |
+In G:   | G – C/G  | G – D/F#| Em – D | C  – Am | Em – Am – Em | Dsus4 – D – C/D  |`
+          },
+          {
+            title: 'Coda — Cadenza Plagale Minore (Prestito Eolio IV → ivadd9 → I)',
+            badge: 'I/5 – IV – ivadd9  |  Isus2 → I – V/4 – IV/5 – I',
+            variant: 'modal',
+            cue: '"Too much love will kill you... in the end"',
+            grid: `Gradi:  | I/5 | IV  → ivadd9   | Isus2 → I  V/4  IV/5 | IV/2  I |
+In G:   | G/D | C   → Cmadd9!  | Gsus2 → G  D/G  C/G  | C/D   G |`
+          }
         ],
-        transpositionTable: [
-          { key: 'G', label: 'Sol Maggiore (Originale Queen · Made in Heaven)', chords: 'G – D/G – C/G – D/F# – Em – C – C/B – Am – C#m7b5 – Cmadd9' },
-          { key: 'C', label: 'Do Maggiore (Ottima per voci più alte o piano)', chords: 'C – G/C – F/C – G/B – Am – F – F/E – Dm – F#m7b5 – Fmadd9' },
-          { key: 'D', label: 'Re Maggiore (Brillante su acustica con bassi D/A)', chords: 'D – A/D – G/D – A/C# – Bm – G – G/F# – Em – G#m7b5 – Gmadd9' },
-          { key: 'A', label: 'La Maggiore (Molto comoda per chitarra elettrica)', chords: 'A – E/A – D/A – E/G# – F#m – D – D/C# – Bm – D#m7b5 – Dmadd9' }
-        ],
+        transpositionTable: {
+          keys: [
+            { root: 'G', label: 'In G (Orig. Queen · Top!)' },
+            { root: 'C', label: 'In C (Voce acuta / Piano)' },
+            { root: 'D', label: 'In D (Acustica brillante)' },
+            { root: 'A', label: 'In A (Elettrica comoda)' }
+          ],
+          rows: [
+            { degree: 'I – V/4 – IV/5',     role: 'Intro Pedale di Tonica',     chords: ['G – D/G – C/G', 'C – G/C – F/C', 'D – A/D – G/D', 'A – E/A – D/A'] },
+            { degree: 'I – V/3 – vi – IV – IV/7 – ii', role: 'Discesa Strofa', chords: ['G – D/F# – Em – C – C/B – Am', 'C – G/B – Am – F – F/E – Dm', 'D – A/C# – Bm – G – G/F# – Em', 'A – E/G# – F#m – D – D/C# – Bm'] },
+            { degree: 'I/3 – IV – I/5 – #ivø7', role: 'Salita cromatica Rit.', chords: ['G/B – C – G/D – C#m7b5', 'C/E – F – C/G – F#m7b5', 'D/F# – G – D/A – G#m7b5', 'A/C# – D – A/E – D#m7b5'] },
+            { degree: 'IV → ivadd9 → I',    role: 'Coda Plagale Minore',        chords: ['C → Cmadd9 → G', 'F → Fmadd9 → C', 'G → Gmadd9 → D', 'D → Dmadd9 → A'] }
+          ]
+        },
         transpositionTip: 'La tonalità originale di <strong>Sol Maggiore (G)</strong> è già la più comoda sia per la chitarra ritmica (corde a vuoto e bassi naturali su <code>G – F# – E – D – C – B – A</code>) sia per l\'assolo di Brian May (12º–15º tasto con note di riferimento semplicissime). Se la voce è troppo alta, prova <strong>D</strong> con un filo di morbidezza o scendi di un tono in <strong>F</strong> con Capo al 3º su forme di D.',
         notes: [
           {
