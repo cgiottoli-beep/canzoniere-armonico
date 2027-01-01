@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Canzoniere" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='white'%3EI-V%3C/text%3E%3C/svg%3E" />
-  <title>Canzoniere Armonico a Gradi · v1.83</title>
+  <title>Canzoniere Armonico a Gradi · v1.84</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -344,7 +344,7 @@
           </button>
           <button id="btnVersionBadge" type="button" title="Vedi versione e novità del Canzoniere"
             class="text-[10px] leading-none font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            v1.83
+            v1.84
           </button>
         </div>
         <select id="songSelect" aria-label="Seleziona brano"
@@ -1117,9 +1117,18 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v1.83';
+    const APP_VERSION = 'v1.84';
     const APP_UPDATED = '1 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v1.84',
+        date: '1 Gen 2027',
+        items: [
+          'Nuovo brano #35: «Too Much Love Will Kill You» (Queen · Made in Heaven, 1995) in Sol Maggiore con link YouTube ufficiale, analisi armonica (pedale di tonica, basso discendente diatonico, #ivø7 C#m7b5 e coda modale C → Cmadd9), guida basso stile John Deacon, Storia e Analisi Tematica.',
+          'Percorso di Studio Completo + TAB a 6 corde per l\'Assolo di Brian May (5 step progressivi dalla ritmica al climax 22b24 con alternativa per chitarre a 21/22 tasti, intonazione bending ½ tono vs 1 tono e tabella settimanale 60% → 80% → 100% BPM).',
+          'Nuova scheda Teoria Armonica #30 («Assolo Cantabile sulle Note Guida & Bending Espressivi — Stile Brian May») con demo audio interattiva + 6 nuovi voicing in VOICING_DB (D/G, Bm/D, C/B, C#m7b5 aperto/compatto, Cmadd9).'
+        ]
+      },
       {
         version: 'v1.83',
         date: '1 Gen 2027',
@@ -2052,6 +2061,22 @@
       ],
       'B/D#': [
         { label: 'Compatta 4 corde (x-6-4-4-4-x)', zone: 'mid', frets: [-1,6,4,4,4,-1], formula: '3 - 5 - 1 - 3', tip: '1º rivolto pulitissimo: il basso D# (A:6) scivola di 1 tasto su E (A:7)!' }
+      ],
+      'D/G': [
+        { label: 'Pedale di Tonica G (3-x-0-2-3-2)', zone: 'open', frets: [3,-1,0,2,3,2], formula: 'G(pedale) - 1 - 5 - 1 - 3', tip: 'Triade di D sopra il basso pedale G (6ª corda, 3º tasto): suono pianistico dell\'Intro di Too Much Love Will Kill You!' }
+      ],
+      'Bm/D': [
+        { label: 'Rivolto compatto 4 corde (x-x-0-4-3-2)', zone: 'open', frets: [-1,-1,0,4,3,2], formula: 'b3 - 1 - b3 - 5', tip: '1º rivolto di Bm col Re a vuoto al basso: collega fluidamente Em → Bm/D → C nella strofa.' }
+      ],
+      'C/B': [
+        { label: 'Passaggio C → C/B → Am (x-2-2-0-1-0)', zone: 'open', frets: [-1,2,2,0,1,0], formula: '7 - 3 - 5 - 1 - 3', tip: 'Da C (x-3-2-0-1-0) sposta solo il basso dal 3º al 2º tasto sulla 5ª corda lasciando fermo l\'indice su B:1!' }
+      ],
+      'C#m7b5': [
+        { label: 'Aperta facile 2 dita! (x-4-2-0-0-0)', zone: 'open', frets: [-1,4,2,0,0,0], formula: '1 - b3 - b5 - b7 - b3', tip: 'Suono cristallino su acustica con sole due dita (A:4 = C#, D:2 = E + 3 corde a vuoto G-B-e): perfetta sul picco del ritornello!' },
+        { label: 'Compatta 4 corde (x-4-5-4-5-x)', zone: 'mid', frets: [-1,4,5,4,5,-1], formula: '1 - b5 - b7 - b3', tip: 'Voicing jazz/rock chiuso al 4º tasto (#ivø7 = viiø7/V in G): massima tensione operistica prima del G/D!' }
+      ],
+      'Cmadd9': [
+        { label: 'Arpeggio Finale Queen (x-3-1-0-3-x)', zone: 'open', frets: [-1,3,1,0,3,-1], formula: '1 - b3 - 5 - 9', tip: 'C (A:3), Eb (D:1), G a vuoto (G:0) e 9ª D (B:3) tenuta comune col G finale: brivido garantito sulla coda!' }
       ]
     };
 
@@ -7775,6 +7800,203 @@ E|-------------------|-3-----------------|-------------------|----------|-------
             '<strong>Passaggio pulito su <code>B7 (x-2-1-2-0-2)</code>:</strong> tieni fermo il dito medio su <code>A:2</code> quando passi da <code>Em (0-2-2-0-0-0)</code> o <code>G (3-2-0-0-0-3)</code> a <code>B7</code> — il medio fa da perno fisso!'
           ]
         }
+      },
+      {
+        id: 'too-much-love-will-kill-you-queen',
+        youtubeUrl: 'https://youtu.be/XUjmU1kq_LQ',
+        title: 'Too Much Love Will Kill You',
+        artist: 'Queen (1995 · Made in Heaven) · Assolo di Brian May',
+        category: 'analisi',
+        addedOrder: 35,
+        lyricsComplete: false,
+        defaultKey: 'G',
+        tags: ['Power Ballad', 'Pedale di Tonica', 'Basso Discendente', '#ivø7 (vii/V)', 'Prestito Modale iv', 'Assolo Brian May'],
+        concepts: ['pedale-tonica', 'basso-discendente', 'dominanti-secondari', 'interscambio-modale', 'solo-note-guida'],
+        body: `## Intro — Pedale di Tonica (Piano elettrico / Arpeggio)
+[Isus2] → [I]  [V/4]  [IV/5]  [I]  |  [IV/3]  [Vsus4]  [V]
+
+## Strofe 1 & 2 — Basso discendente diatonico (G → F# → E → D → C → B → A)
+[I]  (Spunto: "I'm just the pieces...")  [IV/5]  [I]
+[I]  [V/3]  [vi]  [iii/b3]  ("...bitter tears...")  [IV]  [IV/7]
+[ii]  [vi]  [ii]  [vi]  ("...far away from home...")  [Vsus4]  [V]  [IV/2]
+
+## Ritornello 1 — Esplosione orchestrale & Cromatismo #ivø7
+[I]  ("Too much love will kill you...")  [IV]  [vi]  [V]
+[I]  ("Torn between...")  [IV]  [vi]  [V]
+[I/3]  ("Headed for disaster...")  [IV]  [I/5]  [#iv7b5|secdom]  (tensione sul C#!)
+[I/5]  ("...every time")  [IV/2]  [I]  |  [V/4]  [IV/5]  [I]  [IV/3]  [Vsus4]
+
+## Strofe 3 & 4 — Ingresso ritmica piena (stessa armonia di Strofe 1–2)
+[I]  ("I'm just the shadow...")  [IV/5]  [I]
+[I]  [V/3]  [vi]  [iii/b3]  [IV]  [IV/7]
+[ii]  [vi]  [ii]  [vi]  [Vsus4]  [V]  [IV/2]
+
+## Ritornello 2 — Seconda esplosione prima dell'Assolo
+[I]  [IV]  [vi]  [V]  |  [I]  [IV]  [vi]  [V]
+[I/3]  [IV]  [I/5]  [#iv7b5|secdom]  |  [I/5]  [IV/2]  [I]
+
+## Assolo di Brian May — Red Special in Sol Maggiore (16 battute · Note Guida!)
+[I]  (Frase 1: slide 14s16 su B = 3ª di G!)  [IV/5]  [I]  (15b17r15 → 14~ su F#!)
+[I]  [V/3]  (Frase 2: F# → G → A → B)  [vi]  (E tenuta B:17~)  [V]
+[IV]  (Frase 3: bending ½ tono 19b20 B→C!)  [ii]  (cascata Sol Magg.)  [vi]  (E su D:14~)
+[ii]  (Frase 4: rincorsa G:12-14-16)  [vi]  [Vsus4]  [V]  [IV/2]  (CLIMAX 22b24~ → Ritornello!)
+
+## Ritornello Finale & Coda — Cadenza Plagale Minore (IV → ivadd9 → I)
+[I]  [IV]  [vi]  [V]  |  [I]  [IV]  [vi]  [V]
+[I/3]  [IV]  [I/5]  [#iv7b5|secdom]  (respiro drammatico!)
+[I/5]  ("Too much love will kill you...")  [IV]  [ivadd9]  (prestito Eolio Cmadd9: Eb–D–C–G!)
+[Isus2] → [I]  ("...in the end")  [V/4]  [IV/5]  [IV/2]  [I]`,
+        meta: {
+          key: 'Sol Maggiore (G) — 1 diesis (F#) · Prestito Eolio sul finale (Cmadd9)',
+          meter: '4/4 · ~73 BPM (Ballad orchestrale con crescendo dinamico)',
+          structure: 'Intro (Pedale) – Strofa 1 & 2 – Rit. 1 – Strofa 3 & 4 – Rit. 2 – Assolo Brian May – Rit. Finale & Coda',
+          concepts: 'Pedale di tonica (D/G, C/G), Basso discendente diatonico (G→F#→E→D→C→B→A), #ivø7 / vii°7/V (C#m7b5), Cadenza plagale minore (C → Cmadd9), Assolo cantabile su note guida (Sol Ionico)'
+        },
+        readingTip: 'Osserva il movimento chirurgico del basso: fermo sul <strong>pedale di <code>G</code></strong> nell\'Intro, in <strong>discesa diatonica</strong> per 7 note nella Strofa (<code>G → F# → E → D → C → B → A</code>), e in <strong>salita cromatica</strong> nel Ritornello (<code>B → C → D → C# → D</code>) prima del colpo di teatro <code>C → Cmadd9</code> sulla coda. Apri il tab <strong>TAB / Fingerstyle & Assolo</strong> per il percorso guidato in 5 step dell\'assolo di Brian May!',
+        summaryGrid: [
+          { section: 'Intro (Pedale)', bars: '| I(sus2) – I | V/4 – IV/5 | I – IV/3 | Vsus4 – V |', note: 'In G: Gsus2–G | D/G–C/G | G–C/E | Dsus4–D (basso ancorato sul G)' },
+          { section: 'Strofa (Discesa)', bars: '| I – IV/5 | I | I – V/3 | vi – iii/b3 | IV – IV/7 |', note: 'In G: G–C/G | G | G–D/F# | Em–Bm/D | C–C/B (basso G→F#→E→D→C→B!)' },
+          { section: 'Pre-ritornello', bars: '| ii – vi | ii – vi | Vsus4 – V | IV/2 |', note: 'In G: Am–Em | Am–Em | Dsus4–D | C/D (= D9sus4, massima attesa!)' },
+          { section: 'Ritornello', bars: '| I – IV | vi – V | (×2) || I/3 – IV | I/5 – #ivø7 | I/5 – IV/2 | I |', note: 'In G: G–C–Em–D (×2) poi G/B–C–G/D–C#m7b5! Salita cromatica da manuale' },
+          { section: 'Assolo Brian May', bars: '| I – IV/5 | I – V/3 | vi – V | IV – ii | vi – ii – vi | Vsus4 – V – IV/2 |', note: 'Sol Maggiore (Box 12–15 → 19 → 22): centra 3ª di G, F# su D/F#, bend ½ tono B→C su C, climax 22b24!' },
+          { section: 'Coda (Prestito)', bars: '| I/5 | IV – ivadd9 | Isus2 → I – V/4 – IV/5 | I |', note: 'In G: G/D | C → Cmadd9 (Eb–D–C–G, prestito dal Sol minore parallelo) → G' }
+        ],
+        transpositionTable: [
+          { key: 'G', label: 'Sol Maggiore (Originale Queen · Made in Heaven)', chords: 'G – D/G – C/G – D/F# – Em – C – C/B – Am – C#m7b5 – Cmadd9' },
+          { key: 'C', label: 'Do Maggiore (Ottima per voci più alte o piano)', chords: 'C – G/C – F/C – G/B – Am – F – F/E – Dm – F#m7b5 – Fmadd9' },
+          { key: 'D', label: 'Re Maggiore (Brillante su acustica con bassi D/A)', chords: 'D – A/D – G/D – A/C# – Bm – G – G/F# – Em – G#m7b5 – Gmadd9' },
+          { key: 'A', label: 'La Maggiore (Molto comoda per chitarra elettrica)', chords: 'A – E/A – D/A – E/G# – F#m – D – D/C# – Bm – D#m7b5 – Dmadd9' }
+        ],
+        transpositionTip: 'La tonalità originale di <strong>Sol Maggiore (G)</strong> è già la più comoda sia per la chitarra ritmica (corde a vuoto e bassi naturali su <code>G – F# – E – D – C – B – A</code>) sia per l\'assolo di Brian May (12º–15º tasto con note di riferimento semplicissime). Se la voce è troppo alta, prova <strong>D</strong> con un filo di morbidezza o scendi di un tono in <strong>F</strong> con Capo al 3º su forme di D.',
+        notes: [
+          '<strong>1. Perché l\'armonia ti prende allo stomaco:</strong> il brano combina tre firme classiche dei Queen: (a) <strong>pedale di tonica</strong> nell\'Intro (<code>G – D/G – C/G</code>), (b) <strong>linea di basso diatonica discendente</strong> nella Strofa (<code>G → F# → E → D → C → B → A</code>), e (c) <strong>tensione cromatica operistica</strong> nel Ritornello con il <code>C#m7b5</code> (o <code>C#dim7</code>, funzione <code>vii°7/V</code>) che spinge irresistibilmente sul <code>G/D</code> cadenzale.',
+          '<strong>2. Il colpo di teatro finale (<code>IV → ivadd9</code>):</strong> sull\'ultima frase prima di <em>"in the end"</em>, il <code>C</code> maggiore si scurisce in <strong><code>Cmadd9 (x-3-1-0-3-x)</code></strong>, prestito dal modo <strong>Eolio</strong> (Sol minore parallelo). La nota <code>Eb</code> (<code>b6</code> di Sol) abbassa di un semitono la luminosità del pezzo, mentre la 9ª <code>D</code> resta sospesa come nota comune con il <code>G</code> di arrivo.',
+          '<strong>3. Voicing Base vs Ricchi sulla ritmica:</strong> nella strofa tieni l\'<strong>anulare fisso su <code>B:3 (D)</code></strong> tra <code>G (3-2-0-0-3-3)</code>, <code>D/F# (2-x-0-2-3-2)</code> e <code>Em7 (0-2-2-0-3-0)</code>; poi aggancia <code>C (x-3-2-0-1-0) → C/B (x-2-2-0-1-0) → Am (x-0-2-2-1-0)</code> tenendo fermo l\'indice su <code>B:1 (C)</code>! Nel ritornello prova il <strong><code>C#m7b5</code> aperto a 2 dita (<code>x-4-2-0-0-0</code>)</strong> su acustica o il voicing chiuso <code>x-4-5-4-5-x</code> su elettrica.',
+          '<strong>4. Percorso di Studio per l\'Assolo di Brian May (5 Step progressivi):</strong><br>• <strong>Step 1 — Mappa CAGED (5 min):</strong> riscaldati sulla scala di <strong>Sol Maggiore</strong> nei Box <strong>12–15</strong> (forma di D/E) e <strong>15–19</strong> (forma di C/A), individuando le 4 note bersaglio dell\'assolo: <strong><code>B</code></strong> (3ª di G, <code>G:16</code>), <strong><code>F#</code></strong> (3ª di D, <code>e:14</code>), <strong><code>E</code></strong> (tonica di Em, <code>B:17</code> e <code>D:14</code>), <strong><code>C</code></strong> (tonica di C, <code>e:20</code> via bending <code>19b20</code>).<br>• <strong>Step 2 — Intonazione dei Bending in pulito:</strong> suona senza distorsione! Confronta <code>e:15b17</code> (1 tono esatto = nota <code>A</code> al 17º tasto) e soprattutto <strong><code>e:19b20</code> (mezzo tono esatto = nota <code>C</code> al 20º tasto!)</strong> — è l\'errore più comune spingerlo troppo oltre il mezzo tono.<br>• <strong>Step 3 — Legato & Cascata (Frase 3):</strong> isola <code>e:19b20~–19–17–15h17p15</code> + discesa diatonica <code>G:16 → B:15 → G:17–16–14–12 → D:14–12 → A:14 → D:12–14~</code> a <strong>50 BPM</strong> finché ogni nota è cristallina.<br>• <strong>Step 4 — Climax Red Special & Dinamica Volume:</strong> entra nella Frase 1 col potenziometro volume a 6–7 (suono cremoso), apri a 10 sulla Frase 3–4 e spingi il <strong><code>22b24~</code></strong> (o l\'alternativa <code>B:15b17~</code> se hai 21/22 tasti scomodi) con vibrato ampio e regolare.<br>• <strong>Step 5 — Unione sulla base (60% → 80% → 100%):</strong> suona sopra il video ufficiale (73 BPM) ascoltando come la chitarra risponda alla voce di Freddie come un secondo cantante!'
+        ],
+        fingerstyleGuide: {
+          badge: 'Percorso Completo: Ritmica Voice Leading + Assolo di Brian May (TAB 6 Corde · Sol Maggiore · 73 BPM)',
+          intro: 'Questa guida unisce in un <strong>percorso progressivo in 5 step</strong> sia la chitarra ritmica (con pedale di tonica, basso discendente e rivolti) sia la <strong>TAB completa nota per nota dell\'assolo di Brian May</strong> nella versione Queen (<em>Made in Heaven</em>, 1995) in <strong>Sol Maggiore</strong>. <em>Legenda assolo:</em> <code>s</code> = slide · <code>b</code> = bending · <code>r</code> = release · <code>h</code> = hammer-on · <code>p</code> = pull-off · <code>~</code> = vibrato cantabile.',
+          sections: [
+            {
+              title: 'Step 1 — Ritmica: Intro con Pedale di G & Discesa del Basso nella Strofa',
+              badge: 'G – D/G – C/G – G  |  G → D/F# → Em7 → Bm/D → C → C/B → Am',
+              tab: `INTRO (basso ancorato sul G = 6ª corda, 3º tasto!):
+   Gsus2   G         D/G       C/G       G         C/E       Dsus4   D
+e|-------3---------|---2-----|---0-----|---3-----|---0-----|---3-----2---|
+B|-----3---3-------|-----3---|-----1---|-----3---|-----1---|-----3---3---|
+G|---2-------0-----|-------2-|-------0-|-------0-|-------0-|-------2-2---|
+D|-0---------------|---0-----|---2-----|---0-----|---2-----|---0-----0---|
+A|-----------------|---------|---3-----|---------|---------|-------------|
+E|-3---------------|-3-------|-3-------|-3-------|---------|-------------|
+   Pedale G -------->G         G         G         E(IV/3)   D(Vsus4→V)
+
+STROFA (discesa diatonica del basso: G → F# → E → D → C → B → A):
+   G         D/F#      Em7       Bm/D      C         C/B       Am
+e|---3-----|---2-----|---0-----|---2-----|---0-----|---0-----|---0-------|
+B|-----3---|-----3---|-----3---|-----3---|-----1---|-----1---|-----1-----|
+G|-------0-|-------2-|-------0-|-------4-|-------0-|-------0-|-------2---|
+D|---------|---0-----|---2-----|-0-------|---2-----|---2-----|---2-------|
+A|---------|---------|---------|---------|-3-------|-2-------|-0---------|
+E|-3-------|-2-------|-0-------|---------|---------|---------|-----------|
+   G (I)     F#(V/3)   E (vi)    D(iii/b3) C (IV)    B (IV/7)  A (ii)`,
+              tip: '<strong>Esercizio Step 1 (60 BPM):</strong> tieni l\'anulare fisso su <code>B:3 (D)</code> per i primi 4 accordi della strofa (<code>G → D/F# → Em7 → Bm/D</code>) e poi lascia l\'indice fisso su <code>B:1 (C)</code> per <code>C → C/B → Am</code>. Zero salti, massima fluidità!'
+            },
+            {
+              title: 'Step 2 — Ritmica: Salita Cromatica del Ritornello (#ivø7) & Coda Cmadd9',
+              badge: 'G/B → C → G/D → C#m7b5 → G/D → C/D → G  |  Finale: C → Cmadd9 → G',
+              tab: `RITORNELLO — PASSAGGIO CHIAVE (il basso sale B → C → D → C# → D!):
+   G/B       C         G/D       C#m7b5 (aperta!)   G/D       C/D       G
+e|---3-----|---0-----|---3-----|-------0----------|---3-----|---3-----|---3---|
+B|-----3---|-----1---|-----3---|-----0---0--------|-----3---|-----5---|---3---|
+G|-------0-|-------0-|-----4---|---0-------0------|-----4---|-----5---|---0---|
+D|---------|---2-----|-0-------|---2--------------|---0-----|-0-------|---0---|
+A|-2-------|-3-------|---------|-4----------------|---------|---------|---2---|
+E|---------|---------|---------|------------------|---------|---------|-3-----|
+   B (I/3)   C (IV)    D (I/5)   C# (#ivø7!)        D (I/5)   D (IV/2)  G (I)
+
+CODA FINALE — PRESTITO MODALE EOLIO (C → Cmadd9 arpeggiato → G):
+   G/D           C             Cmadd9 (Eb-D-C-G!)      Gsus2 → G
+e|---3---------|---0---------|-----------------------|---3-----3---|
+B|-----3-------|-----1-------|-------3---------------|---3-----3---|
+G|-------4-----|-------0-----|-----0---0-------------|---2-----0---|
+D|-0-----------|---2---------|---1-------1-----------|---0-----0---|
+A|-------------|-3-----------|-3---------------------|---0-----2---|
+E|-------------|-------------|-----------------------|-3-------3---|`,
+              tip: '<strong>Esercizio Step 2:</strong> ripeti in loop le 4 battute <code>G/B → C → G/D → C#m7b5</code>! Il <code>C#m7b5</code> aperto (<code>x-4-2-0-0-0</code>) usa solo 2 dita e fa risuonare tutte le corde alte; se suoni elettrica con overdrive usa il voicing chiuso <code>x-4-5-4-5-x</code>.'
+            },
+            {
+              title: 'Step 3 — Assolo Brian May · Frasi 1 & 2 (Ingresso Cantabile & Registro Acuto)',
+              badge: 'G → C/G → G → D/F# → Em → D  |  Sol Maggiore (Tasti 12–19)',
+              tab: `FRASE 1 (G → C/G → G → D/F#) — Slide sulla 3ª (B) & Bending di 1 tono (G→A→G → F#):
+e|----------------------------15b17r15--15--14~--|
+B|-----------------------------------------------|
+G|--14s16~---16--14--12-14s16--------------------|
+D|-----------------------------------------------|
+A|-----------------------------------------------|
+E|-----------------------------------------------|
+    (G)          (C/G)       (G)            (D/F#)
+
+FRASE 2 (Em → D) — Risposta luminosa sul Box 15–19, atterraggio su E (B:17):
+e|-------14--15--17--17s19-----------|
+B|--17-----------------------17--17~-|
+G|-----------------------------------|
+D|-----------------------------------|
+A|-----------------------------------|
+E|-----------------------------------|
+    (Em)                     (D)`,
+              tip: '<strong>Studio Step 3 (Focus Intonazione):</strong> suona prima senza distorsione! Su <code>15b17r15</code> spingi esattamente <strong>1 tono intero</strong> (suona prima il 17º tasto <code>A</code> per memorizzarlo all\'orecchio), poi rilascia dolce e appoggia sul <strong><code>F# (e:14~)</code></strong> proprio quando entra <code>D/F#</code>. <em>Tip:</em> tieni il volume della chitarra al 6–7 per un attacco caldo e vocale.'
+            },
+            {
+              title: 'Step 4 — Assolo Brian May · Frase 3 (Il Pianto di ½ Tono 19b20 & Cascata)',
+              badge: 'C → Am → Em  |  Bending di MEZZO TONO B→C + Discesa Diatonica',
+              tab: `FRASE 3 (C → Am → Em) — ATTENZIONE: 19b20 è MEZZO TONO (B → C, tonica di C!):
+e|--19b20~--19--17--15h17p15---------------------------------|
+B|---------------------------------15------------------------|
+G|----------------------------16-------17--16--14--12--------|
+D|-----------------------------------------------------14-12-|
+A|-----------------------------------------------------------|
+E|-----------------------------------------------------------|
+    (C: B→C!)                                (Am)
+
+   ...chiusura della cascata sulla tonica E (D:14~):
+e|-------------------|
+B|-------------------|
+G|-------------------|
+D|-------12--14~-----|
+A|--14---------------|
+E|-------------------|
+        (Em)`,
+              tip: '<strong>Studio Step 4 (Il momento più emotivo):</strong> il segreto della Frase 3 è <strong>NON spingere troppo il bending al 19º tasto</strong>: deve salire di un solo semitono (<code>B → C</code>, esattamente la nota del 20º tasto = tonica dell\'accordo di <code>C</code>!). Isola poi la cascata <code>15h17p15 → G:16 → B:15 → G:17-16-14-12 → D:14-12 → A:14 → D:12-14~</code> a 50 BPM usando pennata alternata leggera.'
+            },
+            {
+              title: 'Step 5 — Assolo Brian May · Frase 4 (Rincorsa & Climax Red Special 22b24!)',
+              badge: 'Am → Em → Dsus4 → D → C/D → Ritornello in G  |  Include alternativa 21/22 tasti',
+              tab: `FRASE 4 (Am → Em → Dsus4 → D → C/D) — Apri il volume a 10 e spingi verso il cielo!
+e|------------------------------|---22b24~--22b24~--22b24~--22b24~---|
+B|----------------------15--17--|------------------------------------|
+G|-------12--14--14s16----------|------------------------------------|
+D|--14--------------------------|------------------------------------|
+A|------------------------------|------------------------------------|
+E|------------------------------|------------------------------------|
+    (Am)        (Em)             (Dsus4       D          C/D) -> G!
+
+ALTERNATIVA PER CHITARRE A 21–22 TASTI / ACUSTICA (stesso climax un'ottava sotto!):
+e|------------------------------|------------------------------------|
+B|----------------------15--17--|---15b17~--15b17~--15b17~--15b17~---|
+G|-------12--14--14s16----------|------------------------------------|
+D|--14--------------------------|------------------------------------|
+A|------------------------------|------------------------------------|
+E|------------------------------|------------------------------------|`,
+              tip: '<strong>Studio Step 5 (Climax & Vibrato):</strong> sostieni il bending <code>22b24</code> (1 tono: <code>D → E</code>) con <strong>tre dita unite</strong> (anulare + medio + indice in spinta sulla 1ª corda), lascia fermo l\'apice per una frazione di secondo e poi fai partire un vibrato ampio e regolare prima di rientrare sul potente <code>G</code> del Ritornello Finale!'
+            }
+          ],
+          tips: [
+            '<strong>Tabella di marcia settimanale per l\'assolo:</strong> <strong>Giorni 1–2:</strong> Ritmica (Step 1–2) + scala di Sol Maggiore al 12º–15º tasto. <strong>Giorni 3–4:</strong> Frasi 1–2–3 in <em>clean</em> a 55 BPM curando l\'intonazione di <code>15b17</code> (1 tono) vs <code>19b20</code> (½ tono). <strong>Giorni 5–6:</strong> Frase 4 + unione completa a 60 BPM (80%). <strong>Giorno 7:</strong> Tempo originale (73 BPM) sul video ufficiale <strong>▶ Ascolta originale</strong>!',
+            '<strong>Tocco & Suono stile Red Special:</strong> pickup al ponte (o humbucker caldo con medi spinti, stile Vox AC30 + treble booster), plettro rigido tenuto leggermente inclinato (Brian usa una monetina da 6 pence con bordo zigrinato per quell\'attacco "graffiato"), un filo di delay/riverbero per legare i sustain e controllo continuo del potenziometro Volume (6–7 all\'inizio → 10 sul climax).',
+            '<strong>Vuoi imparare a improvvisare nello stesso stile?</strong> Apri la nuova scheda <strong>Teoria Armonica #30 («Assolo Cantabile sulle Note Guida — Stile Brian May»)</strong> per capire come replicare questo approccio melodico in qualsiasi altra tonalità!'
+          ]
+        }
       }
     ];
 
@@ -8414,6 +8636,29 @@ E|-------------------|-3-----------------|-------------------|----------|-------
           ]
         },
         songIds: ['under-the-bridge-rhcp', 'tears-in-heaven-clapton', 'stairway-to-heaven-led-zeppelin', 'nothing-else-matters-metallica']
+      },
+      {
+        id: 'solo-note-guida-brian-may',
+        category: 'manico',
+        level: 'Intermedio',
+        title: 'Assolo Cantabile sulle Note Guida & Bending Espressivi (Stile Brian May)',
+        formula: 'Scala Maggiore (Ionico) + Target Notes (3ª / Tonica di ogni accordo) + Bending ½ tono (B→C) vs 1 tono!',
+        what: 'Perché gli assoli di <strong>Brian May</strong> (<em>Too Much Love Will Kill You</em>, <em>Bohemian Rhapsody</em>, <em>We Are the Champions</em>) restano impressi come melodie cantabili? Perché invece di "correre su e giù" sulla pentatonica, May costruisce ogni frase mirando alle <strong>note guida degli accordi sottostanti</strong> (soprattutto la <strong>3ª</strong> e la <strong>tonica</strong>) nei punti forti della battuta, raggiungendole con <strong>slide vocali</strong>, <strong>bending di 1 tono</strong> e — colpo di genio emotivo — <strong>bending di mezzo tono</strong> proprio dove la scala presenta un semitono diatonico (in Sol maggiore: <code>B → C</code> sull\'accordo di <code>C</code>, e <code>F# → G</code> sull\'accordo di <code>G</code>)!',
+        feel: 'Operistico, umano, straziante e trionfale: la chitarra smette di fare "scale" e diventa una seconda voce solista che dialoga col cantante!',
+        guitarTry: '<strong>In Sol Maggiore (Box 12–15 → 19, <em>Too Much Love Will Kill You</em>):</strong> suona lentamente il giro <code>G → D/F# → Em → C</code> e prova a fermarti <strong>solo su una nota bersaglio</strong> per accordo: <code>G:16 (B)</code> su <code>G</code> → <code>e:14 (F#)</code> su <code>D/F#</code> → <code>B:17 (E)</code> su <code>Em</code> → <strong>bending di ½ tono <code>e:19b20 (B→C)</code></strong> su <code>C</code>! Sentirai immediatamente nascere la melodia "cantata" sotto le dita.',
+        audioDemo: {
+          label: 'Base armonica dell\'assolo di Brian May in G: G → D/F# → Em → C → Dsus4 → D → G',
+          steps: [
+            { label: 'I (G · mira a B)',       frets: [3,2,0,0,3,3],  ms: 1100 },
+            { label: 'V/3 (D/F# · mira a F#)', frets: [2,-1,0,2,3,2], ms: 1000 },
+            { label: 'vi (Em · mira a E)',     frets: [0,2,2,0,0,0],  ms: 1100 },
+            { label: 'IV (C · bend B→C!)',     frets: [-1,3,2,0,1,0], ms: 1100 },
+            { label: 'Vsus4 → V (D · climax)', frets: [-1,-1,0,2,3,3],ms: 750  },
+            { label: 'V (D)',                  frets: [-1,-1,0,2,3,2],ms: 750  },
+            { label: 'I (G · risoluzione!)',   frets: [3,2,0,0,3,3],  ms: 1500 }
+          ]
+        },
+        songIds: ['too-much-love-will-kill-you-queen', 'love-of-my-life-queen']
       }
     ];
 
@@ -10005,6 +10250,27 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
             '<strong>Liv. 1 (Note lunghe in 6/8):</strong> lascia risuonare ogni fondamentale per tutti e 6 gli ottavi: <code>E (E:0) → D (A:5) → C (A:3)</code> e sulla chiusura <code>G (E:3) → B (A:2) → E (E:0)</code>!',
             '<strong>Liv. 2 (Accento sul 1 e sul 4):</strong> aggiungi una seconda pennata morbida sul 4º ottavo (o sulla 5ª: es. <code>C A:3 → G D:5</code>) per sottolineare il respiro del 6/8.',
             '<strong>Liv. 3 (Crescendo & Assolo):</strong> suona in ottavi pieni sul Ritornello 2 e sotto l\'assolo di Hetfield, marcando il salto cromatico <code>D# (A:6) → E (A:7)</code> su <code>B7 → Em</code>!'
+          ]
+        },
+        'too-much-love-will-kill-you-queen': {
+          style: 'Pedale di tonica → Discesa melodica diatonica & Salita cromatica (stile John Deacon in G · 4/4 · 73 BPM)',
+          tab: `1) STROFA — DISCESA DIATONICA DEL BASSO (G → F# → E → D → C → B → A):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-----------------|---------5-------|-3-------2-------|-0---------------|
+E|-3-------2-------|-0---------------|-----------------|---------0-------|
+   G (I)   F#(V/3)   E (vi)  D(iii/b3) C (IV)  B(IV/7)   A (ii)  E (vi)
+
+2) RITORNELLO — SALITA CROMATICA SUL PICCO (G/B → C → G/D → C#m7b5 → D → G):
+G|-----------------|-----------------|-----------------|-----------------|
+D|-----------------|-----------------|-----------------|-----------------|
+A|-2-------3-------|-5-------4-------|-5-------5-------|-----------------|
+E|-----------------|-----------------|-----------------|-3---------------|
+   B (I/3) C (IV)    D (I/5) C#(#ivø7!) D(I/5) D(C/D)    G (I)`,
+          levels: [
+            '<strong>Liv. 1 (Pedale & Semibrevi):</strong> nell\'Intro resta ancorato su <code>G (E:3)</code> con suono rotondo; nelle Strofe lega bene ogni nota della scala discendente <code>G (E:3) → F# (E:2) → E (E:0) → D (A:5) → C (A:3) → B (A:2) → A (A:0)</code>.',
+            '<strong>Liv. 2 (Il punto emotivo del Ritornello):</strong> sul passaggio <code>G/B → C → G/D → C#m7b5</code> fai cantare chiaramente la salita sulla corda A: <code>2 → 3 → 5 → 4 (C#!) → 5</code> con un leggero slide dal 3º al 5º tasto.',
+            '<strong>Liv. 3 (Crescendo sotto l\'Assolo & Coda):</strong> entra in ottavi sostenuti sotto la seconda metà dell\'assolo di Brian May (<code>Am → Em → Dsus4 → D → C/D</code>) e sull\'ultima coda tieni morbido il <code>C (A:3)</code> mentre piano e chitarra disegnano il <code>Cmadd9</code> verso <code>G</code>!'
           ]
         }
       };
@@ -11810,7 +12076,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
 
 
     // =========================================================================
-    // 6A. SONG STORY, HARMONIC TASTE & CONTEXT (All 20 Songs)
+    // 6A. SONG STORY, HARMONIC TASTE & CONTEXT (All 35 Songs)
     // =========================================================================
     const SONG_STORY_PROFILES = {
       'all-i-want-for-christmas': {
@@ -12220,6 +12486,18 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           '<strong>Perfetta su acustica o classica:</strong> proprio perché nasce dal fingerstyle puro <code>p–i–m–a</code> in Mi minore, suona magnetica anche su una sola chitarra acustica senza amplificatore!'
         ],
         relatedIds: ['stairway-to-heaven-led-zeppelin', 'hotel-california-eagles', 'these-days-bon-jovi']
+      },
+      'too-much-love-will-kill-you-queen': {
+        era: '1988 / 1995 · Made in Heaven · Power Ballad Orchestrale',
+        mood: 'Dolore intimo → Catarsi operistica · Red Special & voce di Freddie',
+        genesis: 'Scritta nel <strong>1988</strong> da <strong>Brian May</strong> insieme a <strong>Frank Musker</strong> ed <strong>Elizabeth Lamers</strong> durante un periodo personale difficilissimo per Brian (la fine del suo primo matrimonio e la lacerazione emotiva tra due amori), <em>Too Much Love Will Kill You</em> fu incisa originariamente con la voce struggente di <strong>Freddie Mercury</strong> durante le sessioni di <em>The Miracle</em> (1989), ma restò fuori dall\'album per questioni legali sui crediti. Brian la eseguì dal vivo al <em>Freddie Mercury Tribute Concert</em> (1992) e la pubblicò nel suo album solista <em>Back to the Light</em> (1992); nel <strong>1995</strong>, i Queen superstiti ripresero la storica traccia vocale di Freddie e la riarrangiarono per <em>Made in Heaven</em>, creando uno dei momenti più toccanti dell\'intera discografia rock.',
+        taste: 'È una lezione magistrale di <strong>architettura armonica pop-operistica</strong> in Sol Maggiore: pedale di tonica sospeso nell\'Intro (<code>G – D/G – C/G</code>), basso discendente diatonico per 7 note nella Strofa, tensione cromatica sul <strong><code>C#m7b5 (#ivø7)</code></strong> nel Ritornello, l\'<strong>assolo cantabile di Brian May</strong> costruito sulle note guida (col celebre bending di ½ tono <code>B → C</code>!) e la ferita finale del prestito modale <strong><code>C → Cmadd9</code></strong>.',
+        curiosities: [
+          '<strong>Premio Ivor Novello 1997:</strong> il brano vinse il prestigioso <em>Ivor Novello Award</em> come <em>Best Song Musically and Lyrically</em> — uno dei riconoscimenti più alti per la scrittura musicale britannica.',
+          '<strong>Due versioni storiche nella stessa tonalità (G):</strong> la versione solista di Brian May (1992) presenta un assolo acustico-elettrico più raccolto, mentre la versione dei Queen su <em>Made in Heaven</em> (1995) trasforma il bridge nell\'iconico <strong>assolo elettrico con la Red Special</strong> fino al climax sul 22º tasto!',
+          '<strong>Il peso emotivo della voce di Freddie:</strong> pur essendo stata scritta per le pene sentimentali di Brian May, cantata da Freddie Mercury (già consapevole della propria malattia nel 1988–89) la canzone assunse un significato universale di fragilità, addio e amore assoluto.'
+        ],
+        relatedIds: ['love-of-my-life-queen', 'is-this-the-world-we-created-queen', 'stairway-to-heaven-led-zeppelin']
       }
     };
 
@@ -12326,7 +12604,7 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
     }
 
     // =========================================================================
-    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (34 Complete-Lyrics Songs)
+    // 6A-BIS. SONG TRANSLATION & MEANING PROFILES + RENDERER (35 Songs: 34 Full Lyrics + 1 Thematic)
     // =========================================================================
     const SONG_MEANING_PROFILES = {
   "happy-xmas-lennon": {
@@ -16510,6 +16788,65 @@ E|-----------|---3-------|-----------|-----------|-----------|-0---------|
           [
             "And she's buying a stairway to Heaven",
             "E lei sta comprando una scala per il Paradiso"
+          ]
+        ]
+      }
+    ]
+  },
+  "too-much-love-will-kill-you-queen": {
+    "lang": "en",
+    "langLabel": "🇬🇧 Inglese → 🇮🇹 Italiano (Analisi Tematica)",
+    "theme": "Lacerazione interiore, paralisi di fronte a una scelta impossibile & peso travolgente dell'amore",
+    "meaning": "Scritta da <strong>Brian May</strong> (con Frank Musker ed Elizabeth Lamers) in un momento di profonda crisi sentimentale e poi resa immortale dalla voce di <strong>Freddie Mercury</strong> su <em>Made in Heaven</em> (1995), <strong>Too Much Love Will Kill You</strong> racconta il paradosso per cui un sentimento normalmente vitale — l'amore — può diventare distruttivo quando ci divide in due, ci blocca nell'indecisione o ci consuma fino a svuotarci. Il protagonista si sente ridotto ai <em>«frammenti dell'uomo che era un tempo»</em>, intrappolato in un bivio in cui qualunque strada scelga comporta una perdita inevitabile.",
+    "keyImages": [
+      "<strong>«I'm just the pieces / shadow of the man I used to be»:</strong> l'identità spezzata in frammenti e poi ridotta a ombra — un crescendo di svuotamento emotivo tra Strofa 1 e Strofa 3.",
+      "<strong>«Torn between the lover and the love you leave behind»:</strong> il cuore autobiografico scritto da Brian May, diviso tra un nuovo amore e la famiglia che si lascia alle spalle.",
+      "<strong>«Headed for disaster, 'cos you never read the signs»:</strong> il momento in cui la razionalità crolla — sottolineato musicalmente proprio dall'ingresso del cromatico <code>C#m7b5 (#ivø7)</code>!",
+      "<strong>«Too much love will kill you... in the end»:</strong> la resa finale, dove il <code>C</code> maggiore si spegne nel minore <code>Cmadd9</code> lasciando una malinconia dolce ma definitiva."
+    ],
+    "harmonyLink": "Ogni svolta psicologica del testo coincide con una scelta armonica precisa: il <strong>basso discendente diatonico</strong> della strofa (<code>G → F# → E → D → C → B → A</code>) dipinge fisicamente le lacrime e la discesa interiore; l'oscillazione <code>Am – Em</code> del pre-ritornello evoca lo smarrimento; il <strong><code>C#m7b5</code></strong> nel ritornello crea una fitta cromatica sul «disastro»; l'<strong>assolo di Brian May</strong> prende letteralmente il posto del pianto vocale (col bending di mezzo tono <code>B → C</code> sul <code>C</code>); infine il <strong><code>Cmadd9</code></strong> chiude il brano con un'ombra Eolia impossibile da dimenticare.",
+    "sections": [
+      {
+        "title": "Strofe 1 & 2 — Frammenti & Smarrimento (Sintesi tematica)",
+        "lines": [
+          [
+            "I'm just the pieces of the man I used to be",
+            "Sono solo i frammenti dell'uomo che ero un tempo (inizio intimo sul pedale di G e basso discendente)"
+          ],
+          [
+            "I'm far away from home, facing this alone",
+            "Lontano da casa, ad affrontare tutto questo da solo (tensione minore Am – Em → C/D)"
+          ]
+        ]
+      },
+      {
+        "title": "Ritornelli — Il Paradosso dell'Amore che Consuma",
+        "lines": [
+          [
+            "Too much love will kill you, if you can't make up your mind",
+            "Troppo amore ti ucciderà, se non riesci a deciderti (esplosione orchestrale G – C – Em – D)"
+          ],
+          [
+            "You're headed for disaster, 'cos you never read the signs",
+            "Stai andando verso il disastro, perché non hai mai letto i segnali (picco cromatico su C#m7b5!)"
+          ]
+        ]
+      },
+      {
+        "title": "Assolo di Brian May — La Voce della Red Special",
+        "lines": [
+          [
+            "[16 battute strumentali in Sol Maggiore]",
+            "La chitarra traduce in melodia il conflitto del testo: dolce sulle prime frasi, straziante sul bending di ½ tono B→C (tasto 19→20), poi urlata fino al 22º tasto prima del ritornello finale"
+          ]
+        ]
+      },
+      {
+        "title": "Finale & Coda — La Resa in Cmadd9",
+        "lines": [
+          [
+            "Too much love will kill you... in the end",
+            "Troppo amore ti ucciderà... alla fine (passaggio C → Cmadd9 → G: prestito modale Eolio di struggente addio)"
           ]
         ]
       }
