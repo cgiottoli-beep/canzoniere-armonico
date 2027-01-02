@@ -1208,17 +1208,24 @@
       <!-- Key Bar (shared) -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="min-w-0">
-          <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Tonalità stimata</div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Tonalità stimata</span>
+            <span id="anTuningBadge" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]" title="Scostamento stimato dall'accordatura standard A=440 Hz"></span>
+          </div>
           <div class="flex flex-wrap items-center gap-2 mt-0.5">
             <span id="anKeyMain" class="text-base sm:text-lg font-black text-[var(--primary)]">—</span>
             <span id="anKeyConf" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
             <button id="anKeyAltBtn" type="button" class="hidden text-[11px] px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] text-[var(--foreground)]" title="Clicca per usare la seconda ipotesi (es. relativa minore/maggiore)"></button>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
           <label class="text-[11px] text-[var(--muted-foreground)]" for="anKeyLock">Blocca:</label>
           <select id="anKeyLock" class="text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] font-mono">
             <option value="auto">Auto</option>
+          </select>
+          <select id="anChordVocab" class="text-xs px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] font-medium" title="Vocabolario accordi">
+            <option value="triads" selected>Solo triadi (Pop/Rock)</option>
+            <option value="all">Tutti (7ª / sus)</option>
           </select>
         </div>
       </div>
@@ -1245,10 +1252,18 @@
           <button id="anLiveReset" type="button" class="text-xs px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] font-semibold">↺ Reset</button>
         </div>
 
+        <div id="anLiveTopWrap" class="hidden rounded-xl border border-[var(--primary)]/35 bg-[var(--primary)]/5 p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">Accordi principali del brano</span>
+            <span id="anLiveTopCount" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="anLiveTop" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
         <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wider">Progressione rilevata (live)</span>
-            <span id="anLiveCount" class="text-[11px] font-mono text-[var(--muted-foreground)]">0 accordi</span>
+            <span class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wider">Cronologia cambi (live)</span>
+            <span id="anLiveCount" class="text-[11px] font-mono text-[var(--muted-foreground)]">0 cambi</span>
           </div>
           <div id="anLiveHistory" class="flex flex-wrap gap-1.5 min-h-[2.25rem] max-h-36 overflow-y-auto text-xs">
             <span class="text-[var(--muted-foreground)] italic">Gli accordi appariranno qui man mano che cambiano…</span>
@@ -1272,6 +1287,13 @@
             <span id="anFileNowDegree" class="text-base font-extrabold font-mono text-[var(--primary)]"></span>
           </div>
         </div>
+        <div id="anFileTopWrap" class="hidden rounded-xl border border-[var(--primary)]/35 bg-[var(--primary)]/5 p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">Accordi principali del brano</span>
+            <span id="anFileTopCount" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="anFileTop" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
         <div id="anFileTimelineWrap" class="hidden rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wider">Timeline accordi (clicca per saltare al punto)</span>
@@ -1284,7 +1306,7 @@
       <!-- Export Actions -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
         <p class="text-[11px] text-[var(--muted-foreground)] flex-1 min-w-[200px]">
-          💡 <strong>Consiglio radio:</strong> lascia ascoltare 8–10 secondi per far stabilizzare la tonalità. Su chitarra/piano puliti è molto preciso; su brani rock molto densi usa «Radio (molto stabile)».
+          💡 <strong>Consiglio:</strong> per brani pop/rock alla radio usa «Solo triadi» + «Radio (molto stabile)»; se il giro insiste sul V grado, clicca la 2ª ipotesi di tonalità in alto.
         </p>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="anCopyProg" type="button" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--primary)] font-semibold">📋 Copia gradi</button>
@@ -1298,9 +1320,17 @@
     // =========================================================================
     // 0. APP VERSION & CHANGELOG
     // =========================================================================
-    const APP_VERSION = 'v2.00';
+    const APP_VERSION = 'v2.01';
     const APP_UPDATED = '2 Gen 2027';
     const APP_CHANGELOG = [
+      {
+        version: 'v2.01',
+        date: '2 Gen 2027',
+        items: [
+          'Analizzatore Audio potenziato (v2): stabilizzazione a tempo reale in millisecondi (indipendente dagli schermi 90/120 Hz) con isteresi anti-sfarfallio, compressione logaritmica dello spettro contro la voce solista e auto-calibrazione dell\'accordatura (±45 centesimi per brani d\'epoca su nastro).',
+          'Nuovo selettore «Solo triadi (Pop/Rock)» + bonus diatonico sulla tonalità e nuovo riquadro «Accordi principali del brano» con percentuali di presenza sopra la cronologia dei cambi.'
+        ]
+      },
       {
         version: 'v2.00',
         date: '2 Gen 2027',
@@ -21068,7 +21098,7 @@ E|-----------------|-----------------|-----------------|-3---------------|
       document.getElementById('btnOpenTuner').addEventListener('click',()=>{modal.classList.remove('hidden');});
     })();
 
-    // ===== ANALIZZATORE AUDIO: TONALITA & ACCORDI (v1.87) =====
+    // ===== ANALIZZATORE AUDIO: TONALITA & ACCORDI (v2.01) =====
     (function initAudioAnalyzer() {
       const modal = document.getElementById('audioAnalyzerModal');
       if (!modal) return;
@@ -21084,11 +21114,11 @@ E|-----------------|-----------------|-----------------|-3---------------|
       const CHORD_DEFS = [
         { qual: '',     iv: [0, 4, 7],     w: [1.0, 0.85, 0.85], pen: 1.00 },
         { qual: 'm',    iv: [0, 3, 7],     w: [1.0, 0.85, 0.85], pen: 1.00 },
-        { qual: '7',    iv: [0, 4, 7, 10], w: [1.0, 0.80, 0.75, 0.72], pen: 0.95 },
-        { qual: 'm7',   iv: [0, 3, 7, 10], w: [1.0, 0.80, 0.75, 0.72], pen: 0.95 },
-        { qual: 'maj7', iv: [0, 4, 7, 11], w: [1.0, 0.80, 0.75, 0.72], pen: 0.95 },
-        { qual: 'sus4', iv: [0, 5, 7],     w: [1.0, 0.80, 0.85], pen: 0.94 },
-        { qual: 'dim',  iv: [0, 3, 6],     w: [1.0, 0.85, 0.85], pen: 0.87 }
+        { qual: '7',    iv: [0, 4, 7, 10], w: [1.0, 0.80, 0.75, 0.72], pen: 0.94 },
+        { qual: 'm7',   iv: [0, 3, 7, 10], w: [1.0, 0.80, 0.75, 0.72], pen: 0.94 },
+        { qual: 'maj7', iv: [0, 4, 7, 11], w: [1.0, 0.80, 0.75, 0.72], pen: 0.93 },
+        { qual: 'sus4', iv: [0, 5, 7],     w: [1.0, 0.80, 0.85], pen: 0.92 },
+        { qual: 'dim',  iv: [0, 3, 6],     w: [1.0, 0.85, 0.85], pen: 0.86 }
       ];
 
       // Precompute normalized 12-dim chord templates (84 chords)
@@ -21103,6 +21133,21 @@ E|-----------------|-----------------|-----------------|-3---------------|
           for (let i = 0; i < 12; i++) v[i] /= norm;
           CHORD_TEMPLATES.push({ root, qual: def.qual, name: NOTE_DISP[root] + def.qual, vec: v, pen: def.pen });
         }
+      }
+
+      const DIATONIC_MAJ = {
+        0: ['', 'maj7', 'sus4'], 2: ['m', 'm7'], 4: ['m', 'm7'],
+        5: ['', 'maj7'], 7: ['', '7', 'sus4'], 9: ['m', 'm7'], 11: ['dim']
+      };
+      const DIATONIC_MIN = {
+        0: ['m', 'm7'], 2: ['dim'], 3: ['', 'maj7'],
+        5: ['m', 'm7'], 7: ['m', 'm7', '', '7'], 8: ['', 'maj7'], 10: ['', '7']
+      };
+      function isDiatonicInKey(root, qual, keyObj) {
+        if (!keyObj) return false;
+        const semi = (root - keyObj.root + 12) % 12;
+        const map = keyObj.isMinor ? DIATONIC_MIN : DIATONIC_MAJ;
+        return !!(map[semi] && map[semi].includes(qual));
       }
 
       function pearson(a, b) {
@@ -21132,7 +21177,11 @@ E|-----------------|-----------------|-----------------|-3---------------|
         return { best: cands[0], second: cands[1] };
       }
 
-      function detectChordFromChroma(chroma, bassChroma) {
+      function detectChordFromChroma(chroma, bassChroma, opts) {
+        const triadsOnly = !!(opts && opts.triadsOnly);
+        const keyObj = (opts && opts.keyObj) || null;
+        const currentName = (opts && opts.currentName) || null;
+
         let norm = 0;
         for (let i = 0; i < 12; i++) norm += chroma[i] * chroma[i];
         norm = Math.sqrt(norm);
@@ -21140,15 +21189,20 @@ E|-----------------|-----------------|-----------------|-3---------------|
         let bassSum = 0;
         if (bassChroma) for (let i = 0; i < 12; i++) bassSum += bassChroma[i];
 
-        let best = null, bestScore = -1, secondScore = -1;
+        let best = null, bestScore = -1, secondScore = -1, currentScore = null;
         for (let t = 0; t < CHORD_TEMPLATES.length; t++) {
           const tpl = CHORD_TEMPLATES[t];
+          if (triadsOnly && tpl.qual !== '' && tpl.qual !== 'm') continue;
           let dot = 0;
           for (let i = 0; i < 12; i++) dot += chroma[i] * tpl.vec[i];
           let score = (dot / norm) * tpl.pen;
           if (bassChroma && bassSum > 1e-5) {
             score += 0.10 * (bassChroma[tpl.root] / bassSum);
           }
+          if (keyObj && isDiatonicInKey(tpl.root, tpl.qual, keyObj)) {
+            score += 0.055;
+          }
+          if (currentName && tpl.name === currentName) currentScore = score;
           if (score > bestScore) {
             secondScore = bestScore;
             bestScore = score;
@@ -21157,10 +21211,10 @@ E|-----------------|-----------------|-----------------|-3---------------|
             secondScore = score;
           }
         }
-        if (!best || bestScore < 0.52) return null;
+        if (!best || bestScore < 0.50) return null;
         const margin = Math.max(0, bestScore - Math.max(0, secondScore));
-        const conf = Math.min(99, Math.round(bestScore * 85 + margin * 80));
-        return { root: best.root, qual: best.qual, name: best.name, score: bestScore, conf };
+        const conf = Math.min(99, Math.round(bestScore * 82 + margin * 80));
+        return { root: best.root, qual: best.qual, name: best.name, score: bestScore, currentScore, conf };
       }
 
       const MAJ_ROMAN = ['I', 'bII', 'II', 'bIII', 'III', 'IV', '#IV', 'V', 'bVI', 'VI', 'bVII', 'VII'];
@@ -21213,33 +21267,54 @@ E|-----------------|-----------------|-----------------|-3---------------|
         }
       }
 
-      function spectrumToChroma(mags, sampleRate, fftSize) {
+      function spectrumToChroma(mags, sampleRate, fftSize, tuningCents) {
         const chroma = new Float32Array(12);
         const bass = new Float32Array(12);
         const binHz = sampleRate / fftSize;
         const minBin = Math.max(2, Math.floor(65 / binHz));
         const maxBin = Math.min(mags.length - 2, Math.ceil(2000 / binHz));
+        let maxMag = 0;
+        for (let k = minBin; k <= maxBin; k++) {
+          if (mags[k] > maxMag) maxMag = mags[k];
+        }
+        if (maxMag < 1e-6) return { chroma, bass, tuneCos: 0, tuneSin: 0 };
+
+        const tuneShift = (tuningCents || 0) / 100;
+        const floorMag = maxMag * 0.035;
+        let tuneCos = 0, tuneSin = 0;
         for (let k = minBin; k <= maxBin; k++) {
           const mag = mags[k];
-          if (mag <= 0 || mag < mags[k - 1] || mag < mags[k + 1]) continue;
-          // Parabolic interpolation for sub-bin frequency accuracy (avoids bass leakage)
+          if (mag <= floorMag || mag < mags[k - 1] || mag < mags[k + 1]) continue;
+          // Parabolic interpolation for sub-bin frequency accuracy
           const denom = mags[k - 1] - 2 * mag + mags[k + 1];
           const delta = denom ? 0.5 * (mags[k - 1] - mags[k + 1]) / denom : 0;
           const freq = (k + Math.max(-0.5, Math.min(0.5, delta))) * binHz;
-          const midi = 69 + 12 * Math.log2(freq / 440);
+          const midiRaw = 69 + 12 * Math.log2(freq / 440);
+          const rel = mag / maxMag;
+          // Logarithmic compression balances backing chord notes against loud vocals
+          const logMag = Math.log1p(18 * rel);
+
+          if (freq >= 110 && freq <= 1200) {
+            const frac = midiRaw - Math.round(midiRaw);
+            const ang = 2 * Math.PI * frac;
+            tuneCos += logMag * Math.cos(ang);
+            tuneSin += logMag * Math.sin(ang);
+          }
+
+          const midi = midiRaw - tuneShift;
           const pc = ((Math.round(midi) % 12) + 12) % 12;
           const dist = Math.abs(midi - Math.round(midi));
           if (dist > 0.42) continue;
-          const w = (1 - dist * 1.5) * (freq < 650 ? 1.25 : 0.75);
-          const val = Math.pow(mag, 1.15) * w;
+          const w = (1 - dist * 1.45) * (freq < 650 ? 1.25 : 0.72);
+          const val = logMag * w;
           chroma[pc] += val;
           if (freq <= 260) bass[pc] += val;
         }
-        return { chroma, bass };
+        return { chroma, bass, tuneCos, tuneSin };
       }
 
       // Expose pure DSP helpers for verification/debugging
-      window.__AUDIO_ANALYZER_DSP__ = { estimateKeyFromChroma, detectChordFromChroma, chordToDegree, fftRadix2, spectrumToChroma };
+      window.__AUDIO_ANALYZER_DSP__ = { estimateKeyFromChroma, detectChordFromChroma, chordToDegree, fftRadix2, spectrumToChroma, isDiatonicInKey };
 
       // UI elements
       const tabLive = document.getElementById('anTabLive');
@@ -21250,6 +21325,8 @@ E|-----------------|-----------------|-----------------|-3---------------|
       const elKeyConf = document.getElementById('anKeyConf');
       const elKeyAltBtn = document.getElementById('anKeyAltBtn');
       const elKeyLock = document.getElementById('anKeyLock');
+      const elChordVocab = document.getElementById('anChordVocab');
+      const elTuningBadge = document.getElementById('anTuningBadge');
 
       const elLiveChord = document.getElementById('anLiveChord');
       const elLiveDegree = document.getElementById('anLiveDegree');
@@ -21257,6 +21334,9 @@ E|-----------------|-----------------|-----------------|-3---------------|
       const elLiveToggle = document.getElementById('anLiveToggle');
       const elLiveSmooth = document.getElementById('anLiveSmooth');
       const elLiveReset = document.getElementById('anLiveReset');
+      const elLiveTopWrap = document.getElementById('anLiveTopWrap');
+      const elLiveTop = document.getElementById('anLiveTop');
+      const elLiveTopCount = document.getElementById('anLiveTopCount');
       const elLiveHistory = document.getElementById('anLiveHistory');
       const elLiveCount = document.getElementById('anLiveCount');
       const elChromaBars = document.getElementById('anChromaBars');
@@ -21267,6 +21347,9 @@ E|-----------------|-----------------|-----------------|-3---------------|
       const elFileNowBox = document.getElementById('anFileNowBox');
       const elFileNowChord = document.getElementById('anFileNowChord');
       const elFileNowDegree = document.getElementById('anFileNowDegree');
+      const elFileTopWrap = document.getElementById('anFileTopWrap');
+      const elFileTop = document.getElementById('anFileTop');
+      const elFileTopCount = document.getElementById('anFileTopCount');
       const elFileTimelineWrap = document.getElementById('anFileTimelineWrap');
       const elFileTimeline = document.getElementById('anFileTimeline');
       const elFileCount = document.getElementById('anFileCount');
@@ -21306,11 +21389,52 @@ E|-----------------|-----------------|-----------------|-3---------------|
       let emaChroma = new Float32Array(12);
       let emaBass = new Float32Array(12);
       let globalChroma = new Float32Array(12);
-      let candName = null, candFrames = 0, currentChord = null;
+      let tuneCosAcc = 0, tuneSinAcc = 0, estTuningCents = 0;
+      let lastTickMs = 0, keyAccumMs = 0, topAccumMs = 0;
+      let candName = null, candMs = 0, currentChord = null;
       let liveHistory = [];       // [{ chord, ts }]
+      let liveChordMs = {};       // { chordName: ms }
+      let liveChordObjs = {};     // { chordName: chordObj }
+      let fileRawFrames = [];     // cached for instant vocab/key re-detection
+      let fileDurationSec = 0;
       let fileSegments = [];      // [{ start, end, chord }]
       let fileObjectUrl = null;
       let fileNameTitle = '';
+
+      function renderTuningBadge(cents) {
+        if (!elTuningBadge) return;
+        if (Math.abs(cents) >= 8) {
+          const hz = Math.round(440 * Math.pow(2, cents / 1200));
+          const sign = cents > 0 ? '+' : '';
+          elTuningBadge.textContent = 'A≈' + hz + ' Hz (' + sign + Math.round(cents) + 'c)';
+          elTuningBadge.classList.remove('hidden');
+        } else {
+          elTuningBadge.classList.add('hidden');
+        }
+      }
+
+      function renderTopChords(wrapEl, listEl, countEl, durMap, objMap) {
+        const entries = Object.keys(durMap).map(name => ({ name, dur: durMap[name], chord: objMap[name] }))
+          .filter(e => e.dur > 0 && e.chord)
+          .sort((a, b) => b.dur - a.dur);
+        const total = entries.reduce((s, e) => s + e.dur, 0);
+        if (!entries.length || total <= 0) {
+          wrapEl.classList.add('hidden');
+          return;
+        }
+        const top = entries.filter(e => (e.dur / total) >= 0.08).slice(0, 6);
+        const shown = top.length ? top : entries.slice(0, 4);
+        countEl.textContent = shown.length + (shown.length === 1 ? ' accordo principale' : ' accordi principali');
+        listEl.innerHTML = shown.map(e => {
+          const pct = Math.round((e.dur / total) * 100);
+          const deg = chordToDegree(e.chord, activeKey);
+          return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--primary)]/40 bg-[var(--background)] font-semibold">' +
+            (deg ? '<span class="font-mono text-[var(--primary)] font-bold">[' + deg + ']</span>' : '') +
+            '<span>' + e.name + '</span>' +
+            '<span class="text-[10px] font-mono text-[var(--muted-foreground)]">' + pct + '%</span></span>';
+        }).join('');
+        wrapEl.classList.remove('hidden');
+      }
 
       function resolveActiveKey() {
         const lock = elKeyLock.value;
@@ -21322,7 +21446,9 @@ E|-----------------|-----------------|-----------------|-3---------------|
         }
         renderKeyBar();
         renderLiveHistory();
-        if (fileSegments.length) renderFileTimeline();
+        renderTopChords(elLiveTopWrap, elLiveTop, elLiveTopCount, liveChordMs, liveChordObjs);
+        if (fileRawFrames.length) rebuildFileSegments();
+        else if (fileSegments.length) renderFileTimeline();
       }
 
       function renderKeyBar() {
@@ -21347,6 +21473,9 @@ E|-----------------|-----------------|-----------------|-3---------------|
       }
 
       elKeyLock.addEventListener('change', resolveActiveKey);
+      elChordVocab.addEventListener('change', () => {
+        if (fileRawFrames.length) rebuildFileSegments();
+      });
       elKeyAltBtn.addEventListener('click', () => {
         if (!detectedKey || !detectedKey.second) return;
         const s = detectedKey.second;
@@ -21371,7 +21500,7 @@ E|-----------------|-----------------|-----------------|-3---------------|
       tabFile.addEventListener('click', () => setTab('file'));
 
       function renderLiveHistory() {
-        elLiveCount.textContent = liveHistory.length + (liveHistory.length === 1 ? ' accordo' : ' accordi');
+        elLiveCount.textContent = liveHistory.length + (liveHistory.length === 1 ? ' cambio' : ' cambi');
         if (!liveHistory.length) {
           elLiveHistory.innerHTML = '<span class="text-[var(--muted-foreground)] italic">Gli accordi appariranno qui man mano che cambiano…</span>';
           return;
@@ -21389,37 +21518,47 @@ E|-----------------|-----------------|-----------------|-3---------------|
 
       function resetLive() {
         emaChroma.fill(0); emaBass.fill(0); globalChroma.fill(0);
-        candName = null; candFrames = 0; currentChord = null;
+        tuneCosAcc = 0; tuneSinAcc = 0; estTuningCents = 0;
+        candName = null; candMs = 0; currentChord = null;
+        keyAccumMs = 0; topAccumMs = 0;
         liveHistory = [];
+        liveChordMs = {};
+        liveChordObjs = {};
         detectedKey = null;
         if (elKeyLock.value === 'auto') activeKey = null;
         elLiveChord.textContent = '—';
         elLiveDegree.textContent = '';
         chromaBarEls.forEach(b => b.style.height = '4%');
+        renderTuningBadge(0);
         renderKeyBar();
         renderLiveHistory();
+        elLiveTopWrap.classList.add('hidden');
       }
       elLiveReset.addEventListener('click', resetLive);
 
+      // Frame-rate independent timing (ms) + hysteresis margin
       function getSmoothParams() {
         const v = elLiveSmooth.value;
-        if (v === 'fast') return { alpha: 0.60, hold: 4 };
-        if (v === 'radio') return { alpha: 0.86, hold: 12 };
-        return { alpha: 0.76, hold: 7 };
+        if (v === 'fast') return { tauMs: 120, holdMs: 160, hyst: 0.03 };
+        if (v === 'radio') return { tauMs: 480, holdMs: 640, hyst: 0.075 };
+        return { tauMs: 260, holdMs: 360, hyst: 0.05 };
       }
 
-      let frameCounter = 0;
       function tickLive() {
         if (!liveRunning) return;
         rafId = requestAnimationFrame(tickLive);
+        const now = performance.now();
+        const dt = lastTickMs ? Math.min(120, Math.max(4, now - lastTickMs)) : 16.7;
+        lastTickMs = now;
+
         analyser.getFloatFrequencyData(freqBuf);
 
-        // Convert dB to linear magnitude (threshold -82 dB)
+        // Convert dB to linear magnitude (threshold -80 dB)
         const mags = new Float32Array(freqBuf.length);
         let energy = 0;
         for (let i = 1; i < freqBuf.length; i++) {
           const db = freqBuf[i];
-          if (db > -82) {
+          if (db > -80) {
             const m = Math.pow(10, db / 20);
             mags[i] = m;
             energy += m;
@@ -21431,21 +21570,33 @@ E|-----------------|-----------------|-----------------|-3---------------|
           return;
         }
 
-        const { chroma, bass } = spectrumToChroma(mags, audioCtx.sampleRate, analyser.fftSize);
-        const { alpha, hold } = getSmoothParams();
+        const { chroma, bass, tuneCos, tuneSin } = spectrumToChroma(mags, audioCtx.sampleRate, analyser.fftSize, estTuningCents);
+        // Update running tuning estimate (adapts slowly to vintage tape recordings)
+        const tuneDecay = Math.exp(-dt / 8000);
+        tuneCosAcc = tuneCosAcc * tuneDecay + tuneCos;
+        tuneSinAcc = tuneSinAcc * tuneDecay + tuneSin;
+        if (Math.hypot(tuneCosAcc, tuneSinAcc) > 12) {
+          const rawCents = (Math.atan2(tuneSinAcc, tuneCosAcc) / (2 * Math.PI)) * 100;
+          estTuningCents = Math.max(-45, Math.min(45, rawCents));
+        }
+
+        const { tauMs, holdMs, hyst } = getSmoothParams();
+        const alpha = Math.exp(-dt / tauMs);
         let maxC = 1e-5;
         for (let i = 0; i < 12; i++) {
           emaChroma[i] = alpha * emaChroma[i] + (1 - alpha) * chroma[i];
           emaBass[i]   = alpha * emaBass[i]   + (1 - alpha) * bass[i];
-          globalChroma[i] += chroma[i];
+          globalChroma[i] += chroma[i] * (dt / 16.7);
           if (emaChroma[i] > maxC) maxC = emaChroma[i];
         }
         for (let i = 0; i < 12; i++) {
           chromaBarEls[i].style.height = Math.max(4, Math.round((emaChroma[i] / maxC) * 100)) + '%';
         }
 
-        frameCounter++;
-        if (frameCounter % 20 === 0) {
+        keyAccumMs += dt;
+        if (keyAccumMs >= 450) {
+          keyAccumMs = 0;
+          renderTuningBadge(estTuningCents);
           detectedKey = estimateKeyFromChroma(globalChroma);
           if (elKeyLock.value === 'auto') {
             activeKey = detectedKey ? detectedKey.best : null;
@@ -21453,18 +21604,43 @@ E|-----------------|-----------------|-----------------|-3---------------|
           }
         }
 
-        const det = detectChordFromChroma(emaChroma, emaBass);
+        const det = detectChordFromChroma(emaChroma, emaBass, {
+          triadsOnly: elChordVocab.value === 'triads',
+          keyObj: activeKey,
+          currentName: currentChord ? currentChord.name : null
+        });
         if (!det) return;
 
-        if (det.name === candName) {
-          candFrames++;
-        } else {
-          candName = det.name;
-          candFrames = 1;
+        // Track duration of current active chord for "Accordi principali"
+        if (currentChord) {
+          liveChordMs[currentChord.name] = (liveChordMs[currentChord.name] || 0) + dt;
+          liveChordObjs[currentChord.name] = currentChord;
+          topAccumMs += dt;
+          if (topAccumMs >= 500) {
+            topAccumMs = 0;
+            renderTopChords(elLiveTopWrap, elLiveTop, elLiveTopCount, liveChordMs, liveChordObjs);
+          }
         }
 
-        if (candFrames >= hold && (!currentChord || currentChord.name !== det.name)) {
+        // Hysteresis: require clear margin to switch away from current chord
+        if (currentChord && det.name !== currentChord.name && det.currentScore !== null && det.score < det.currentScore + hyst) {
+          candName = null;
+          candMs = 0;
+          elLiveDegree.textContent = chordToDegree(currentChord, activeKey);
+          return;
+        }
+
+        if (det.name === candName) {
+          candMs += dt;
+        } else {
+          candName = det.name;
+          candMs = dt;
+        }
+
+        if (candMs >= holdMs && (!currentChord || currentChord.name !== det.name)) {
           currentChord = det;
+          liveChordMs[det.name] = (liveChordMs[det.name] || 0) + dt;
+          liveChordObjs[det.name] = det;
           elLiveChord.textContent = det.name;
           elLiveDegree.textContent = chordToDegree(det, activeKey);
           elLiveStatus.textContent = 'Confidenza ' + det.conf + '% · in ascolto in diretta';
@@ -21474,6 +21650,7 @@ E|-----------------|-----------------|-----------------|-3---------------|
             if (liveHistory.length > 64) liveHistory.shift();
             renderLiveHistory();
           }
+          renderTopChords(elLiveTopWrap, elLiveTop, elLiveTopCount, liveChordMs, liveChordObjs);
         } else if (currentChord) {
           elLiveDegree.textContent = chordToDegree(currentChord, activeKey);
         }
@@ -21490,11 +21667,13 @@ E|-----------------|-----------------|-----------------|-3---------------|
           const src = audioCtx.createMediaStreamSource(micStream);
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 8192;
-          analyser.smoothingTimeConstant = 0.5;
+          analyser.smoothingTimeConstant = 0.45;
           src.connect(analyser);
           freqBuf = new Float32Array(analyser.frequencyBinCount);
           liveRunning = true;
-          frameCounter = 0;
+          lastTickMs = performance.now();
+          keyAccumMs = 0;
+          topAccumMs = 0;
           elLiveToggle.textContent = '⏹ Ferma ascolto';
           elLiveStatus.textContent = 'Microfono attivo · suona o avvicina alla radio…';
           tickLive();
@@ -21537,6 +21716,57 @@ E|-----------------|-----------------|-----------------|-3---------------|
             }
           });
         });
+        const durMap = {}, objMap = {};
+        for (const s of fileSegments) {
+          const d = Math.max(0.5, s.end - s.start);
+          durMap[s.chord.name] = (durMap[s.chord.name] || 0) + d;
+          objMap[s.chord.name] = s.chord;
+        }
+        renderTopChords(elFileTopWrap, elFileTop, elFileTopCount, durMap, objMap);
+      }
+
+      function rebuildFileSegments() {
+        if (!fileRawFrames.length) return;
+        const triadsOnly = elChordVocab.value === 'triads';
+        const frameChords = [];
+        let prevName = null;
+        for (let i = 0; i < fileRawFrames.length; i++) {
+          const smC = new Float32Array(12), smB = new Float32Array(12);
+          const lo = Math.max(0, i - 1), hi = Math.min(fileRawFrames.length - 1, i + 1);
+          for (let j = lo; j <= hi; j++) {
+            for (let c = 0; c < 12; c++) { smC[c] += fileRawFrames[j].chroma[c]; smB[c] += fileRawFrames[j].bass[c]; }
+          }
+          const det = detectChordFromChroma(smC, smB, { triadsOnly, keyObj: activeKey, currentName: prevName });
+          if (det && prevName && det.name !== prevName && det.currentScore !== null && det.score < det.currentScore + 0.05) {
+            const kept = frameChords.length ? frameChords[frameChords.length - 1].chord : det;
+            frameChords.push({ time: fileRawFrames[i].time, chord: kept });
+          } else {
+            frameChords.push({ time: fileRawFrames[i].time, chord: det });
+            if (det) prevName = det.name;
+          }
+        }
+
+        // Merge consecutive identical chords & filter blips < 0.9s
+        const merged = [];
+        for (const fc of frameChords) {
+          if (!fc.chord) continue;
+          const prev = merged[merged.length - 1];
+          if (prev && prev.chord.name === fc.chord.name) {
+            prev.end = fc.time + 0.5;
+          } else {
+            merged.push({ start: fc.time, end: fc.time + 0.5, chord: fc.chord });
+          }
+        }
+        fileSegments = merged.filter(s => (s.end - s.start) >= 0.9 || merged.length <= 8);
+        const clean = [];
+        for (const s of fileSegments) {
+          const prev = clean[clean.length - 1];
+          if (prev && prev.chord.name === s.chord.name) prev.end = s.end;
+          else clean.push(s);
+        }
+        fileSegments = clean;
+        renderFileTimeline();
+        elFileStatus.textContent = 'Analisi completata: ' + fileSegments.length + ' cambi di accordo trovati in ' + fmtTime(fileDurationSec) + '.';
       }
 
       elAudioPlayer.addEventListener('timeupdate', () => {
@@ -21560,9 +21790,10 @@ E|-----------------|-----------------|-----------------|-3---------------|
       elFileInput.addEventListener('change', async (ev) => {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
-        fileNameTitle = file.name.replace(/.[^.]+$/, '');
+        fileNameTitle = file.name.replace(/\.[^.]+$/, '');
         elFileStatus.textContent = 'Decodifica audio di «' + file.name + '» in corso…';
         elFileTimelineWrap.classList.add('hidden');
+        elFileTopWrap.classList.add('hidden');
         elFileNowBox.classList.add('hidden');
         try {
           if (fileObjectUrl) URL.revokeObjectURL(fileObjectUrl);
@@ -21575,6 +21806,7 @@ E|-----------------|-----------------|-----------------|-3---------------|
           const decoded = await audioCtx.decodeAudioData(arrBuf);
           const sr = decoded.sampleRate;
           const len = decoded.length;
+          fileDurationSec = decoded.duration;
           const ch0 = decoded.getChannelData(0);
           const mono = new Float32Array(len);
           if (decoded.numberOfChannels > 1) {
@@ -21595,60 +21827,43 @@ E|-----------------|-----------------|-----------------|-3---------------|
           const re = new Float32Array(fftSize);
           const im = new Float32Array(fftSize);
           const mags = new Float32Array(fftSize >> 1);
-          const rawFrames = [];
-          const totChroma = new Float32Array(12);
 
+          // Fast 20-frame tuning estimation pass
+          let fTuneCos = 0, fTuneSin = 0;
+          const totalSteps = Math.max(1, Math.floor((len - fftSize) / hop));
+          const sampleStride = Math.max(1, Math.floor(totalSteps / 20));
+          for (let s = 0; s < totalSteps; s += sampleStride) {
+            const pos = s * hop;
+            for (let i = 0; i < fftSize; i++) { re[i] = mono[pos + i] * hann[i]; im[i] = 0; }
+            fftRadix2(re, im);
+            for (let k = 0; k < mags.length; k++) mags[k] = Math.hypot(re[k], im[k]) / (fftSize * 0.5);
+            const r = spectrumToChroma(mags, sr, fftSize, 0);
+            fTuneCos += r.tuneCos; fTuneSin += r.tuneSin;
+          }
+          const fileTuningCents = Math.hypot(fTuneCos, fTuneSin) > 5
+            ? Math.max(-45, Math.min(45, (Math.atan2(fTuneSin, fTuneCos) / (2 * Math.PI)) * 100))
+            : 0;
+          renderTuningBadge(fileTuningCents);
+
+          fileRawFrames = [];
+          const totChroma = new Float32Array(12);
           for (let pos = 0; pos + fftSize <= len; pos += hop) {
             for (let i = 0; i < fftSize; i++) { re[i] = mono[pos + i] * hann[i]; im[i] = 0; }
             fftRadix2(re, im);
             for (let k = 0; k < mags.length; k++) mags[k] = Math.hypot(re[k], im[k]) / (fftSize * 0.5);
-            const { chroma, bass } = spectrumToChroma(mags, sr, fftSize);
+            const { chroma, bass } = spectrumToChroma(mags, sr, fftSize, fileTuningCents);
             for (let c = 0; c < 12; c++) totChroma[c] += chroma[c];
-            rawFrames.push({ time: pos / sr, chroma, bass });
+            fileRawFrames.push({ time: pos / sr, chroma, bass });
           }
 
           detectedKey = estimateKeyFromChroma(totChroma);
           elKeyLock.value = 'auto';
           activeKey = detectedKey ? detectedKey.best : null;
 
-          // Smooth chromas over 3-frame window (1.5s) and detect chords
-          const frameChords = [];
-          for (let i = 0; i < rawFrames.length; i++) {
-            const smC = new Float32Array(12), smB = new Float32Array(12);
-            const lo = Math.max(0, i - 1), hi = Math.min(rawFrames.length - 1, i + 1);
-            for (let j = lo; j <= hi; j++) {
-              for (let c = 0; c < 12; c++) { smC[c] += rawFrames[j].chroma[c]; smB[c] += rawFrames[j].bass[c]; }
-            }
-            const det = detectChordFromChroma(smC, smB);
-            frameChords.push({ time: rawFrames[i].time, chord: det });
-          }
-
-          // Merge consecutive identical chords & filter blips < 0.9s
-          const merged = [];
-          for (const fc of frameChords) {
-            if (!fc.chord) continue;
-            const prev = merged[merged.length - 1];
-            if (prev && prev.chord.name === fc.chord.name) {
-              prev.end = fc.time + 0.5;
-            } else {
-              merged.push({ start: fc.time, end: fc.time + 0.5, chord: fc.chord });
-            }
-          }
-          fileSegments = merged.filter(s => (s.end - s.start) >= 0.9 || merged.length <= 8);
-          // Re-merge adjacent identical chords after blip removal
-          const clean = [];
-          for (const s of fileSegments) {
-            const prev = clean[clean.length - 1];
-            if (prev && prev.chord.name === s.chord.name) prev.end = s.end;
-            else clean.push(s);
-          }
-          fileSegments = clean;
-
           renderKeyBar();
-          renderFileTimeline();
+          rebuildFileSegments();
           elFileTimelineWrap.classList.remove('hidden');
           elFileNowBox.classList.remove('hidden');
-          elFileStatus.textContent = 'Analisi completata: ' + fileSegments.length + ' cambi di accordo trovati in ' + fmtTime(decoded.duration) + '.';
         } catch (err) {
           elFileStatus.textContent = 'Impossibile decodificare il file audio/video (prova con MP3 o WAV).';
         }
